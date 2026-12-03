@@ -273,7 +273,7 @@ const MAX_CATALOG_ROWS=5000;
 const PAGE_SIZE=500;
 let catalogCache=null,catalogPromise=null;
 async function loadStores(){ $('send').disabled=false; }
-function addMsg(text,who='bot'){const box=$('messages');const d=document.createElement('div');d.className='msg '+who;d.textContent=text;if(who.includes('bot')){const line=document.createElement('div');line.className='bot-line';const avatar=document.createElement('img');avatar.className='bot-mini';avatar.src='assets/chatbot.webp?v=4';avatar.alt='Jaguinho';line.appendChild(avatar);line.appendChild(d);box.appendChild(line);box.scrollTop=box.scrollHeight;return line}box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+function addMsg(text,who='bot'){const box=$('messages');const d=document.createElement('div');d.className='msg '+who;d.textContent=text;if(who.includes('bot')){const line=document.createElement('div');line.className='bot-line';const avatar=document.createElement('img');avatar.className='bot-mini';avatar.src='assets/jaguinho-chatbot.webp?v=4';avatar.alt='Jaguinho';line.appendChild(avatar);line.appendChild(d);box.appendChild(line);box.scrollTop=box.scrollHeight;return line}box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
 
 function renderWelcomeOptions(){
  document.body.classList.add('start-screen');
