@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#087c32">
 <link rel="preconnect" href="https://hgvojvbxuxgpcehrkgsj.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="//hgvojvbxuxgpcehrkgsj.supabase.co">
-<link rel="preload" as="image" href="assets/chatbot.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/jaguinho-chatbot.webp?v=4" fetchpriority="high">
 <title>Jaguinho, o jaguar verde (CHATBOT) | Portal de Vendas Jaguar</title>
 <style>
 :root{--green:#087c32;--green2:#18a83b;--yellow:#ffd51c;--ink:#17251b;--muted:#718075;--bg:#f3f8f1;--card:#fff;--line:#e2ebdf}
@@ -219,7 +219,7 @@ img{max-width:100%}
 <main>
 <section class="intro"><h1>O que você está procurando?</h1><p>Conte ao assistente o que precisa. Eu comparo o que você precisa com os nomes, categorias, descrições, produtos e serviços cadastrados no Portal Jaguar.</p></section>
 <section class="shell">
-<div class="chat-top"><img class="avatar" src="assets/chatbot.webp" alt="Jaguinho" width="31" height="31" fetchpriority="high" decoding="async"><div><strong>Jaguinho, o jaguar verde (CHATBOT)</strong><small>Recomendações do comércio local</small></div><span class="online">Online</span></div>
+<div class="chat-top"><img class="avatar" src="assets/chatbot.webp?v=4" alt="Jaguinho" width="31" height="31" fetchpriority="high" decoding="async"><div><strong>Jaguinho, o jaguar verde (CHATBOT)</strong><small>Recomendações do comércio local</small></div><span class="online">Online</span></div>
 <div class="messages" id="messages" aria-live="polite"></div>
 <form class="composer" id="form"><input id="query" autocomplete="off" placeholder="Ex.: preciso de um salão de beleza..." aria-label="O que está procurando?"><button class="send" id="send">Enviar ➜</button></form>
 <div class="tools"><button class="locbtn" id="reset">Nova conversa</button></div>
@@ -273,7 +273,7 @@ const MAX_CATALOG_ROWS=5000;
 const PAGE_SIZE=500;
 let catalogCache=null,catalogPromise=null;
 async function loadStores(){ $('send').disabled=false; }
-function addMsg(text,who='bot'){const box=$('messages');const d=document.createElement('div');d.className='msg '+who;d.textContent=text;if(who.includes('bot')){const line=document.createElement('div');line.className='bot-line';const avatar=document.createElement('img');avatar.className='bot-mini';avatar.src='assets/chatbot.webp';avatar.alt='Jaguinho';line.appendChild(avatar);line.appendChild(d);box.appendChild(line);box.scrollTop=box.scrollHeight;return line}box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+function addMsg(text,who='bot'){const box=$('messages');const d=document.createElement('div');d.className='msg '+who;d.textContent=text;if(who.includes('bot')){const line=document.createElement('div');line.className='bot-line';const avatar=document.createElement('img');avatar.className='bot-mini';avatar.src='assets/chatbot.webp?v=4';avatar.alt='Jaguinho';line.appendChild(avatar);line.appendChild(d);box.appendChild(line);box.scrollTop=box.scrollHeight;return line}box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
 
 function renderWelcomeOptions(){
  document.body.classList.add('start-screen');
@@ -477,8 +477,8 @@ function photoUrl(v){
 }
 function renderResults(items,query,searchMode='semantica_hibrida'){
  const wrap=document.createElement('div');wrap.className='results-wrap';
- if(!items.length){wrap.innerHTML='<div class="bot-line"><img class="bot-mini" src="assets/chatbot.webp" alt="Jaguinho" width="27" height="27" decoding="async"><div class="msg bot">Ainda não encontrei uma opção certinha para o que você procura. 😊 Mas não desanime! Tente me contar de outro jeito ou usar uma palavra diferente. Vou fazer o possível para ajudar você a encontrar!</div></div>';$('messages').appendChild(wrap);$('messages').scrollTop=$('messages').scrollHeight;return}
- const assistant=document.createElement('div');assistant.className='results-assistant';assistant.innerHTML='<img src="assets/chatbot.webp" alt="" width="30" height="30" decoding="async"><span>Jaguinho encontrou estas opções para você</span>';wrap.appendChild(assistant);const heading=document.createElement('div');heading.className='results-title';heading.textContent=`Encontrei estas opções para você! 💛`;wrap.appendChild(heading);
+ if(!items.length){wrap.innerHTML='<div class="bot-line"><img class="bot-mini" src="assets/chatbot.webp?v=4" alt="Jaguinho" width="27" height="27" decoding="async"><div class="msg bot">Ainda não encontrei uma opção certinha para o que você procura. 😊 Mas não desanime! Tente me contar de outro jeito ou usar uma palavra diferente. Vou fazer o possível para ajudar você a encontrar!</div></div>';$('messages').appendChild(wrap);$('messages').scrollTop=$('messages').scrollHeight;return}
+ const assistant=document.createElement('div');assistant.className='results-assistant';assistant.innerHTML='<img src="assets/chatbot.webp?v=4" alt="" width="30" height="30" decoding="async"><span>Jaguinho encontrou estas opções para você</span>';wrap.appendChild(assistant);const heading=document.createElement('div');heading.className='results-title';heading.textContent=`Encontrei estas opções para você! 💛`;wrap.appendChild(heading);
  const listEl=document.createElement('div');listEl.className='results';
  for(const s of items){
    const img=photoUrl(s.imagem_card||s.Banner);const dist=s._distance!=null?`📍 ${s._distance.toFixed(1).replace('.',',')} km`:(userPosition?'📍 Distância indisponível':'📍 Ative a localização para ver a distância');
