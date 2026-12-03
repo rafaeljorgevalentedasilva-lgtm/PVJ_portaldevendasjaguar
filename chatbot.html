@@ -219,7 +219,7 @@ img{max-width:100%}
 <main>
 <section class="intro"><h1>O que você está procurando?</h1><p>Conte ao assistente o que precisa. Eu comparo o que você precisa com os nomes, categorias, descrições, produtos e serviços cadastrados no Portal Jaguar.</p></section>
 <section class="shell">
-<div class="chat-top"><img class="avatar" src="assets/chatbot.webp?v=4" alt="Jaguinho" width="31" height="31" fetchpriority="high" decoding="async"><div><strong>Jaguinho, o jaguar verde (CHATBOT)</strong><small>Recomendações do comércio local</small></div><span class="online">Online</span></div>
+<div class="chat-top"><img class="avatar" src="assets/jaguinho-chatbot.webp?v=4" alt="Jaguinho" width="31" height="31" fetchpriority="high" decoding="async"><div><strong>Jaguinho, o jaguar verde (CHATBOT)</strong><small>Recomendações do comércio local</small></div><span class="online">Online</span></div>
 <div class="messages" id="messages" aria-live="polite"></div>
 <form class="composer" id="form"><input id="query" autocomplete="off" placeholder="Ex.: preciso de um salão de beleza..." aria-label="O que está procurando?"><button class="send" id="send">Enviar ➜</button></form>
 <div class="tools"><button class="locbtn" id="reset">Nova conversa</button></div>
@@ -477,8 +477,8 @@ function photoUrl(v){
 }
 function renderResults(items,query,searchMode='semantica_hibrida'){
  const wrap=document.createElement('div');wrap.className='results-wrap';
- if(!items.length){wrap.innerHTML='<div class="bot-line"><img class="bot-mini" src="assets/chatbot.webp?v=4" alt="Jaguinho" width="27" height="27" decoding="async"><div class="msg bot">Ainda não encontrei uma opção certinha para o que você procura. 😊 Mas não desanime! Tente me contar de outro jeito ou usar uma palavra diferente. Vou fazer o possível para ajudar você a encontrar!</div></div>';$('messages').appendChild(wrap);$('messages').scrollTop=$('messages').scrollHeight;return}
- const assistant=document.createElement('div');assistant.className='results-assistant';assistant.innerHTML='<img src="assets/chatbot.webp?v=4" alt="" width="30" height="30" decoding="async"><span>Jaguinho encontrou estas opções para você</span>';wrap.appendChild(assistant);const heading=document.createElement('div');heading.className='results-title';heading.textContent=`Encontrei estas opções para você! 💛`;wrap.appendChild(heading);
+ if(!items.length){wrap.innerHTML='<div class="bot-line"><img class="bot-mini" src="assets/jaguinho-chatbot.webp?v=4" alt="Jaguinho" width="27" height="27" decoding="async"><div class="msg bot">Ainda não encontrei uma opção certinha para o que você procura. 😊 Mas não desanime! Tente me contar de outro jeito ou usar uma palavra diferente. Vou fazer o possível para ajudar você a encontrar!</div></div>';$('messages').appendChild(wrap);$('messages').scrollTop=$('messages').scrollHeight;return}
+ const assistant=document.createElement('div');assistant.className='results-assistant';assistant.innerHTML='<img src="assets/jaguinho-chatbot.webp?v=4" alt="" width="30" height="30" decoding="async"><span>Jaguinho encontrou estas opções para você</span>';wrap.appendChild(assistant);const heading=document.createElement('div');heading.className='results-title';heading.textContent=`Encontrei estas opções para você! 💛`;wrap.appendChild(heading);
  const listEl=document.createElement('div');listEl.className='results';
  for(const s of items){
    const img=photoUrl(s.imagem_card||s.Banner);const dist=s._distance!=null?`📍 ${s._distance.toFixed(1).replace('.',',')} km`:(userPosition?'📍 Distância indisponível':'📍 Ative a localização para ver a distância');
