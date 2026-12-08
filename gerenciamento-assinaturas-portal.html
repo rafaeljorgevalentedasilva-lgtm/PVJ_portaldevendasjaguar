@@ -396,7 +396,7 @@ function fromDb(row){
  if(!row)return null;
  return row.modo_assinatura==='teste'
   ? {mode:'test',start:row.data_inicio_teste,end:row.data_final_teste}
-  : {mode:'vip',due:row.data_vencimento,paid:row.data_pagamento};
+  : {mode:'vip',category:row.categoria_vip||'normal',due:row.data_vencimento,paid:row.data_pagamento};
 }
 function toDb(id,p){
  return {loja_id:Number(id),modo_assinatura:p.mode==='test'?'teste':'vip',

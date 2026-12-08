@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hours-text{color:var(--mu);font-size:14px;line-height:1.5;margin:0;font-weight:400;text-align:left;white-space:normal}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.public-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.public-stat{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:center;color:var(--mu);font-size:12px}.public-stat b{display:block;font-size:25px;line-height:1.25;color:var(--tx);margin-bottom:3px}@media(max-width:380px){.public-stats{grid-template-columns:1fr}}.ib{background:#f973160f;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--mu)}.ib b{display:block;font-size:24px;color:var(--tx)}
 .ad{padding:20px 14px;max-width:1000px;margin:0 auto}.ad h2{margin:0 0 14px}
-.f{display:grid;gap:10px}.f label{font-size:12px;color:var(--mu);display:grid;gap:4px}.file-hint{font-size:11px;color:var(--mu);line-height:1.4;margin-top:-2px}.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.f .two{grid-template-columns:1fr}}
+.f{display:grid;gap:10px}.f label{font-size:12px;color:var(--mu);display:grid;gap:4px}.instagram-input-wrap{display:flex;align-items:center;border:1px solid var(--bd);border-radius:10px;background:var(--surface,#fff);overflow:hidden}.instagram-input-wrap:focus-within{outline:2px solid color-mix(in srgb,var(--ac,#267466) 25%,transparent);border-color:var(--ac,#267466)}.instagram-at{padding:0 0 0 12px;color:var(--mu);font-size:16px;font-weight:700}.instagram-input-wrap input{border:0!important;outline:0!important;box-shadow:none!important;flex:1;min-width:0;background:transparent!important}.file-hint{font-size:11px;color:var(--mu);line-height:1.4;margin-top:-2px}.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.f .two{grid-template-columns:1fr}}
 .btn{border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff}.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.d{background:#dc2626}
 .lr{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;background:var(--card);flex-wrap:wrap}.lr img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#eee}.lr .g{flex:1;min-width:140px}
 .admin-scroll{max-height:230px;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 2px 2px;border-radius:10px;scrollbar-width:thin;scrollbar-color:var(--mu) transparent}.admin-scroll .lr:last-child{margin-bottom:0}.admin-search{width:100%;margin:10px 0 12px}.admin-empty{padding:14px;color:var(--mu);font-size:13px;text-align:center;border:1px dashed var(--bd);border-radius:10px}
@@ -1100,6 +1100,22 @@ input,select,textarea,button{max-width:100%;min-width:0}
   #admin-store-list.admin-scroll{grid-template-columns:minmax(0,1fr);}
 }
 
+
+.schedule-quick{padding:13px;margin:0 0 13px;border:1px solid #d7e4d9;border-radius:11px;background:#f1f6f0}
+.schedule-quick-title{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.schedule-quick-title strong{font-size:13px;color:#24584d}
+.schedule-quick-title small{font-size:11px;color:#69736c}
+.schedule-quick-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:430px}
+.schedule-quick-fields label{display:grid;gap:4px;font-size:11px;color:#53645a}
+.schedule-quick-fields input{width:100%;min-width:0;padding:8px;border:1px solid #d8e1d7;border-radius:8px;background:#fff;color:#26382f}
+.schedule-quick-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.schedule-action{border:0;border-radius:8px;background:#1d6655;color:#fff;padding:9px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.schedule-action.secondary{background:#fff;color:#345b4d;border:1px solid #cbd9ce}
+.schedule-day{background:#fffdf8}
+.schedule-closed{font-size:11px;font-weight:600}
+.schedule-times label{font-size:11px}
+.schedule-times input{min-height:38px}
+@media(max-width:560px){.schedule-quick-fields{max-width:none}.schedule-quick-actions{display:grid;grid-template-columns:1fr}.schedule-action{width:100%;text-align:center}.schedule-days{grid-template-columns:1fr}}
 </style>
 <style>
 /* Banner da loja: exibe a imagem completa, sem cortes, em qualquer orientação */
@@ -1895,6 +1911,19 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @media(max-width:600px){.jaguinho-header-chat{width:42px!important;min-width:42px!important;height:42px;min-height:42px!important;flex-basis:42px!important}.jaguinho-header-chat img{width:31px;height:31px}}
 </style>
 
+<style>
+.subscription-editor{padding:15px;border:1px solid var(--bd);border-radius:13px;background:var(--card);display:grid;gap:12px}
+.subscription-editor-head{display:grid;gap:4px}
+.subscription-editor-head strong{font-size:15px;color:var(--tx)}
+.subscription-editor-head span,.subscription-fields>small{font-size:11px;line-height:1.45;color:var(--mu)}
+.subscription-editor label{display:grid;gap:5px;font-size:12px;color:var(--mu)}
+.subscription-editor input,.subscription-editor select{width:100%;min-height:42px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);padding:9px 10px;font:inherit;color:var(--tx)}
+.subscription-fields{padding:12px;border-radius:10px;background:var(--bg);display:grid;gap:10px}
+.subscription-fields[hidden]{display:none}
+.subscription-fields .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subscription-fields .file-hint{display:inline;font-size:10px}
+@media(max-width:560px){.subscription-editor{padding:12px}.subscription-fields .two{grid-template-columns:1fr}}
+</style>
 </head><body><div id="app"><div class="msg">Carregando portal…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL='https://hgvojvbxuxgpcehrkgsj.supabase.co';
@@ -2081,7 +2110,7 @@ function teclasGaleria(event){
  if(event.key==='ArrowLeft')moverFotoGaleria(-1);
 }
 
-async function detail(id){let l=lojas.find(x=>String(x.id)===String(id));if(!l){app.innerHTML='<div class="msg">Carregando estabelecimento…</div>';const {data,error}=await sb.from('Lojas').select('*').eq('id',id).eq('ativo',true).maybeSingle();if(error||!data){home();return}l=norm(data);lojas=[l];}if(!ratingStats[String(id)]){const {data:rs,error:re}=await sb.rpc('avaliacoes_publicas_lojas_por_ids',{p_loja_ids:[Number(id)]});if(!re)(rs||[]).forEach(x=>ratingStats[String(x.loja_id)]={media:Number(x.media||0),total:Number(x.total||0)});}let phone=digits(l.wpp);let mapsUrl=l.end?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.end):'';let instagram=String(l.insta||'').trim();let instagramUrl=instagram?( /^https?:\/\//i.test(instagram)?instagram:'https://www.instagram.com/'+instagram.replace(/^@/,'').replace(/^\/+|\/+$/g,'')+'/' ):'';ratingDraft=null;app.innerHTML=`<div class="pg"><div class="w"><div class="ban" style="${l.banner?`background-image:url('${esc(l.banner)}')`:''}"><button class="back ibtn" onclick="go('')" aria-label="Voltar" title="Voltar"><span class="ic ic-voltar" aria-hidden="true"></span></button></div><div class="cols"><main><div class="box detail-intro"><div class="detail-kicker"><span></span> CONHEÇA ESTE ESTABELECIMENTO</div><h2>${esc(l.nome)}</h2><p>${esc(l.desc||"Conheça os produtos e serviços deste estabelecimento.")}</p><div class="detail-share-row"><button type="button" class="share-store-btn" onclick="compartilharLoja(${l.id})" aria-label="Compartilhar ${esc(l.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg><span>Compartilhar</span></button></div></div>${l.produtos_servicos.length?`<section class="payment-section products-section"><h4>Produtos e serviços</h4><div class="payment-chips">${l.produtos_servicos.map(item=>`<span class="payment-chip"><span aria-hidden="true">✓</span>${esc(item)}</span>`).join('')}</div></section>`:''}${l.formas_pagamento.length?`<section class="payment-section"><h4>Formas de pagamento</h4><div class="payment-chips">${l.formas_pagamento.map(item=>`<span class="payment-chip"><span aria-hidden="true">✓</span>${esc(item)}</span>`).join('')}</div></section>`:''}<div class="box rating-box-compact" id="rating-box"><h3>Avalie esta loja</h3><div class="rating-current"><strong>${(ratingStats[l.id]?.media||0).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}</strong> <span class="stars-display">${'★'.repeat(Math.round(ratingStats[l.id]?.media||0))}${'☆'.repeat(5-Math.round(ratingStats[l.id]?.media||0))}</span><small>${ratingStats[l.id]?.total||0} avaliação(ões)</small></div><div class="rate-row"><div class="rate-actions"><button type="button" class="rate-zero" data-nota="0" aria-pressed="false" onclick="selecionarNota(0)" aria-label="Selecionar zero">0</button>${[1,2,3,4,5].map(n=>`<button type="button" class="rate-star" data-nota="${n}" aria-pressed="false" aria-label="Selecionar ${n} estrela(s)" onclick="selecionarNota(${n})">★</button>`).join('')}</div><button type="button" class="btn s rating-save ibtn" onclick="avaliarLoja(${l.id})" aria-label="Salvar avaliação" title="Salvar avaliação"><span class="ic ic-salvar" aria-hidden="true"></span></button></div><small id="rating-status" class="rating-status">${ratingLoadError?'Não foi possível carregar as avaliações. Execute o SQL atualizado no Supabase.': 'Escolha sua nota; ela só será registrada ao clicar em Salvar avaliação.'}</small></div><div class="box"><h3>Galeria</h3><div class="gal">${l.galeria.map((item,i)=>`<button type="button" class="gal-item" onclick="abrirFotoGaleria(${i})" aria-label="Ampliar ${esc(item.nome||`foto ${i+1}`)}"><img src="${esc(item.url)}" alt="${esc(item.nome||`Foto ${i+1} de ${l.nome}`)}" loading="lazy"><span class="gal-zoom" aria-hidden="true">⌕</span>${item.nome?`<span class="gal-product-name">${esc(item.nome)}</span>`:''}</button>`).join('')||'<p>Esta loja ainda não possui fotos adicionais.</p>'}</div>
+async function detail(id){let l=lojas.find(x=>String(x.id)===String(id));if(!l){app.innerHTML='<div class="msg">Carregando estabelecimento…</div>';const {data,error}=await sb.from('Lojas').select('*').eq('id',id).eq('ativo',true).maybeSingle();if(error||!data){home();return}l=norm(data);lojas=[l];}if(!ratingStats[String(id)]){const {data:rs,error:re}=await sb.rpc('avaliacoes_publicas_lojas_por_ids',{p_loja_ids:[Number(id)]});if(!re)(rs||[]).forEach(x=>ratingStats[String(x.loja_id)]={media:Number(x.media||0),total:Number(x.total||0)});}let phone=digits(l.wpp);let mapsUrl=l.end?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.end):'';let instagram=String(l.insta||'').trim();let instagramUrl=instagram?( /^https?:\/\//i.test(instagram)?instagram:'https://www.instagram.com/'+instagram.replace(/^@/,'').replace(/^\/+|\/+$/g,'')+'/' ):'';ratingDraft=null;app.innerHTML=`<div class="pg"><div class="w"><div class="ban" style="${l.banner?`background-image:url('${esc(l.banner)}')`:''}"><button class="back ibtn" onclick="go('')" aria-label="Voltar" title="Voltar"><span class="ic ic-voltar" aria-hidden="true"></span></button></div><div class="cols"><main><div class="box detail-intro"><div class="detail-kicker"><span></span> CONHEÇA ESTE ESTABELECIMENTO</div><h2>${esc(l.nome)}</h2><p>${esc(l.desc||"Conheça os produtos e serviços deste estabelecimento.")}</p><div class="detail-share-row"><button type="button" class="share-store-btn" onclick="compartilharLoja(${l.id})" aria-label="Compartilhar ${esc(l.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg><span>Compartilhar</span></button></div></div><section class="box product-showcase" aria-labelledby="product-showcase-title"><div class="showcase-topline"><span class="showcase-eyebrow">VITRINE DE PRODUTOS</span>${l.galeria.length?`<span class="showcase-count">${l.galeria.length} ${l.galeria.length===1?'foto':'fotos'}</span>`:''}</div><div class="showcase-heading"><div><h3 id="product-showcase-title">${l.galeria.length?'Olha só o que você encontra por aqui!':'Conheça este estabelecimento'}</h3><p>${l.galeria.length?'Confira os produtos em destaque e encontre algo que combina com você.':'Em breve, este estabelecimento terá fotos dos seus produtos por aqui.'}</p></div><span class="showcase-spark" aria-hidden="true">✦</span></div><div class="gal">${l.galeria.map((item,i)=>`<button type="button" class="gal-item ${i===0?'gal-featured':''}" onclick="abrirFotoGaleria(${i})" aria-label="Ampliar ${esc(item.nome||`foto ${i+1}`)}"><img src="${esc(item.url)}" alt="${esc(item.nome||`Foto ${i+1} de ${l.nome}`)}" loading="lazy"><span class="gal-zoom" aria-hidden="true">⌕</span>${item.nome?`<span class="gal-product-name">${esc(item.nome)}</span>`:''}</button>`).join('')||'<div class="showcase-empty"><span aria-hidden="true">📸</span><strong>Novidades chegando!</strong><p>Este estabelecimento ainda não adicionou fotos de produtos.</p></div>'}</div><div class="showcase-footnote">Toque em uma foto para ver todos os detalhes.</div></section>
 <div class="gallery-viewer" id="gallery-viewer" aria-hidden="true" onclick="fecharFotoGaleria(event)">
  <button type="button" class="gallery-close" onclick="fecharFotoGaleria(event)" aria-label="Fechar visualização">×</button>
  <button type="button" class="gallery-nav gallery-prev" onclick="moverFotoGaleria(-1,event)" aria-label="Foto anterior">‹</button>
@@ -2091,7 +2120,8 @@ async function detail(id){let l=lojas.find(x=>String(x.id)===String(id));if(!l){
  </figure>
  <button type="button" class="gallery-nav gallery-next" onclick="moverFotoGaleria(1,event)" aria-label="Próxima foto">›</button>
  <div class="gallery-counter" id="gallery-viewer-counter"></div>
-</div></div></main><aside><div class="box"><h3>Informações de contato</h3>${l.end?`<a class="contact-link" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer"><span class="ci">📍</span><span><b>Endereço</b>${esc(l.end)}<br><span style="color:#15803d">Abrir no Google Maps ↗</span></span></a>`:''}${l.horario?horarioMarkup(l.horario):''}${instagramUrl?`<a class="contact-link" href="${esc(instagramUrl)}" target="_blank" rel="noopener noreferrer"><span class="ci">◎</span><span><b>Instagram oficial</b>${esc(instagram)}<br><span style="color:#15803d">Abrir perfil ↗</span></span></a>`:''}<a class="wa" href="https://wa.me/55${phone}" onclick="return abrirWhatsApp(event,${l.id},'${phone}')">Conversar pelo WhatsApp</a></div></aside></div></div></div><footer class="site-footer" id="rodape"><div class="footer-simple"><strong>Gostou do Portal e quer fazer parte? Entre em contato conosco.</strong><div class="footer-simple-links"><a href="https://instagram.com/portaldevendasjaguar" target="_blank" rel="noopener">@portaldevendasjaguar</a><a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a></div><small>© ${new Date().getFullYear()} Portal de Vendas Jaguar · Jaguaruana, Ceará</small></div></footer>`;registrar(Number(id),'visita').catch(e=>console.error('Falha ao registrar visita:',e));}
+ </div>
+${l.produtos_servicos.length?`<section class="payment-section products-section"><h4>Produtos e serviços</h4><div class="payment-chips">${l.produtos_servicos.map(item=>`<span class="payment-chip"><span aria-hidden="true">✓</span>${esc(item)}</span>`).join('')}</div></section>`:''}${l.formas_pagamento.length?`<section class="payment-section"><h4>Formas de pagamento</h4><div class="payment-chips">${l.formas_pagamento.map(item=>`<span class="payment-chip"><span aria-hidden="true">✓</span>${esc(item)}</span>`).join('')}</div></section>`:''}<div class="box rating-box-compact" id="rating-box"><h3>Avalie esta loja</h3><div class="rating-current"><strong>${(ratingStats[l.id]?.media||0).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}</strong> <span class="stars-display">${'★'.repeat(Math.round(ratingStats[l.id]?.media||0))}${'☆'.repeat(5-Math.round(ratingStats[l.id]?.media||0))}</span><small>${ratingStats[l.id]?.total||0} avaliação(ões)</small></div><div class="rate-row"><div class="rate-actions"><button type="button" class="rate-zero" data-nota="0" aria-pressed="false" onclick="selecionarNota(0)" aria-label="Selecionar zero">0</button>${[1,2,3,4,5].map(n=>`<button type="button" class="rate-star" data-nota="${n}" aria-pressed="false" aria-label="Selecionar ${n} estrela(s)" onclick="selecionarNota(${n})">★</button>`).join('')}</div><button type="button" class="btn s rating-save ibtn" onclick="avaliarLoja(${l.id})" aria-label="Salvar avaliação" title="Salvar avaliação"><span class="ic ic-salvar" aria-hidden="true"></span></button></div><small id="rating-status" class="rating-status">${ratingLoadError?'Não foi possível carregar as avaliações. Execute o SQL atualizado no Supabase.': 'Escolha sua nota; ela só será registrada ao clicar em Salvar avaliação.'}</small></div></main><aside><div class="box"><h3>Informações de contato</h3>${l.end?`<a class="contact-link" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer"><span class="ci">📍</span><span><b>Endereço</b>${esc(l.end)}<br><span style="color:#15803d">Abrir no Google Maps ↗</span></span></a>`:''}${l.horario?horarioMarkup(l.horario):''}${instagramUrl?`<a class="contact-link" href="${esc(instagramUrl)}" target="_blank" rel="noopener noreferrer"><span class="ci">◎</span><span><b>Instagram oficial</b>${esc(instagram)}<br><span style="color:#15803d">Abrir perfil ↗</span></span></a>`:''}<a class="wa" href="https://wa.me/55${phone}" onclick="return abrirWhatsApp(event,${l.id},'${phone}')">Conversar pelo WhatsApp</a></div></aside></div></div></div><footer class="site-footer" id="rodape"><div class="footer-simple"><strong>Gostou do Portal e quer fazer parte? Entre em contato conosco.</strong><div class="footer-simple-links"><a href="https://instagram.com/portaldevendasjaguar" target="_blank" rel="noopener">@portaldevendasjaguar</a><a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a></div><small>© ${new Date().getFullYear()} Portal de Vendas Jaguar · Jaguaruana, Ceará</small></div></footer>`;registrar(Number(id),'visita').catch(e=>console.error('Falha ao registrar visita:',e));}
 async function compartilharLoja(id){
  const loja=lojas.find(x=>String(x.id)===String(id));
  if(!loja)return;
@@ -2215,7 +2245,129 @@ async function sair(){const {error}=await sb.auth.signOut();if(error){alert('Nã
 async function addCat(){let n=document.getElementById('nc').value.trim();if(!n)return;const {data,error}=await sb.from('categorias').insert({categoria:n}).select('id,categoria').single();if(error)alert(error.message);else{cats.push({id:data.id,nome:data.categoria});admin()}}
 async function delCat(id){if(!confirm('Excluir categoria?'))return;let {error}=await sb.from('categorias').delete().eq('id',id);if(error)alert(error.message);else{cats=cats.filter(c=>String(c.id)!==String(id));admin()}}
 async function delLoja(id){if(!confirm('Excluir esta loja?'))return;let {error}=await sb.from('Lojas').delete().eq('id',id);if(error)alert(error.message);else{lojas=lojas.filter(l=>String(l.id)!==String(id));await loadAdminStores(adminPage)}}
-async function form(id){let l=id?lojas.find(x=>String(x.id)===String(id)):null;if(id&&!l){app.innerHTML='<div class="msg">Carregando cadastro…</div>';const {data,error}=await sb.from('Lojas').select('*').eq('id',id).maybeSingle();if(error||!data){alert('Não foi possível localizar esta loja.');go('admin');return;}l=norm(data);}draft=l?{...l,galeria:[...l.galeria]}:{ativo:true,galeria:[],produtos_servicos:[],formas_pagamento:[]};app.innerHTML=`<div class="ad"><button class="btn s ibtn" onclick="go('admin')" aria-label="Voltar" title="Voltar"><span class="ic ic-voltar" aria-hidden="true"></span></button><h2>${id?'Editar':'Nova'} loja</h2><form class="f" id="sf"><label>Nome<input name="nome" required value="${esc(draft.nome)}"></label><label>Categoria<select name="categoria" required><option value="">Selecione</option>${cats.map(c=>`<option ${c.nome===draft.cat?'selected':''}>${esc(c.nome)}</option>`).join('')}</select></label><label>Descrição<textarea name="descricao">${esc(draft.desc)}</textarea></label><label>Endereço<input name="endereco" value="${esc(draft.end)}"></label><label>Telefone / WhatsApp<input name="telefone_whatsapp" value="${esc(draft.wpp)}" required></label><label>Horário<input name="horario_atendimento" value="${esc(draft.horario)}"></label><label>Produtos e serviços <textarea name="produtos_servicos_texto" rows="4" placeholder="Ex.: Salgados, Tapiocas recheadas, Sanduíches">${esc(draft.produtos_servicos.join('\n'))}</textarea><span class="file-hint">Separe os itens por vírgula ou coloque um item por linha. Ex.: Pastéis, Tapiocas, Sucos.</span></label><fieldset class="payment-options-field"><legend>Formas de pagamento</legend><div class="payment-options">${['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Transferência bancária','Vale-alimentação','Vale-refeição'].map((op,i)=>`<label class="payment-option"><input type="checkbox" name="formas_pagamento_opcao" value="${esc(op)}" ${draft.formas_pagamento.includes(op)?'checked':''}><span>${esc(op)}</span></label>`).join('')}</div><span class="file-hint">Selecione todas as formas de pagamento aceitas pelo estabelecimento.</span></fieldset><label>Instagram<input name="instagram" value="${esc(draft.insta)}"></label><label>Imagem do card<input type="file" id="logo" accept="image/*"><div class="upload-previews" id="preview-logo"></div><span class="file-hint">A imagem será comprimida automaticamente antes do envio (máximo final: 120 KB).</span></label><label>Banner<input type="file" id="banner" accept="image/*"><div class="upload-previews" id="preview-banner"></div><span class="file-hint">Dimensões obrigatórias: 1137 × 380 px. Compressão automática (máximo final: 120 KB).</span></label><label>Galeria de produtos<input type="file" id="galeria" accept="image/*" multiple><div class="upload-previews product-gallery-previews" id="preview-galeria"></div><span class="file-hint">Adicione uma foto por produto e informe o nome que aparecerá junto dela. Todas as fotos serão comprimidas automaticamente (máximo final: 120 KB por foto).</span></label><label><input type="checkbox" name="ativo" ${draft.ativo!==false?'checked':''}> Loja ativa</label><div class="err" id="er" aria-live="polite"></div><button class="btn ibtn" id="save-store" aria-label="Salvar loja" title="Salvar loja"><span class="ic ic-salvar" aria-hidden="true"></span></button></form></div>`;
+const DIAS_HORARIO=[{n:1,s:'Seg',l:'Segunda'},{n:2,s:'Ter',l:'Terça'},{n:3,s:'Qua',l:'Quarta'},{n:4,s:'Qui',l:'Quinta'},{n:5,s:'Sex',l:'Sexta'},{n:6,s:'Sab',l:'Sábado'},{n:0,s:'Dom',l:'Domingo'}];
+function horarioEmMinutos(minutos){if(!Number.isFinite(minutos))return '';const m=((minutos%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function horarioParaCampos(raw){const agenda=interpretarHorario(raw);const campos={};DIAS_HORARIO.forEach(d=>{const item=agenda?.[d.n];const intervalo=item?.intervalos?.[0];campos[d.n]={fechado:!!(item?.definido&&!item.intervalos.length),inicio:intervalo?horarioEmMinutos(intervalo[0]):'',fim:intervalo?horarioEmMinutos(intervalo[1]):''}});return campos}
+function renderHorarioEditor(raw){
+ const campos=horarioParaCampos(raw);
+ return `<fieldset class="schedule-editor"><legend>Horários de atendimento</legend>
+ <p class="schedule-help">Você pode preencher cada dia separadamente ou definir um horário padrão e aplicar de uma só vez.</p>
+ <div class="schedule-quick">
+  <div class="schedule-quick-title"><strong>Preenchimento rápido</strong><small>Defina um horário e escolha onde aplicar</small></div>
+  <div class="schedule-quick-fields"><label>Abre às<input type="time" id="schedule-default-start" value="08:00"></label><label>Fecha às<input type="time" id="schedule-default-end" value="18:00"></label></div>
+  <div class="schedule-quick-actions"><button type="button" class="schedule-action" data-schedule-apply="weekdays">Aplicar de segunda a sexta</button><button type="button" class="schedule-action" data-schedule-apply="all">Aplicar todos os dias</button><button type="button" class="schedule-action secondary" data-schedule-apply="weekend">Marcar fim de semana como fechado</button></div>
+ </div>
+ <div class="schedule-days">${DIAS_HORARIO.map(d=>{const v=campos[d.n];return `<div class="schedule-day" data-day="${d.n}"><div class="schedule-day-head"><strong>${d.l}</strong><label class="schedule-closed"><input type="checkbox" class="schedule-closed-toggle" ${v.fechado?'checked':''}> Não atende</label></div><div class="schedule-times"><label>Abre às <input type="time" class="schedule-start" value="${v.inicio}" ${v.fechado?'disabled':''}></label><label>Fecha às <input type="time" class="schedule-end" value="${v.fim}" ${v.fechado?'disabled':''}></label></div></div>`}).join('')}</div>
+ <input type="hidden" name="horario_atendimento" id="horario_atendimento" value="${esc(raw||'')}">
+ <div class="schedule-result"><span>Resumo dos horários</span><output id="schedule-preview">${esc(raw||'Os horários escolhidos aparecerão aqui.')}</output></div></fieldset>`
+}
+function atualizarHorarioCadastro(){const hidden=document.getElementById('horario_atendimento'),preview=document.getElementById('schedule-preview');if(!hidden)return;const partes=[];for(const d of DIAS_HORARIO){const row=document.querySelector(`.schedule-day[data-day="${d.n}"]`);if(!row)continue;const fechado=row.querySelector('.schedule-closed-toggle').checked;const inicio=row.querySelector('.schedule-start').value,fim=row.querySelector('.schedule-end').value;if(fechado){partes.push(`${d.s}: Fechado`);continue}if(inicio&&fim){partes.push(`${d.s}: ${inicio} às ${fim}`)}else if(inicio||fim){partes.push(`${d.s}: ${inicio||'—'} às ${fim||'—'}`)}}hidden.value=partes.join(' | ');if(preview)preview.textContent=hidden.value||'Os horários escolhidos aparecerão aqui.'}
+function aplicarHorarioRapido(tipo){
+ const inicio=document.getElementById('schedule-default-start')?.value||'08:00',fim=document.getElementById('schedule-default-end')?.value||'18:00';
+ if(tipo!=='weekend'&&(!inicio||!fim||fim<=inicio)){alert('Informe um horário de abertura e um horário de fechamento válidos.');return}
+ document.querySelectorAll('.schedule-day').forEach(row=>{
+  const dia=Number(row.dataset.day),aplicar=tipo==='all'||(tipo==='weekdays'&&dia>=1&&dia<=5)||(tipo==='weekend'&&(dia===0||dia===6));
+  if(!aplicar)return;
+  const fechado=row.querySelector('.schedule-closed-toggle'),inputs=row.querySelectorAll('input[type="time"]');
+  if(tipo==='weekend'){fechado.checked=true;inputs.forEach(i=>{i.disabled=true;i.value=''});}
+  else{fechado.checked=false;inputs[0].disabled=false;inputs[1].disabled=false;inputs[0].value=inicio;inputs[1].value=fim;}
+ });
+ atualizarHorarioCadastro();
+}
+function ativarHorarioCadastro(){
+ document.querySelectorAll('.schedule-day').forEach(row=>{const toggle=row.querySelector('.schedule-closed-toggle');toggle.addEventListener('change',()=>{row.querySelectorAll('input[type="time"]').forEach(input=>{input.disabled=toggle.checked;if(toggle.checked)input.value=''});atualizarHorarioCadastro()});row.querySelectorAll('input[type="time"]').forEach(input=>input.addEventListener('change',atualizarHorarioCadastro))});
+ document.querySelectorAll('[data-schedule-apply]').forEach(button=>button.addEventListener('click',()=>aplicarHorarioRapido(button.dataset.scheduleApply)));
+ atualizarHorarioCadastro();
+}
+function dataISO(offset=0){const d=new Date();d.setDate(d.getDate()+Number(offset||0));return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function renderSubscriptionEditor(plan,legacyMode='teste',isExisting=false){
+ const mode=plan?.modo_assinatura||(isExisting?'none':(legacyMode==='vip'?'vip':'teste'));
+ const start=plan?.data_inicio_teste||dataISO(),end=plan?.data_final_teste||dataISO(30);
+ const due=plan?.data_vencimento||dataISO(30),category=plan?.categoria_vip||'normal',paid=plan?.data_pagamento||'';
+ return `<section class="subscription-editor"><div class="subscription-editor-head"><strong>Assinatura do estabelecimento</strong><span>Os dados serão salvos na mesma gestão de assinaturas do Portal.</span></div><label>Tipo de assinatura<select id="store-plan-mode" name="tipo_assinatura"><option value="teste" ${mode==='teste'?'selected':''}>Teste grátis</option><option value="vip" ${mode==='vip'?'selected':''}>VIP</option><option value="none" ${mode==='none'?'selected':''}>Sem assinatura</option></select></label><div id="store-test-fields" class="subscription-fields" ${mode!=='teste'?'hidden':''}><div class="two"><label>Início do teste<input type="date" id="store-test-start" value="${start}" disabled aria-readonly="true" title="Data definida automaticamente"></label><label>Fim do teste<input type="date" id="store-test-end" value="${end}" disabled aria-readonly="true" title="Data definida automaticamente"></label></div><small>As datas são definidas automaticamente: início na data do cadastro e término após 30 dias. Não é possível alterá-las manualmente.</small></div><div id="store-vip-fields" class="subscription-fields" ${mode!=='vip'?'hidden':''}><label>Categoria VIP<select id="store-vip-category"><option value="normal" ${category==='normal'?'selected':''}>VIP normal — preço integral</option><option value="promocional" ${category==='promocional'?'selected':''}>VIP promocional — com desconto</option></select></label><div class="two"><label>Data de vencimento<input type="date" id="store-vip-due" value="${due}" disabled aria-readonly="true" title="Data definida automaticamente"></label><label>Data de pagamento <span class="file-hint">Opcional</span><input type="date" id="store-vip-paid" value="${paid}"></label></div><small>O vencimento é definido automaticamente para 30 dias após a data atual e não pode ser alterado. A data de pagamento continua opcional: informe-a somente quando o pagamento for realizado. Se ficar em branco, a gestão mostrará a assinatura como aguardando pagamento.</small></div></section>`
+}
+function toggleSubscriptionFields(){const mode=document.getElementById('store-plan-mode')?.value;const test=document.getElementById('store-test-fields'),vip=document.getElementById('store-vip-fields');if(test)test.hidden=mode!=='teste';if(vip)vip.hidden=mode!=='vip'}
+function normalizarEnderecoBR(valor){
+ let t=String(valor||'').trim().replace(/\s+/g,' ').replace(/[;,]+\s*/g,', ').replace(/\s*,\s*/g,', ').replace(/,+/g,',').replace(/^,|,$/g,'');
+ if(!t)return '';
+ t=t.replace(/\b(?:n[º°.]|nº)\s*(\d{1,6})\b/gi,(m,n)=>`nº ${n}`);
+ const minusculas=new Set(['de','da','do','das','dos','e','em','no','na','nos','nas']);
+ t=t.toLocaleLowerCase('pt-BR').split(/(\s+|,\s*)/).map((parte,i)=>{
+  if(!parte||/^\s+$/.test(parte)||parte===', ')return parte;
+  if(/^nº\s*\d+$/i.test(parte))return parte.replace(/nº/i,'nº');
+  if(/^(ce|br|uf)$/i.test(parte))return parte.toUpperCase();
+  if(i>0&&minusculas.has(parte))return parte;
+  return parte.charAt(0).toLocaleUpperCase('pt-BR')+parte.slice(1);
+ }).join('');
+ t=t.replace(/\s+(\d{1,6})\s+(centro)\s+(jaguaruana)\s+(?:ce|ceará)\b/i,', nº $1, Centro, Jaguaruana - CE');
+ t=t.replace(/\b(jaguaruana)\b/gi,'Jaguaruana').replace(/\b(ceará)\b/gi,'Ceará').replace(/\bce\b/gi,'CE').replace(/\s+-\s+/g,' - ');
+ if(!/\bBrasil\b/i.test(t))t+=', Brasil';
+ return t;
+}
+function vincularFerramentasEndereco(){
+ const campo=document.getElementById('store-address'),visivel=document.getElementById('store-address-visible'),status=document.getElementById('address-status');
+ const tools=document.getElementById('address-tools'),externalDisplay=document.getElementById('external-address-display');
+ const formatButton=document.getElementById('format-address'),mapsButton=document.getElementById('search-address');
+ const btnEst=document.getElementById('address-mode-establishment'),btnExt=document.getElementById('address-mode-external');
+ if(!campo||!visivel)return;
+ let modoExterno=String(campo.value||'').trim().toLocaleLowerCase('pt-BR')==='atuação externa';
+ if(modoExterno)visivel.value='';
+ function aplicarModo(externo){
+  modoExterno=externo;
+  btnEst?.setAttribute('aria-pressed',String(!externo));btnExt?.setAttribute('aria-pressed',String(externo));
+  visivel.hidden=externo;externalDisplay.hidden=!externo;
+  tools.hidden=false;
+  if(formatButton)formatButton.hidden=externo;
+  if(mapsButton){mapsButton.disabled=externo;mapsButton.setAttribute('aria-disabled',String(externo));}
+  campo.value=externo?'Atuação externa':visivel.value.trim();
+  if(status)status.textContent=externo?'O cadastro será identificado como atuação externa.':'Digite o endereço completo do estabelecimento.';
+ }
+ btnEst?.addEventListener('click',()=>aplicarModo(false));
+ btnExt?.addEventListener('click',()=>aplicarModo(true));
+ visivel.addEventListener('input',()=>{if(!modoExterno)campo.value=visivel.value});
+ document.getElementById('format-address')?.addEventListener('click',()=>{const antes=visivel.value;visivel.value=normalizarEnderecoBR(antes);campo.value=visivel.value;if(status)status.textContent=visivel.value?'Endereço padronizado. Confira os dados e, se desejar, use “Buscar no Google Maps”.':'Informe um endereço para padronizar.';});
+ document.getElementById('search-address')?.addEventListener('click',()=>{const valor=normalizarEnderecoBR(visivel.value);if(!valor){if(status)status.textContent='Informe o endereço antes de fazer a busca.';visivel.focus();return;}visivel.value=valor;campo.value=valor;const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(valor);window.open(url,'_blank','noopener,noreferrer');if(status)status.textContent='Busca aberta no Google Maps. Confira se o resultado corresponde ao endereço do estabelecimento.';});
+ visivel.addEventListener('blur',()=>{if(!modoExterno&&visivel.value.trim()){visivel.value=normalizarEnderecoBR(visivel.value);campo.value=visivel.value}});
+ aplicarModo(modoExterno);
+}
+function maskWhatsapp(value){const d=String(value||'').replace(/\D/g,'').slice(0,11);if(!d)return '';if(d.length<=2)return '('+d;if(d.length<=6)return '('+d.slice(0,2)+') '+d.slice(2);if(d.length<=10)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7)}
+async function form(id){let l=id?lojas.find(x=>String(x.id)===String(id)):null;if(id&&!l){app.innerHTML='<div class="msg">Carregando cadastro…</div>';const {data,error}=await sb.from('Lojas').select('*').eq('id',id).maybeSingle();if(error||!data){alert('Não foi possível localizar esta loja.');go('admin');return;}l=norm(data);}let currentSubscription=null;if(id){const {data,error}=await sb.from('assinaturas_lojas').select('*').eq('loja_id',Number(id)).maybeSingle();if(error){alert('Não foi possível carregar a assinatura desta loja. Verifique se a migração de integração foi executada no Supabase. Detalhe: '+error.message);go('admin');return;}currentSubscription=data||null;}draft=l?{...l,galeria:[...l.galeria]}:{ativo:true,galeria:[],produtos_servicos:[],formas_pagamento:[]};app.innerHTML=`<div class="ad"><button class="btn s ibtn" onclick="go('admin')" aria-label="Voltar" title="Voltar"><span class="ic ic-voltar" aria-hidden="true"></span></button><h2>${id?'Editar':'Nova'} loja</h2><form class="f" id="sf">${renderSubscriptionEditor(currentSubscription,draft.tipo_assinatura||'teste',!!id)}<label>Nome do estabelecimento<input name="nome" required value="${esc(draft.nome)}" placeholder="Ex.: Padaria do Centro"><span class="file-hint">Digite o nome pelo qual os clientes conhecem sua loja ou negócio.</span></label><label>Categoria<select name="categoria" required><option value="">Selecione</option>${cats.map(c=>`<option ${c.nome===draft.cat?'selected':''}>${esc(c.nome)}</option>`).join('')}</select><span class="file-hint">Escolha a área principal do negócio. Ex.: Alimentação, Beleza, Moda ou Serviços.</span></label><label>Descrição<textarea name="descricao" placeholder="Ex.: Padaria que produz pães, bolos e salgados fresquinhos todos os dias.">${esc(draft.desc)}</textarea><span class="file-hint">Conte em poucas frases o que o estabelecimento oferece e o que o cliente encontra nele.</span></label><div class="address-mode-field">
+ <label class="address-mode-title">ENDEREÇO COMPLETO <span>*</span></label>
+ <div class="address-mode-options" role="group" aria-label="Tipo de endereço">
+  <button type="button" class="address-mode-option" id="address-mode-establishment" aria-pressed="true">Endereço do estabelecimento</button>
+  <button type="button" class="address-mode-option" id="address-mode-external" aria-pressed="false">Atuação externa</button>
+ </div>
+ <input type="hidden" name="endereco" id="store-address" value="${esc(draft.end)}">
+ <input type="text" id="store-address-visible" class="address-visible-input" value="${esc(draft.end)}" placeholder="Rua, número, bairro, cidade - estado, CEP" autocomplete="street-address">
+ <div id="external-address-display" class="external-address-display" hidden>Atuação externa</div>
+ <div class="address-tools" id="address-tools"><button type="button" class="btn s" id="format-address">Padronizar endereço</button><button type="button" class="btn s" id="search-address">Buscar no Google Maps</button></div>
+ <small class="file-hint" id="address-status" aria-live="polite">Digite o endereço completo do estabelecimento.</small>
+</div>${renderHorarioEditor(draft.horario)}<label>Telefone / WhatsApp<input name="telefone_whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" value="${esc(maskWhatsapp(draft.wpp))}" required placeholder="(88) 99999-9999"></label><section class="products-services-editor" aria-labelledby="products-services-title"><div class="products-services-heading"><div><strong id="products-services-title">Produtos e serviços</strong><small>Adicione os principais itens que seu negócio oferece.</small></div><span class="products-services-total" id="products-services-total">0 itens</span></div><div class="products-services-add-row"><input type="text" id="product-service-input" placeholder="Ex.: Pão francês, corte masculino..." autocomplete="off" maxlength="80" aria-label="Nome do produto ou serviço"><button type="button" class="products-services-add" id="add-product-service" aria-label="Adicionar produto ou serviço" title="Adicionar">＋ <span>Adicionar</span></button></div><div class="products-services-list" id="products-services-list" aria-live="polite"></div><span class="file-hint">Digite um produto ou serviço e clique em Adicionar. Você pode excluir qualquer item quando quiser.</span><textarea name="produtos_servicos_texto" id="produtos-servicos-hidden" hidden>${esc(draft.produtos_servicos.join('\n'))}</textarea></section><fieldset class="payment-options-field"><legend>Formas de pagamento</legend><div class="payment-options">${['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Transferência bancária','Vale-alimentação','Vale-refeição'].map((op,i)=>`<label class="payment-option"><input type="checkbox" name="formas_pagamento_opcao" value="${esc(op)}" ${draft.formas_pagamento.includes(op)?'checked':''}><span>${esc(op)}</span></label>`).join('')}</div><span class="file-hint">Selecione todas as formas de pagamento aceitas pelo estabelecimento.</span></fieldset><label>Instagram<small class="file-hint">Informe apenas o nome de usuário do perfil, sem precisar digitar o endereço completo.</small><span class="instagram-input-wrap"><span class="instagram-at" aria-hidden="true">@</span><input name="instagram" id="store-instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" value="${esc(String(draft.insta||'').trim().replace(/^@+/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/$/,''))}" placeholder="seunegocio" aria-label="Nome de usuário do Instagram"></span></label><label>Imagem do card<input type="file" id="logo" accept="image/*"><div class="upload-previews" id="preview-logo"></div><span class="file-hint">A imagem será comprimida automaticamente antes do envio (máximo final: 120 KB).</span></label><label>Banner<input type="file" id="banner" accept="image/*"><div class="upload-previews" id="preview-banner"></div><span class="file-hint">Dimensões obrigatórias: 1137 × 380 px. Compressão automática (máximo final: 120 KB).</span></label><section class="gallery-editor-field"><div class="gallery-editor-title"><div><strong>Galeria de produtos e serviços</strong><p>Adicione fotos para mostrar aos clientes o que seu negócio oferece.</p></div><span class="gallery-editor-icon" aria-hidden="true">▧</span></div><label class="gallery-add-label" for="galeria"><span class="gallery-add-symbol">＋</span><span><b>Adicionar fotos</b><small>Selecione uma ou várias imagens do seu computador</small></span><input type="file" id="galeria" accept="image/*" multiple></label><div class="gallery-howto"><b>Como preencher:</b> para cada foto, escreva um nome curto e fácil de entender. Ex.: <em>Bolo de chocolate</em>, <em>Combo de hambúrguer</em> ou <em>Manicure</em>. Use uma foto por item.</div><div class="gallery-count" id="gallery-count" aria-live="polite"></div><div class="upload-previews product-gallery-previews" id="preview-galeria"></div><span class="file-hint">As fotos serão comprimidas automaticamente antes do envio (até 120 KB por foto). O nome informado aparecerá junto da imagem na página da loja.</span></section><label><input type="checkbox" name="ativo" ${draft.ativo!==false?'checked':''}> Loja ativa</label><div class="err" id="er" aria-live="polite"></div><button class="btn ibtn save-store-button" id="save-store" aria-label="Salvar loja" title="Salvar loja"><span class="ic ic-salvar" aria-hidden="true"></span> Salvar cadastro</button></form></div>`;
+// Editor dinâmico de produtos e serviços: mantém o formato de lista salvo no cadastro.
+const productsServices=[...new Set((draft.produtos_servicos||[]).map(v=>String(v||'').trim()).filter(Boolean))];
+const psInput=document.getElementById('product-service-input');
+const psList=document.getElementById('products-services-list');
+const psHidden=document.getElementById('produtos-servicos-hidden');
+const psTotal=document.getElementById('products-services-total');
+function renderProductsServices(){
+ if(!psList||!psHidden)return;
+ psList.replaceChildren();
+ productsServices.forEach((item,index)=>{
+  const chip=document.createElement('span');chip.className='products-services-chip';
+  const check=document.createElement('span');check.className='products-services-check';check.textContent='✓';check.setAttribute('aria-hidden','true');
+  const name=document.createElement('span');name.className='products-services-name';name.textContent=item;
+  const remove=document.createElement('button');remove.type='button';remove.className='products-services-remove';remove.textContent='×';remove.title='Excluir '+item;remove.setAttribute('aria-label','Excluir '+item);
+  remove.addEventListener('click',()=>{productsServices.splice(index,1);renderProductsServices()});
+  chip.append(check,name,remove);psList.append(chip);
+ });
+ psHidden.value=productsServices.join('\n');
+ if(psTotal)psTotal.textContent=productsServices.length+(productsServices.length===1?' item':' itens');
+ if(!productsServices.length){const empty=document.createElement('div');empty.className='products-services-empty';empty.textContent='Nenhum produto ou serviço adicionado ainda.';psList.append(empty)}
+}
+function addProductService(){const value=String(psInput?.value||'').trim().replace(/\s+/g,' ');if(!value){psInput?.focus();return}if(productsServices.some(item=>item.toLocaleLowerCase('pt-BR')===value.toLocaleLowerCase('pt-BR'))){psInput.value='';psInput.focus();return}productsServices.push(value);psInput.value='';renderProductsServices();psInput.focus()}
+document.getElementById('add-product-service')?.addEventListener('click',addProductService);
+psInput?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addProductService()}});
+renderProductsServices();
 function storagePathFromPublicUrl(url){
  try{const u=new URL(url);if(u.origin!==new URL(SUPABASE_URL).origin)return null;const marker='/storage/v1/object/public/fotos_lojas/';const at=u.pathname.indexOf(marker);if(at<0)return null;return decodeURIComponent(u.pathname.slice(at+marker.length)).split('?')[0]}catch{return null}
 }
@@ -2224,11 +2376,14 @@ function refreshUploadPreviews(){
  const logoBox=document.getElementById('preview-logo'),bannerBox=document.getElementById('preview-banner'),galBox=document.getElementById('preview-galeria');if(!logoBox||!bannerBox||!galBox)return;
  const one=(kind,current)=>{const input=document.getElementById(kind),file=input.files?.[0];if(file){const url=URL.createObjectURL(file);return previewThumb(url,file.name,'new-one',kind)}return current?previewThumb(current,kind==='logo'?'Imagem atual do card':'Banner atual','stored',kind):'<span class="upload-empty">Nenhuma imagem cadastrada.</span>'};
  logoBox.innerHTML=one('logo',draft.logo);bannerBox.innerHTML=one('banner',draft.banner);
- const files=[...document.getElementById('galeria').files];let html=draft.galeria.map((item,i)=>`<div class="product-upload-card"><img src="${esc(item.url)}" alt="${esc(item.nome||'Produto')}"><label>Nome do produto<input class="gallery-product-name" data-gallery-stored="${i}" type="text" maxlength="80" placeholder="Ex.: Bolo de chocolate" value="${esc(item.nome||'')}"></label><button type="button" class="upload-remove" data-remove-action="stored" data-remove-kind="galeria" data-remove-index="${i}" aria-label="Remover produto">×</button></div>`).join('');
- html+=files.map((file,i)=>{const url=URL.createObjectURL(file);const nome=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');return `<div class="product-upload-card"><img src="${url}" alt="Prévia do produto"><label>Nome do produto<input class="gallery-product-name" data-gallery-new="${i}" type="text" maxlength="80" required placeholder="Ex.: Bolo de chocolate" value="${esc(nome)}"></label><button type="button" class="upload-remove" data-remove-action="new-gallery" data-remove-index="${i}" aria-label="Remover produto">×</button></div>`}).join('');galBox.innerHTML=html||'<span class="upload-empty">Nenhum produto cadastrado na galeria.</span>';
+ const files=[...document.getElementById('galeria').files];
+ const productCard=(url,alt,name,index,isNew)=>`<article class="product-upload-card"><div class="product-upload-card-head"><strong>Item ${index+1}</strong><span>${isNew?'Nova foto':'Já cadastrada'}</span></div><div class="upload-thumb product-upload-thumb"><img src="${esc(url)}" alt="${esc(alt)}" loading="lazy"><button type="button" class="upload-remove" data-remove-action="${isNew?'new-gallery':'stored'}" data-remove-kind="galeria" data-remove-index="${index}" aria-label="Remover ${esc(alt)}" title="Remover foto">×</button></div><label>Nome que aparecerá na loja<input class="gallery-product-name" data-gallery-${isNew?'new':'stored'}="${index}" type="text" maxlength="80" ${isNew?'required':''} placeholder="Ex.: Bolo de chocolate" value="${esc(name)}"><small>Identifique o produto ou serviço mostrado na foto.</small></label></article>`;
+ let html=draft.galeria.map((item,i)=>productCard(item.url,item.nome||'Produto',item.nome||'',i,false)).join('');
+ html+=files.map((file,i)=>{const url=URL.createObjectURL(file);const nome=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');return productCard(url,'Prévia do produto',nome,i,true)}).join('');
+ galBox.innerHTML=html||'<div class="upload-empty gallery-empty">Nenhuma foto adicionada ainda. Clique em <b>Adicionar fotos</b> para começar.</div>';const count=document.getElementById('gallery-count');if(count){const total=draft.galeria.length+files.length;count.textContent=total?`${total} ${total===1?'item na galeria':'itens na galeria'}`:'Sua galeria está vazia';}
 }
 function clearNewUpload(kind){const input=document.getElementById(kind);if(input)input.value='';refreshUploadPreviews()}
-function removeNewGallery(index){const input=document.getElementById('galeria');if(!input)return;const dt=new DataTransfer();[...input.files].forEach((file,i)=>{if(i!==index)dt.items.add(file)});input.files=dt.files;refreshUploadPreviews()}
+function removeNewGallery(index){const input=document.getElementById('galeria');if(!input)return;const dt=new DataTransfer();[...input.files].forEach((file,i)=>{if(i!==index)dt.items.add(file)});input.files=dt.files;input._arquivosAcumulados=[...dt.files];refreshUploadPreviews()}
 document.addEventListener('click',event=>{
  const button=event.target.closest('.upload-remove');if(!button)return;
  event.preventDefault();event.stopPropagation();
@@ -2269,10 +2424,28 @@ async function removeStoredImage(kind,index){
   if(err)err.textContent='Imagem excluída da loja e permanentemente do Storage do Supabase.';
  }catch(e){if(err)err.textContent='Não foi possível excluir a imagem: '+(e.message||e);buttons.forEach(b=>b.disabled=false)}
 }
-['logo','banner','galeria'].forEach(kind=>document.getElementById(kind)?.addEventListener('change',refreshUploadPreviews));refreshUploadPreviews();
+['logo','banner'].forEach(kind=>document.getElementById(kind)?.addEventListener('change',refreshUploadPreviews));
+// A seleção de arquivos em um input type=file normalmente substitui a seleção anterior.
+// Aqui acumulamos novas fotos para permitir adicionar produtos em várias etapas.
+const galeriaInput=document.getElementById('galeria');
+galeriaInput?.addEventListener('change',()=>{
+ const anteriores=[...(galeriaInput._arquivosAcumulados||[])];
+ const selecionados=[...galeriaInput.files];
+ const todos=[...anteriores];
+ for(const file of selecionados){
+  const duplicado=todos.some(item=>item.name===file.name&&item.size===file.size&&item.lastModified===file.lastModified);
+  if(!duplicado)todos.push(file);
+ }
+ const transfer=new DataTransfer();
+ todos.forEach(file=>transfer.items.add(file));
+ galeriaInput.files=transfer.files;
+ galeriaInput._arquivosAcumulados=[...transfer.files];
+ refreshUploadPreviews();
+});
+refreshUploadPreviews();
 async function validarImagem(file,rotulo,exigirBanner=false){if(!file)return;if(!file.type.startsWith('image/'))throw new Error(`${rotulo}: selecione um arquivo de imagem.`);if(exigirBanner){const url=URL.createObjectURL(file);try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Não foi possível ler as dimensões do banner.'));img.src=url});if(img.naturalWidth!==1137||img.naturalHeight!==380)throw new Error(`Banner: a imagem precisa ter exatamente 1137 × 380 px. A imagem selecionada tem ${img.naturalWidth} × ${img.naturalHeight} px.`)}finally{URL.revokeObjectURL(url)}}}
 async function comprimirImagem(file,rotulo,manterDimensoes=false){if(!file)return null;let img,url=URL.createObjectURL(file);try{img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error(`${rotulo}: não foi possível abrir a imagem.`));img.src=url});const originalW=img.naturalWidth,originalH=img.naturalHeight;let w=manterDimensoes?originalW:Math.min(originalW,1600),h=manterDimensoes?originalH:Math.round(originalH*(w/originalW));const limite=120*1024;let melhor=null;for(let escala=1;escala>=.4;escala-=.1){if(!manterDimensoes&&escala<1){w=Math.max(1,Math.round(Math.min(originalW,1600)*escala));h=Math.max(1,Math.round(Math.min(originalW,1600)*escala*originalH/originalW))}const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Não foi possível preparar a imagem para compressão.');ctx.drawImage(img,0,0,w,h);for(const qualidade of [.82,.72,.62,.52,.42,.32,.24]){const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',qualidade));if(!blob)throw new Error('O navegador não conseguiu comprimir a imagem.');if(!melhor||blob.size<melhor.size)melhor=blob;if(blob.size<=limite)return new File([blob],file.name.replace(/\.[^.]+$/,'')+'.webp',{type:'image/webp',lastModified:Date.now()})}if(manterDimensoes)break}if(!melhor||melhor.size>limite)throw new Error(`${rotulo}: não foi possível reduzir a imagem para até 120 KB mantendo ${manterDimensoes?'as dimensões obrigatórias do banner':'uma qualidade adequada'}. Selecione uma imagem menor.`);return new File([melhor],file.name.replace(/\.[^.]+$/,'')+'.webp',{type:'image/webp',lastModified:Date.now()})}finally{URL.revokeObjectURL(url)}}
-document.getElementById('sf').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,botao=document.getElementById('save-store'),erro=document.getElementById('er');botao.disabled=true;erro.textContent='Preparando e comprimindo as imagens…';try{let fd=new FormData(f),d=Object.fromEntries(fd.entries());d.ativo=f.ativo.checked;d.produtos_servicos=parseLista(fd.get('produtos_servicos_texto'));d.formas_pagamento=fd.getAll('formas_pagamento_opcao');delete d.formas_pagamento_opcao;delete d.produtos_servicos_texto;const logoOriginal=document.getElementById('logo').files[0],bannerOriginal=document.getElementById('banner').files[0],galeriaOriginal=[...document.getElementById('galeria').files];await validarImagem(logoOriginal,'Imagem do card');await validarImagem(bannerOriginal,'Banner',true);for(const file of galeriaOriginal)await validarImagem(file,'Foto da galeria');const [logoFile,bannerFile]=await Promise.all([comprimirImagem(logoOriginal,'Imagem do card'),comprimirImagem(bannerOriginal,'Banner',true)]);erro.textContent=galeriaOriginal.length?`Comprimindo ${galeriaOriginal.length} foto(s) em paralelo…`:'';const galeriaFiles=await Promise.all(galeriaOriginal.map((file,i)=>comprimirImagem(file,`Foto ${i+1} da galeria`)));const folder=(draft.nome||d.nome||'loja').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');async function upload(file,sub){if(!file)return null;const path=`${folder}/${sub}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const {error}=await sb.storage.from('fotos_lojas').upload(path,file,{upsert:true,contentType:file.type});if(error)throw error;return fileUrl(path)}erro.textContent='Enviando imagens otimizadas…';const nomesGaleria=[...document.querySelectorAll('[data-gallery-stored]')].reduce((acc,input)=>{acc[Number(input.dataset.galleryStored)]=input.value.trim();return acc},{});const nomesNovos=[...document.querySelectorAll('[data-gallery-new]')].reduce((acc,input)=>{acc[Number(input.dataset.galleryNew)]=input.value.trim();return acc},{});const [logo,banner,...galeriaUrls]=await Promise.all([upload(logoFile,'imagem_card'),upload(bannerFile,'banner'),...galeriaFiles.map(file=>upload(file,'galeria'))]);let gal=draft.galeria.map((item,i)=>({url:item.url,nome:nomesGaleria[i]??item.nome??''}));gal.push(...galeriaUrls.map((url,i)=>url?({url,nome:nomesNovos[i]||''}):null).filter(Boolean));d.imagem_card=logo||draft.logo||null;d.Banner=banner||draft.banner||null;d.galeria=JSON.stringify(gal);const result=id?await sb.from('Lojas').update(d).eq('id',id).select('*').single():await sb.from('Lojas').insert(d).select('*').single();if(result.error)throw result.error;const saved=norm(result.data),at=lojas.findIndex(x=>String(x.id)===String(saved.id));if(at>=0)lojas[at]=saved;else lojas.push(saved);await admin()}catch(err){erro.textContent='Erro ao salvar: '+err.message;botao.disabled=false}}}
+ativarHorarioCadastro();vincularFerramentasEndereco();const instagramInput=document.getElementById('store-instagram');if(instagramInput){instagramInput.addEventListener('input',()=>{const pos=instagramInput.selectionStart;const antes=instagramInput.value;instagramInput.value=antes.replace(/^@+/, '').replace(/[^a-zA-Z0-9._]/g,'').slice(0,30);const novaPos=Math.min(instagramInput.value.length,pos-(antes.length-instagramInput.value.length));instagramInput.setSelectionRange(Math.max(0,novaPos),Math.max(0,novaPos))})}const whatsappInput=document.querySelector('#sf [name="telefone_whatsapp"]');if(whatsappInput)whatsappInput.addEventListener('input',()=>{const start=whatsappInput.selectionStart;const before=whatsappInput.value;whatsappInput.value=maskWhatsapp(before);const pos=Math.min(whatsappInput.value.length,start+(whatsappInput.value.length-before.length));whatsappInput.setSelectionRange(pos,pos)});document.getElementById('store-plan-mode').addEventListener('change',toggleSubscriptionFields);toggleSubscriptionFields();document.getElementById('sf').onsubmit=async e=>{e.preventDefault();atualizarHorarioCadastro();const f=e.currentTarget,botao=document.getElementById('save-store'),erro=document.getElementById('er');botao.disabled=true;erro.textContent='Preparando e comprimindo as imagens…';try{if(!await isAdmin())throw new Error('Sua sessão administrativa expirou. Entre novamente para cadastrar ou editar lojas.');let fd=new FormData(f),d=Object.fromEntries(fd.entries());const planMode=document.getElementById('store-plan-mode').value;const planStart=document.getElementById('store-test-start').value,planEnd=document.getElementById('store-test-end').value,planDue=document.getElementById('store-vip-due').value,planPaid=document.getElementById('store-vip-paid').value,planCategory=document.getElementById('store-vip-category').value;if(planMode==='teste'&&(!planStart||!planEnd||planEnd<planStart))throw new Error('Confira as datas de início e fim do período de teste.');if(planMode==='vip'&&!planDue)throw new Error('Informe a data de vencimento da assinatura VIP.');if(planMode==='none')d.tipo_assinatura=draft.tipo_assinatura==='vip'?'vip':'teste';d.ativo=f.ativo.checked;const instagramUsuario=String(fd.get('instagram')||'').trim().replace(/^@+/, '').replace(/[^a-zA-Z0-9._]/g,'').slice(0,30);d.instagram=instagramUsuario?'@'+instagramUsuario:'';d.produtos_servicos=parseLista(fd.get('produtos_servicos_texto'));d.formas_pagamento=fd.getAll('formas_pagamento_opcao');delete d.formas_pagamento_opcao;delete d.produtos_servicos_texto;const logoOriginal=document.getElementById('logo').files[0],bannerOriginal=document.getElementById('banner').files[0],galeriaOriginal=[...document.getElementById('galeria').files];await validarImagem(logoOriginal,'Imagem do card');await validarImagem(bannerOriginal,'Banner',true);for(const file of galeriaOriginal)await validarImagem(file,'Foto da galeria');const [logoFile,bannerFile]=await Promise.all([comprimirImagem(logoOriginal,'Imagem do card'),comprimirImagem(bannerOriginal,'Banner',true)]);erro.textContent=galeriaOriginal.length?`Comprimindo ${galeriaOriginal.length} foto(s) em paralelo…`:'';const galeriaFiles=await Promise.all(galeriaOriginal.map((file,i)=>comprimirImagem(file,`Foto ${i+1} da galeria`)));const folder=(draft.nome||d.nome||'loja').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');async function upload(file,sub){if(!file)return null;const path=`${folder}/${sub}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const {error}=await sb.storage.from('fotos_lojas').upload(path,file,{upsert:true,contentType:file.type});if(error)throw error;return fileUrl(path)}erro.textContent='Enviando imagens otimizadas…';const nomesGaleria=[...document.querySelectorAll('[data-gallery-stored]')].reduce((acc,input)=>{acc[Number(input.dataset.galleryStored)]=input.value.trim();return acc},{});const nomesNovos=[...document.querySelectorAll('[data-gallery-new]')].reduce((acc,input)=>{acc[Number(input.dataset.galleryNew)]=input.value.trim();return acc},{});const [logo,banner,...galeriaUrls]=await Promise.all([upload(logoFile,'imagem_card'),upload(bannerFile,'banner'),...galeriaFiles.map(file=>upload(file,'galeria'))]);let gal=draft.galeria.map((item,i)=>({url:item.url,nome:nomesGaleria[i]??item.nome??''}));gal.push(...galeriaUrls.map((url,i)=>url?({url,nome:nomesNovos[i]||''}):null).filter(Boolean));d.imagem_card=logo||draft.logo||null;d.Banner=banner||draft.banner||null;d.galeria=JSON.stringify(gal);const result=id?await sb.from('Lojas').update(d).eq('id',id).select('*').single():await sb.from('Lojas').insert(d).select('*').single();if(result.error)throw result.error;const saved=norm(result.data);let changed=false,tipoEvento='',descricao='';if(planMode==='none'){changed=!!currentSubscription;if(currentSubscription){const {error:deletePlanError}=await sb.from('assinaturas_lojas').delete().eq('loja_id',Number(saved.id));if(deletePlanError)throw new Error('A loja foi salva, mas não foi possível remover a assinatura na Gestão de Assinaturas: '+deletePlanError.message);tipoEvento='assinatura_removida';descricao='Assinatura removida pelo administrador durante a edição do cadastro.';currentSubscription=null}}else{const planRecord={loja_id:Number(saved.id),modo_assinatura:planMode,data_inicio_teste:planMode==='teste'?planStart:null,data_final_teste:planMode==='teste'?planEnd:null,data_vencimento:planMode==='vip'?planDue:null,data_pagamento:planMode==='vip'?(planPaid||null):null,categoria_vip:planMode==='vip'?planCategory:null,updated_at:new Date().toISOString()};changed=!currentSubscription||currentSubscription.modo_assinatura!==planRecord.modo_assinatura||currentSubscription.data_inicio_teste!==planRecord.data_inicio_teste||currentSubscription.data_final_teste!==planRecord.data_final_teste||currentSubscription.data_vencimento!==planRecord.data_vencimento||currentSubscription.data_pagamento!==planRecord.data_pagamento||currentSubscription.categoria_vip!==planRecord.categoria_vip;const {error:planError}=await sb.from('assinaturas_lojas').upsert(planRecord,{onConflict:'loja_id'});if(planError)throw new Error('A loja foi salva, mas não foi possível sincronizar a assinatura na Gestão de Assinaturas: '+planError.message);currentSubscription=planRecord;if(planMode==='teste'){tipoEvento='teste_configurado';descricao=`Período de teste configurado de ${planStart.split('-').reverse().join('/')} até ${planEnd.split('-').reverse().join('/')}`}else{tipoEvento='vip_configurado';descricao=`Assinatura VIP ${planCategory==='promocional'?'promocional':'normal'} configurada com vencimento em ${planDue.split('-').reverse().join('/')}${planPaid?' e pagamento em '+planPaid.split('-').reverse().join('/'):''}`}}let historyWarning='';if(changed){const {error:historyError}=await sb.from('historico_assinaturas').insert({loja_id:Number(saved.id),tipo_evento:tipoEvento,descricao,valor:null,forma_pagamento:null,data_referencia:dataISO()});if(historyError)historyWarning='A loja e a assinatura foram sincronizadas, mas o histórico não foi registrado: '+historyError.message}const at=lojas.findIndex(x=>String(x.id)===String(saved.id));if(at>=0)lojas[at]=saved;else lojas.push(saved);await admin();if(historyWarning)alert(historyWarning)}catch(err){erro.textContent='Erro ao salvar: '+err.message;botao.disabled=false}}}
 init();
 </script><style>
 .footer-contact{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:5px;font-size:11px}.footer-contact strong{color:#e8c993;font-size:10px;letter-spacing:.8px;text-transform:uppercase}.footer-contact a,.footer-contact-inline a{color:#f6f1e5;text-decoration:none;overflow-wrap:anywhere}.footer-contact a:hover,.footer-contact-inline a:hover{text-decoration:underline}.footer-contact-inline{display:flex;flex-wrap:wrap;gap:6px;color:#dce8df}.footer-contact-inline a{color:#dce8df}
@@ -2406,16 +2579,86 @@ init();
 </style>
 
 <style id="galeria-produtos-com-nome">
-.product-gallery-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-top:10px}
-.product-upload-card{position:relative;min-width:0;padding:9px;border:1px solid var(--bd);border-radius:12px;background:var(--card);display:grid;gap:8px}
-.product-upload-card>img{width:100%;height:120px;object-fit:cover;border-radius:8px;background:var(--bg)}
-.product-upload-card label{display:grid;gap:5px;font-size:12px;font-weight:700}
-.product-upload-card input{width:100%;min-width:0;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);font-size:13px;text-align:center}
-.product-upload-card .upload-remove{position:absolute;top:13px;right:13px}
+/* Galeria de cadastro: mesma miniatura compacta usada nas imagens do card e banner,
+   com campo de nome logo abaixo de cada foto. */
+.product-gallery-previews{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin-top:10px}
+.product-upload-card{width:124px;min-width:0;padding:0;border:0;border-radius:0;background:transparent;display:grid;align-content:start;gap:7px}
+.product-upload-thumb{width:104px;height:88px;flex:none}
+.product-upload-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.product-upload-thumb .upload-remove{position:absolute;top:4px;right:4px}
+.product-upload-card label{display:grid;gap:5px;font-size:12px;font-weight:700;line-height:1.25}
+.product-upload-card input{box-sizing:border-box;width:100%;min-width:0;min-height:36px;padding:7px 8px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font:inherit;font-size:12px;text-align:left}
+.product-upload-card input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .gal-item{height:auto!important;overflow:hidden}
 .gal-product-name{display:block;padding:8px 9px;color:var(--tx);font-size:13px;font-weight:700;text-align:center;overflow-wrap:anywhere}
-@media(max-width:480px){.product-gallery-previews{grid-template-columns:repeat(2,minmax(0,1fr))}.product-upload-card>img{height:105px}}
+@media(max-width:480px){.product-gallery-previews{gap:10px}.product-upload-card{width:112px}.product-upload-thumb{width:104px;height:88px}}
+/* Editor de galeria com cartões mais claros e orientação contextual */
+.gallery-editor-field{display:block;padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);margin:4px 0 12px}
+.gallery-editor-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.gallery-editor-title strong{font-size:15px;color:var(--tx)}
+.gallery-editor-title p{margin:4px 0 0;color:var(--mu);font-size:12px;font-weight:400;line-height:1.5}
+.gallery-editor-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#eaf2e9;color:#267466;font-size:22px}
+.gallery-add-label{position:relative;display:flex!important;align-items:center;gap:12px;padding:13px;border:1px dashed #8cae98;border-radius:11px;background:#f5f8f2;color:#245c48!important;cursor:pointer}
+.gallery-add-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#e2eee2;font-size:22px}
+.gallery-add-label b,.gallery-add-label small{display:block}.gallery-add-label small{margin-top:3px;color:#617267;font-size:11px;font-weight:400}
+.gallery-add-label input{position:absolute!important;inset:0;width:100%!important;height:100%;opacity:0;cursor:pointer}
+.gallery-howto{margin:11px 0 8px;padding:10px 12px;border-radius:9px;background:var(--bg);color:var(--mu);font-size:12px;line-height:1.55}.gallery-howto b{color:var(--tx)}
+.gallery-count{margin:10px 0 0;color:var(--mu);font-size:11px;font-weight:700}
+.product-gallery-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:10px}
+.product-upload-card{width:auto;min-width:0;padding:11px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);display:grid;gap:9px}
+.product-upload-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--tx)}.product-upload-card-head span{color:var(--mu);font-weight:400}
+.product-upload-thumb{width:100%;height:125px;border-radius:9px;overflow:hidden}.product-upload-card label{display:grid;gap:6px;font-size:11px;font-weight:700;color:var(--tx)}
+.product-upload-card input{width:100%;min-height:40px;padding:9px 10px;font-size:13px;border-radius:8px;background:var(--card)}
+.product-upload-card label small{font-size:10px;font-weight:400;color:var(--mu);line-height:1.4}
+.gallery-empty{padding:16px;border:1px dashed var(--bd);border-radius:10px;text-align:center;line-height:1.5}
+@media(max-width:520px){.product-gallery-previews{grid-template-columns:repeat(2,minmax(0,1fr))}.product-upload-thumb{height:105px}}
+
 </style>
+
+<style id="editor-dinamico-produtos-servicos">
+.products-services-editor{display:grid;gap:10px;padding:15px;border:1px solid var(--bd);border-radius:13px;background:var(--card);margin:4px 0 12px}
+.products-services-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.products-services-heading strong{display:block;color:var(--tx);font-size:14px}
+.products-services-heading small{display:block;margin-top:4px;color:var(--mu);font-size:11px;line-height:1.4}
+.products-services-total{flex:none;padding:4px 9px;border-radius:99px;background:var(--bg);color:var(--mu);font-size:10px;font-weight:700}
+.products-services-add-row{display:flex;align-items:stretch;gap:8px}
+.products-services-add-row input{flex:1;min-width:0;width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:13px}
+.products-services-add-row input:focus{outline:2px solid #8eb9a7;outline-offset:1px}
+.products-services-add{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-height:42px;padding:8px 13px;border:0;border-radius:9px;background:#1c594e;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.products-services-add:first-letter{font-size:18px}
+.products-services-list{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-height:0}
+.products-services-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:35px;padding:4px 5px 4px 10px;border:1px solid #d9e5da;border-radius:10px;background:#fffdf8;color:#39483e;font-size:12px;line-height:1.3}
+.products-services-check{color:#16804d;font-weight:800}
+.products-services-name{min-width:0;overflow-wrap:anywhere}
+.products-services-remove{display:grid;place-items:center;flex:none;width:23px;height:23px;min-height:23px;padding:0;border:0;border-radius:7px;background:#f5e9e5;color:#b33a2d;font-size:18px;line-height:1;cursor:pointer}
+.products-services-remove:hover{background:#f2d7d1}
+.products-services-empty{width:100%;padding:10px;border:1px dashed var(--bd);border-radius:9px;color:var(--mu);font-size:11px;text-align:center}
+@media(max-width:480px){.products-services-editor{padding:12px}.products-services-add{padding-inline:10px}.products-services-add span{font-size:12px}}
+</style>
+
+<style id="seletor-tipo-endereco">
+.address-mode-field{display:grid;gap:8px;margin:2px 0 8px;min-width:0}
+.address-mode-title{font-size:13px;font-weight:800;letter-spacing:.2px;color:var(--tx)}
+.address-mode-title span{color:#dc4b3e}
+.address-mode-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.address-mode-option{min-width:0;min-height:48px;padding:9px 12px;border:2px solid var(--bd);border-radius:15px;background:var(--card);color:var(--tx);font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.address-mode-option[aria-pressed="true"]{border-color:#16805e;background:#e2f2eb;color:#17634d}
+.address-visible-input,.external-address-display{width:100%;min-height:46px;padding:11px 14px;border:1px solid var(--bd);border-radius:13px;background:var(--card);color:var(--tx);font:inherit;font-size:14px}
+.external-address-display{display:flex;align-items:center;color:var(--tx);font-weight:600}
+.address-visible-input:focus{outline:2px solid #8eb9a7;outline-offset:1px}
+.address-tools[hidden],.external-address-display[hidden]{display:none!important}
+@media(max-width:480px){.address-mode-options{gap:7px}.address-mode-option{padding:8px 6px;font-size:12px;min-height:46px}}
+</style>
+
+
+<style id="google-maps-desativado-atuacao-externa">
+#search-address:disabled{opacity:.45!important;filter:grayscale(1)!important;cursor:not-allowed!important;pointer-events:none!important;box-shadow:none!important}
+</style>
+\n
+<style id="datas-teste-automaticas">
+#store-test-start:disabled,#store-test-end:disabled{opacity:1!important;color:var(--tx)!important;background:var(--surface-soft,var(--bg))!important;border-color:var(--bd)!important;cursor:not-allowed!important;-webkit-text-fill-color:var(--tx)!important}
+</style>
+
 </body></html>
 <style id="logo-oficial-enviada">
 .municipal-header .brand-lockup-banner>img{
@@ -2594,4 +2837,57 @@ init();
 }
 .admin-indicator-popup b{display:block!important;color:var(--tx,#222)!important;font-size:16px!important;line-height:1.3!important;opacity:1!important;visibility:visible!important;}
 .admin-indicator-popup span{display:block!important;color:var(--mu,#555)!important;font-size:11px!important;line-height:1.3!important;opacity:1!important;visibility:visible!important;}
+</style>
+<style id="cadastro-simplificado-lojas">
+.quick-start{padding:14px 16px;border:1px solid #cbded2;border-radius:12px;background:#edf5ef;color:#234b3d;display:grid;gap:5px}.quick-start strong{font-size:15px}.quick-start p{margin:0;font-size:13px;line-height:1.5}.quick-start span{font-size:11px;font-weight:700;color:#52705f}.quick-extra{border:1px solid var(--bd);border-radius:12px;background:var(--card);overflow:hidden}.quick-extra>summary{padding:13px 15px;cursor:pointer;font-size:13px;font-weight:700;color:var(--tx);list-style-position:inside}.quick-extra[open]>summary{border-bottom:1px solid var(--bd);background:var(--bg)}.quick-extra-content{padding:14px;display:grid;gap:12px}.save-store-button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;width:100%;font-size:14px}.save-store-button .ic{display:inline-flex}
+@media(max-width:560px){.quick-start{padding:12px}.quick-extra-content{padding:11px}}
+</style>
+
+
+<style id="cadastro-horarios-assinatura">
+.schedule-editor{margin:4px 0 12px;padding:14px;border:1px solid var(--bd);border-radius:12px;min-width:0;background:var(--card)}
+.schedule-editor>legend{padding:0 7px;font-weight:800;color:var(--tx)}
+.schedule-help{margin:0 0 12px;color:var(--mu);font-size:12px;line-height:1.5}
+.schedule-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.schedule-day{min-width:0;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--surface-soft,var(--card))}
+.schedule-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.schedule-day-head>strong{font-size:13px;color:var(--tx)}
+.schedule-closed{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mu);white-space:nowrap}
+.schedule-closed input{margin:0;accent-color:var(--o2)}
+.schedule-times{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.schedule-times label{display:grid;gap:4px;font-size:10px;color:var(--muted)}
+.schedule-times input{width:100%;min-width:0;box-sizing:border-box;padding:8px 5px;border:1px solid var(--bd);border-radius:7px;background:var(--card);color:var(--tx);font:inherit;font-size:13px}
+.schedule-times input:disabled{opacity:.45}
+.schedule-result{display:grid;gap:5px;margin-top:12px;padding:10px;border-radius:8px;background:var(--surface-soft,#f4f6f2)}
+.schedule-result span{font-size:10px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.schedule-result output{font-size:12px;line-height:1.6;color:var(--tx);overflow-wrap:anywhere}
+@media(max-width:520px){.schedule-days{grid-template-columns:1fr}.schedule-day{padding:9px}}
+
+.address-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.address-tools .btn{min-height:34px;padding:7px 11px;font-size:12px}.address-tools .btn:focus-visible{outline:2px solid #276749;outline-offset:2px}
+
+/* Vitrine de produtos: destaque visual imediato na página pública */
+.product-showcase{position:relative;overflow:hidden;padding:clamp(17px,2.2vw,25px)!important;border:1px solid #e8dfd1!important;background:linear-gradient(145deg,var(--card,#fff) 0%,var(--card,#fff) 72%,#f4f8f1 100%);box-shadow:0 9px 26px rgba(40,55,40,.075)!important}
+.showcase-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.showcase-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#25805b;font-size:10px;font-weight:900;letter-spacing:1.35px}
+.showcase-eyebrow:before{content:"";width:19px;height:3px;border-radius:9px;background:#e4a72e}
+.showcase-count{padding:5px 10px;border-radius:999px;background:#edf5ed;color:#286b4d;font-size:11px;font-weight:800}
+.showcase-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.showcase-heading h3{margin:0 0 5px!important;color:var(--tx);font-size:clamp(19px,2.2vw,24px)!important;font-weight:850;letter-spacing:-.45px;line-height:1.2}
+.showcase-heading p{margin:0;color:var(--mu);font-size:12px;line-height:1.5}
+.showcase-spark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#fff4d9;color:#d18a13;font-size:24px;box-shadow:inset 0 0 0 1px #f2e4c4}
+.product-showcase .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));grid-auto-rows:minmax(112px,auto);gap:10px;margin:0}
+.product-showcase .gal-item{height:100%;min-height:0;border-radius:13px;background:#edf0eb;box-shadow:0 3px 11px rgba(30,45,35,.08);isolation:isolate}
+.product-showcase .gal-item img{width:100%;height:100%;min-height:125px;aspect-ratio:1/1;object-fit:cover;border-radius:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .3s}
+.product-showcase .gal-item:hover img{transform:scale(1.07);filter:brightness(.88)}
+.product-showcase .gal-item:after{content:"";position:absolute;inset:35% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(9,19,13,.62))}
+.product-showcase .gal-item.gal-featured{grid-column:span 2;grid-row:span 2;min-height:250px}
+.product-showcase .gal-item.gal-featured img{min-height:250px;aspect-ratio:1.12/1}
+.product-showcase .gal-product-name{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:13px 12px 12px;color:#fff;text-align:left;font-size:13px;font-weight:800;line-height:1.25;text-shadow:0 1px 4px #0008;overflow-wrap:anywhere}
+.product-showcase .gal-featured .gal-product-name{font-size:17px;padding:17px}
+.product-showcase .gal-zoom{z-index:3;right:9px;top:9px;bottom:auto;width:31px;height:31px;background:rgba(15,27,20,.72);opacity:1;font-size:20px}
+.showcase-footnote{margin-top:12px;color:var(--mu);font-size:10px;text-align:right}
+.showcase-empty{grid-column:1/-1;display:grid;justify-items:center;gap:5px;padding:25px 14px;border:1px dashed #cbd9cc;border-radius:12px;background:#f6faf5;text-align:center}
+.showcase-empty>span{font-size:27px}.showcase-empty strong{color:#315b43;font-size:14px}.showcase-empty p{margin:0;color:#718075;font-size:12px}
+@media(max-width:600px){.product-showcase{padding:15px!important}.showcase-heading{align-items:flex-start}.showcase-spark{width:35px;height:35px;flex-basis:35px;font-size:20px}.product-showcase .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:8px}.product-showcase .gal-item.gal-featured{grid-column:1/-1;grid-row:auto;min-height:0;aspect-ratio:16/9}.product-showcase .gal-item.gal-featured img{min-height:0;aspect-ratio:16/9}.product-showcase .gal-item:not(.gal-featured){aspect-ratio:1/1}.product-showcase .gal-item:not(.gal-featured) img{min-height:0;aspect-ratio:1/1}.product-showcase .gal-product-name{font-size:12px}.product-showcase .gal-featured .gal-product-name{font-size:16px}.showcase-footnote{text-align:center}}
+@media(prefers-reduced-motion:reduce){.product-showcase .gal-item img{transition:none}}
 </style>
