@@ -34,13 +34,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .box{background:var(--card);border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px #0001}.box h3{margin:0 0 10px;font-size:16px}.box p{color:var(--mu);font-size:14px;line-height:1.5;margin:0}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}.gal img{width:100%;height:110px;object-fit:cover;border-radius:10px;cursor:zoom-in}
 .row{margin:12px 0;font-size:14px}.row small{display:block;color:var(--mu);font-size:11px}.row a{color:#15803d;font-size:12px}.contact-link{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;margin:10px 0;border-radius:10px;background:var(--bg);color:var(--tx);text-decoration:none;font-size:13px;line-height:1.45}.contact-link:hover{outline:1px solid #22c55e}.contact-link .ci{font-size:18px;line-height:1.2}.contact-link b{display:block;font-size:11px;color:var(--mu);font-weight:500;margin-bottom:2px}
-/* Horário de funcionamento com texto corrido, igual à descrição */
-.hours-panel{margin:12px 0 14px;padding:0;border:0;border-radius:0;background:transparent}
-.hours-heading{display:flex;align-items:center;gap:9px;margin-bottom:8px;color:var(--tx)}
+/* Horários públicos em lista compacta e intuitiva por dia da semana */
+.hours-panel{margin:12px 0 14px;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--bg)}
+.hours-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px;color:var(--tx)}
 .hours-icon{display:none}
-.hours-heading strong{display:block;font-size:16px;line-height:1.3;font-weight:600;color:var(--tx)}
+.hours-heading strong{display:block;font-size:16px;line-height:1.3;font-weight:700;color:var(--tx)}
 .hours-heading small{display:none}
-.hours-text{color:var(--mu);font-size:14px;line-height:1.5;margin:0;font-weight:400;text-align:left;white-space:normal}
+.hours-list{display:grid;gap:7px}
+.hours-day{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:9px;min-height:30px}
+.hours-day-code{display:inline-flex;justify-content:center;align-items:center;min-height:27px;padding:4px 5px;border-radius:7px;background:#e4f5e9;color:#126b3b;font-size:11px;font-weight:800;letter-spacing:.25px}
+.hours-day-time{color:var(--tx);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.hours-closed{padding:3px 8px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:800}
+.hours-open-mark{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px;border-radius:999px;background:#dcfce7;color:#166534;font-size:9px;font-weight:800;letter-spacing:.25px;white-space:nowrap}
+@media(max-width:380px){.hours-panel{padding:12px}.hours-day{grid-template-columns:44px 1fr auto;gap:7px}.hours-day-time{font-size:12px}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.public-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.public-stat{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:center;color:var(--mu);font-size:12px}.public-stat b{display:block;font-size:25px;line-height:1.25;color:var(--tx);margin-bottom:3px}@media(max-width:380px){.public-stats{grid-template-columns:1fr}}.ib{background:#f973160f;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--mu)}.ib b{display:block;font-size:24px;color:var(--tx)}
 .ad{padding:20px 14px;max-width:1000px;margin:0 auto}.ad h2{margin:0 0 14px}
 .f{display:grid;gap:10px}.f label{font-size:12px;color:var(--mu);display:grid;gap:4px}.instagram-input-wrap{display:flex;align-items:center;border:1px solid var(--bd);border-radius:10px;background:var(--surface,#fff);overflow:hidden}.instagram-input-wrap:focus-within{outline:2px solid color-mix(in srgb,var(--ac,#267466) 25%,transparent);border-color:var(--ac,#267466)}.instagram-at{padding:0 0 0 12px;color:var(--mu);font-size:16px;font-weight:700}.instagram-input-wrap input{border:0!important;outline:0!important;box-shadow:none!important;flex:1;min-width:0;background:transparent!important}.file-hint{font-size:11px;color:var(--mu);line-height:1.4;margin-top:-2px}.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.f .two{grid-template-columns:1fr}}
@@ -2063,7 +2069,14 @@ function filterCards(){clearTimeout(catalogSearchTimer);catalogSearchTimer=setTi
 async function visitanteHash(){let key='pvj_avaliador';let v=localStorage.getItem(key);if(!v){v=crypto.randomUUID();localStorage.setItem(key,v)}return crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''))}
 function selecionarNota(nota){ratingDraft=Number(nota);document.querySelectorAll('.rate-star,.rate-zero').forEach(b=>{const selecionado=Number(b.dataset.nota)===ratingDraft;b.style.background=selecionado?'#f59e0b22':'';b.style.borderColor=selecionado?'#f59e0b':'';b.setAttribute('aria-pressed',selecionado?'true':'false')});const status=document.getElementById('rating-status');if(status)status.textContent=`Nota selecionada: ${ratingDraft} ${ratingDraft===1?'estrela':'estrelas'}. Clique em “Salvar avaliação” para confirmar.`}
 async function avaliarLoja(id){const status=document.getElementById('rating-status');if(ratingDraft===null){if(status)status.textContent='Selecione uma nota antes de salvar.';return}const nota=ratingDraft;if(status)status.textContent='Enviando avaliação…';try{const hash=await visitanteHash();const {data,error}=await sb.rpc('avaliar_loja',{p_loja_id:Number(id),p_nota:Number(nota),p_visitante_hash:hash});if(error)throw error;if(data!==true){if(status)status.textContent='Este navegador já avaliou esta loja.';return}const {data:rows,error:statsError}=await sb.rpc('avaliacoes_publicas_lojas_por_ids',{p_loja_ids:[Number(id)]});if(statsError)throw statsError;(rows||[]).forEach(x=>ratingStats[String(x.loja_id)]={media:Number(x.media||0),total:Number(x.total||0)});detail(id);const msg=document.getElementById('rating-status');if(msg)msg.textContent='Obrigado! Sua avaliação foi registrada.';}catch(e){console.error(e);if(status)status.textContent='Falha ao registrar avaliação: '+(e.message||'verifique se o SQL atualizado foi executado no Supabase.');}}
-function horarioMarkup(raw){const value=String(raw||'').trim();if(!value)return '';const texto=value.split(/\r?\n|\s*\|\s*|\s*;\s*/).map(x=>x.trim()).filter(Boolean).join(' · ');return `<section class="hours-panel" aria-label="Horário de funcionamento"><div class="hours-heading"><strong>Horário de funcionamento</strong></div><p class="hours-text">${esc(texto)}</p></section>`;}
+function horarioMarkup(raw){
+ const value=String(raw||'').trim();if(!value)return '';
+ const agenda=interpretarHorario(value);
+ if(!agenda){const texto=value.split(/\r?\n|\s*\|\s*|\s*;\s*/).map(x=>x.trim()).filter(Boolean).join(' · ');return `<section class="hours-panel" aria-label="Horário de funcionamento"><div class="hours-heading"><strong>Horário de funcionamento</strong></div><div class="hours-list"><div class="hours-day"><span class="hours-day-time">${esc(texto)}</span></div></div></section>`;}
+ const dias=[{n:1,s:'SEG'},{n:2,s:'TER'},{n:3,s:'QUA'},{n:4,s:'QUI'},{n:5,s:'SEX'},{n:6,s:'SÁB'},{n:0,s:'DOM'}];
+ const linhas=dias.filter(d=>agenda[d.n].definido).map(d=>{const item=agenda[d.n];const fechado=!item.intervalos.length;const horarios=item.intervalos.map(([a,b])=>`${horarioEmMinutos(a)} – ${horarioEmMinutos(b)}`).join(' / ');return `<div class="hours-day"><span class="hours-day-code">${d.s}</span>${fechado?'<span class="hours-day-time">Não atende</span><span class="hours-closed">FECHADO</span>':`<span class="hours-day-time">${horarios}</span><span class="hours-open-mark" aria-label="Aberto">ABERTO</span>`}</div>`}).join('');
+ return `<section class="hours-panel" aria-label="Horário de funcionamento"><div class="hours-heading"><strong>Horário de funcionamento</strong></div><div class="hours-list">${linhas||'<span class="hours-day-time">Horários não informados.</span>'}</div></section>`;
+}
 
 let indiceFotoGaleria=0;
 let fotosGaleriaAtuais=[];
@@ -2659,6 +2672,20 @@ init();
 #store-test-start:disabled,#store-test-end:disabled{opacity:1!important;color:var(--tx)!important;background:var(--surface-soft,var(--bg))!important;border-color:var(--bd)!important;cursor:not-allowed!important;-webkit-text-fill-color:var(--tx)!important}
 </style>
 
+
+<style id="horarios-compactos">
+/* Horários compactos na página pública da loja */
+.hours-panel{margin:8px 0 9px!important;padding:9px 11px!important;border-radius:10px!important}
+.hours-heading{margin-bottom:5px!important;gap:6px!important}
+.hours-heading strong{font-size:12px!important;line-height:1.2!important}
+.hours-list{gap:2px!important}
+.hours-day{grid-template-columns:36px 1fr auto!important;gap:6px!important;min-height:21px!important}
+.hours-day-code{min-height:19px!important;padding:2px 3px!important;border-radius:5px!important;font-size:9px!important;letter-spacing:0!important}
+.hours-day-time{font-size:10.5px!important;line-height:1.2!important;font-weight:500!important}
+.hours-closed{padding:2px 5px!important;font-size:8px!important;line-height:1.2!important}
+.hours-open-mark{font-size:8px!important;padding:2px 5px!important}
+@media(max-width:380px){.hours-panel{padding:8px 9px!important}.hours-day{grid-template-columns:33px 1fr auto!important;gap:5px!important}.hours-day-time{font-size:10px!important}}
+</style>
 </body></html>
 <style id="logo-oficial-enviada">
 .municipal-header .brand-lockup-banner>img{
