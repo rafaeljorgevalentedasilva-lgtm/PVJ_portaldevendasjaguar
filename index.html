@@ -2371,6 +2371,32 @@ th { color:var(--tx); }
 .password-visibility-toggle.is-visible .eye-closed{display:block}
 @media(prefers-color-scheme:dark){.password-visibility-toggle{color:var(--text,#f1f5f2)}}
 </style>
+
+<style id="entrepreneur-mobile-buttons-fix">
+/* Organiza os botões do painel do empreendedor em telas pequenas. */
+.entrepreneur-page, .entrepreneur-page * { box-sizing: border-box; }
+.entrepreneur-page { min-width: 0; overflow-x: hidden; }
+.entrepreneur-page > .w { width: min(100% - 24px, 1120px); min-width: 0; }
+.entrepreneur-toolbar, .entrepreneur-toolbar > div { min-width: 0; }
+.entrepreneur-toolbar > div:last-child { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; min-width:0; }
+.entrepreneur-toolbar > div:last-child .btn { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:center; justify-content:center; }
+@media (max-width:640px) {
+  .entrepreneur-page > .w { width:calc(100% - 24px); }
+  .entrepreneur-toolbar { display:flex; flex-direction:column; align-items:stretch; gap:12px; }
+  .entrepreneur-toolbar > div:first-child { width:100%; min-width:0; }
+  .entrepreneur-toolbar > div:last-child { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .entrepreneur-toolbar > div:last-child .btn { width:100%; min-width:0; min-height:44px; height:auto; padding:10px 8px; margin:0; font-size:12px; line-height:1.25; white-space:normal; overflow-wrap:anywhere; word-break:normal; }
+  .entrepreneur-page .owner-subscription-head { flex-wrap:wrap; align-items:flex-start; gap:8px; }
+  .entrepreneur-page .owner-subscription-head > * { min-width:0; max-width:100%; }
+  .entrepreneur-page .owner-subscription .btn, .entrepreneur-page .entrepreneur-profile-head .btn, .entrepreneur-page .owner-report button { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  .entrepreneur-page .owner-report-head { flex-wrap:wrap; gap:12px; }
+  .entrepreneur-page .owner-report-period { width:100%; max-width:100%; min-width:0; }
+}
+@media (max-width:360px) {
+  .entrepreneur-toolbar > div:last-child { grid-template-columns:minmax(0,1fr); }
+  .entrepreneur-toolbar > div:last-child .btn { min-height:42px; }
+}
+</style>
 </head><body><div id="app"><div class="msg">Carregando portal…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -3847,4 +3873,38 @@ init();
  .ad:has(#sf) #sf .product-upload-thumb{width:72px!important;height:68px!important;}
  .ad:has(#sf) #sf .gallery-add-label small{font-size:10px;}
 }
+</style>
+
+<style id="login-dark-mode-fix">
+/* A tela de acesso acompanha o tema escuro do navegador/dispositivo. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .access-page,
+  :root:not([data-theme="light"]) .access-page .access-form-box {
+    background:#211f1b!important;
+    color:#f3eee7!important;
+    border-color:#484139!important;
+  }
+  :root:not([data-theme="light"]) .access-page .access-heading h2,
+  :root:not([data-theme="light"]) .access-page label { color:#f3eee7!important; }
+  :root:not([data-theme="light"]) .access-page .access-heading p { color:#c1b8ad!important; }
+  :root:not([data-theme="light"]) .access-page input:not([type="checkbox"]):not([type="radio"]) {
+    background:#302c26!important;color:#f8f5ef!important;border:1px solid #62594e!important;
+  }
+  :root:not([data-theme="light"]) .access-page input::placeholder { color:#b8aea2!important; }
+  :root:not([data-theme="light"]) .access-page .password-visibility-toggle { color:#f3eee7!important; }
+  :root:not([data-theme="light"]) .access-page .password-visibility-toggle:hover { background:#494238!important; }
+}
+:root[data-theme="dark"] .access-page,
+:root[data-theme="dark"] .access-page .access-form-box {
+  background:#211f1b!important;color:#f3eee7!important;border-color:#484139!important;
+}
+:root[data-theme="dark"] .access-page .access-heading h2,
+:root[data-theme="dark"] .access-page label { color:#f3eee7!important; }
+:root[data-theme="dark"] .access-page .access-heading p { color:#c1b8ad!important; }
+:root[data-theme="dark"] .access-page input:not([type="checkbox"]):not([type="radio"]) {
+  background:#302c26!important;color:#f8f5ef!important;border:1px solid #62594e!important;
+}
+:root[data-theme="dark"] .access-page input::placeholder { color:#b8aea2!important; }
+:root[data-theme="dark"] .access-page .password-visibility-toggle { color:#f3eee7!important; }
+:root[data-theme="dark"] .access-page .password-visibility-toggle:hover { background:#494238!important; }
 </style>
