@@ -2488,6 +2488,149 @@ th { color:var(--tx); }
 @media(max-width:360px){.admin-store-summary-item{flex-basis:100%!important}#admin-store-list .admin-store-name{font-size:11px!important}}
 @media(prefers-color-scheme:dark){.admin-stores-panel{color:var(--tx)}}
 </style>
+<style id="catalog-compact-static-filters">
+/* Catálogo: mensagem e filtros sempre visíveis em um bloco compacto. */
+.welcome-hero{
+  min-height:0!important;
+  margin-top:16px!important;
+  align-items:stretch!important;
+}
+.welcome-content{
+  width:100%!important;
+  max-width:none!important;
+  padding:20px 26px!important;
+  display:grid!important;
+  grid-template-columns:minmax(260px,.82fr) minmax(0,1.55fr)!important;
+  align-items:center!important;
+  gap:22px!important;
+}
+.welcome-message{min-width:0}
+.welcome-content .welcome-message h1{
+  margin:0 0 8px!important;
+  max-width:390px;
+  font-size:clamp(21px,2.35vw,30px)!important;
+  line-height:1.13!important;
+  letter-spacing:-.45px!important;
+}
+.welcome-content .welcome-message p{
+  margin:0!important;
+  max-width:360px;
+  font-size:14px!important;
+  line-height:1.35!important;
+  color:#f0f5ed!important;
+}
+.welcome-content .catalog-filters{
+  display:flex!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0;
+  margin:0!important;
+  padding:8px!important;
+  gap:7px!important;
+  flex-wrap:nowrap!important;
+  align-items:center;
+  border:1px solid rgba(255,255,255,.72)!important;
+  border-radius:10px!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.14)!important;
+}
+.welcome-content .catalog-filters input,
+.welcome-content .catalog-filters select{
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  min-height:38px!important;
+  padding:7px 9px!important;
+  font-size:12px!important;
+  border-radius:7px!important;
+}
+@media(max-width:900px){
+  .welcome-content{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+    padding:18px 20px!important;
+  }
+  .welcome-content .welcome-message h1,
+  .welcome-content .welcome-message p{max-width:none}
+  .welcome-content .catalog-filters{flex-wrap:wrap!important}
+  .welcome-content .catalog-filters input,
+  .welcome-content .catalog-filters select{
+    flex:1 1 180px!important;
+    width:auto!important;
+  }
+}
+@media(max-width:520px){
+  .welcome-hero{width:calc(100% - 24px)!important;margin-top:12px!important}
+  .welcome-content{padding:16px 14px!important;gap:10px!important}
+  .welcome-content .welcome-message h1{font-size:21px!important}
+  .welcome-content .welcome-message p{font-size:12px!important}
+  .welcome-content .catalog-filters{gap:6px!important;padding:7px!important}
+  .welcome-content .catalog-filters input,
+  .welcome-content .catalog-filters select{
+    flex:1 1 100%!important;
+    min-height:36px!important;
+    font-size:12px!important;
+  }
+}
+</style>
+<style id="catalog-search-enter-only">
+
+/* Busca do catálogo: Enter no computador e botão explícito em telas touch/mobile. */
+.catalog-search-control{
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+  flex:1 1 230px;
+  min-width:190px;
+}
+.catalog-search-control input{
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.catalog-search-button{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:38px;
+  padding:7px 12px;
+  border:0;
+  border-radius:7px;
+  background:#174b43;
+  color:#fff;
+  font:600 13px inherit;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.catalog-search-button:focus-visible{
+  outline:3px solid #d8b923;
+  outline-offset:2px;
+}
+@media(max-width:700px){
+  .catalog-search-control{flex:1 1 100%;min-width:0}
+  .catalog-search-button{display:inline-flex}
+}
+
+</style>
+
+<style id="catalog-live-suggestions">
+.catalog-search-control{position:relative}
+.catalog-suggestions{position:absolute;z-index:30;top:calc(100% + 7px);left:0;right:0;max-height:min( min(58vh,390px),390px);overflow-y:auto;background:#fffdf8;color:#252b27;border:1px solid #d9dfd5;border-radius:10px;box-shadow:0 12px 30px rgba(15,45,35,.2);padding:5px}
+.catalog-suggestions[hidden]{display:none}
+.catalog-suggestion{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border:0;border-radius:7px;background:transparent;color:#253a32;text-align:left;cursor:pointer}
+.catalog-suggestion:hover,.catalog-suggestion.is-active{background:#e8f1e9}
+.catalog-suggestion-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.catalog-suggestion small{flex:0 0 auto;color:#68776d;font-size:10px;text-align:right}
+.catalog-suggestion-empty{padding:12px;color:#68776d;font-size:12px}
+@media(max-width:700px){.catalog-suggestions{max-height:48vh}.catalog-suggestion{min-height:48px}}
+</style>
+
+
+<style id="remove-catalog-hero-cross-decoration">
+/* Remove somente a faixa decorativa de pequenos X abaixo do banner de busca. */
+#estabelecimentos.sec:before{display:none!important}
+</style>
+
 </head><body><div id="app"><div class="msg">Carregando portal…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -2496,7 +2639,7 @@ const SUPABASE_ANON_KEY='sb_publishable_WvDzAh4iE0V7CXTpeKCM6A__Lf-isa3';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
 });
-const app=document.getElementById('app');let lojas=[],cats=[],user=null,entrepreneurStore=null,entrepreneurSubscriptionCache=null,entrepreneurActivationCache=null,draft=null,ratingStats={},assinaturasPublicas={},assinaturasPublicasDisponiveis=false,catalogPage=1,catalogTotal=0,catalogBusy=false,ratingLoadError='',ratingDraft=null,statusTimer=null,publicVipSettings={vip_price:20},adminCheckUserId=null,adminCheckResult=false,adminPage=1,adminTotal=0,adminSearchTerm='',adminSearchTimer=null,catalogSearchTimer=null,catalogRequestSeq=0;
+const app=document.getElementById('app');let lojas=[],cats=[],user=null,entrepreneurStore=null,entrepreneurSubscriptionCache=null,entrepreneurActivationCache=null,draft=null,ratingStats={},assinaturasPublicas={},assinaturasPublicasDisponiveis=false,catalogPage=1,catalogTotal=0,catalogBusy=false,ratingLoadError='',ratingDraft=null,statusTimer=null,publicVipSettings={vip_price:20},adminCheckUserId=null,adminCheckResult=false,adminPage=1,adminTotal=0,adminSearchTerm='',adminSearchTimer=null,catalogSearchTimer=null,catalogCommittedSearch='',catalogSearchResults=null,catalogSearchRank={},catalogRequestSeq=0,catalogSuggestionTimer=null,catalogSuggestionRows=[],catalogSuggestionIndex=-1,catalogSuggestionCacheKey='',catalogSuggestionCache=[],catalogSuggestionRequestSeq=0;
 const PAGE_SIZE=8,ADMIN_PAGE_SIZE=20;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const digits=s=>String(s||'').replace(/\D/g,'');const go=h=>location.hash=h;
@@ -2528,19 +2671,147 @@ async function load(){
  if(categoriasRows.error)throw categoriasRows.error;
  cats=(categoriasRows.data||[]).map(x=>({id:x.id,nome:x.categoria}));
 }
-function catalogQuery(){
- const q=(document.getElementById('q')?.value||'').trim().replace(/[%,()]/g,' ').replace(/\s+/g,' ');
+function catalogQuery(ignoreNameSearch=false){
+ const q=ignoreNameSearch?'':String(catalogCommittedSearch||'').trim().replace(/[%,()]/g,' ').replace(/\s+/g,' ');
  const c=document.getElementById('cat')?.value||'';
  const p=document.getElementById('plan')?.value||'';
  return sb.rpc('catalogo_publico_resumido',{p_busca:q||null,p_categoria:c||null,p_plano:p||null},{count:'exact'});
+}
+function normalizeSearchText(value){
+ return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/&/g,' e ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+function searchWordForms(word){
+ const forms=new Set([word]);
+ // Flexões comuns em português: singular/plural e terminações frequentes.
+ if(word.length>3){
+  if(word.endsWith('oes'))forms.add(word.slice(0,-3)+'ao');
+  if(word.endsWith('aes'))forms.add(word.slice(0,-3)+'ao');
+  if(word.endsWith('ais'))forms.add(word.slice(0,-3)+'al');
+  if(word.endsWith('eis'))forms.add(word.slice(0,-3)+'el');
+  if(word.endsWith('is'))forms.add(word.slice(0,-2)+'il');
+  if(word.endsWith('s'))forms.add(word.slice(0,-1));
+  if(word.endsWith('es'))forms.add(word.slice(0,-2));
+ }
+ return [...forms].filter(Boolean);
+}
+function phoneticSearchKey(word){
+ let value=normalizeSearchText(word).replace(/ph/g,'f').replace(/th/g,'t').replace(/ch/g,'x').replace(/qu/g,'k').replace(/ck/g,'k').replace(/ç/g,'s');
+ value=value.replace(/ge/g,'je').replace(/gi/g,'ji').replace(/ce/g,'se').replace(/ci/g,'si');
+ value=value.replace(/c(?=[aou])/g,'k').replace(/q/g,'k').replace(/c/g,'s').replace(/z/g,'s').replace(/j/g,'x').replace(/g(?=[eiy])/g,'x').replace(/v/g,'v').replace(/w/g,'v');
+ value=value.replace(/(.)\1+/g,'$1');
+ if(value.length>2)value=value[0]+value.slice(1).replace(/[aeiou]/g,'');
+ return value;
+}
+function editDistance(a,b){
+ // Distância Damerau-Levenshtein: também reconhece letras vizinhas invertidas (ex.: alison/alisson).
+ const rows=a.length+1,cols=b.length+1,d=Array.from({length:rows},()=>Array(cols).fill(0));
+ for(let i=0;i<rows;i++)d[i][0]=i;for(let j=0;j<cols;j++)d[0][j]=j;
+ for(let i=1;i<rows;i++)for(let j=1;j<cols;j++){
+  const cost=a[i-1]===b[j-1]?0:1;
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+cost);
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[a.length][b.length];
+}
+function keyboardDistance(a,b){
+ // Penalidade menor para troca por tecla vizinha no teclado QWERTY.
+ const rows=['qwertyuiop','asdfghjkl','zxcvbnm'],pos={};
+ rows.forEach((row,y)=>[...row].forEach((ch,x)=>pos[ch]=[x+(y===1?.25:y===2?.75:0),y]));
+ const d=Array.from({length:a.length+1},(_,i)=>Array.from({length:b.length+1},(_,j)=>i===0?j:j===0?i:0));
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  let cost=a[i-1]===b[j-1]?0:1;
+  const pa=pos[a[i-1]],pb=pos[b[j-1]];
+  if(cost&&pa&&pb&&Math.abs(pa[0]-pb[0])<=1.15&&Math.abs(pa[1]-pb[1])<=1)cost=.55;
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+cost);
+ }
+ return d[a.length][b.length];
+}
+function tokenSimilarity(queryWord,nameWord){
+ if(!queryWord||!nameWord)return 0;
+ if(queryWord===nameWord)return 1;
+ const qForms=searchWordForms(queryWord),nForms=searchWordForms(nameWord);
+ if(qForms.some(q=>nForms.includes(q)))return .97;
+ if(nameWord.startsWith(queryWord)&&queryWord.length>=2)return .95;
+ if(queryWord.startsWith(nameWord)&&nameWord.length>=2)return .88;
+ if(nameWord.includes(queryWord)&&queryWord.length>=3)return .93;
+ if(queryWord.includes(nameWord)&&nameWord.length>=3)return .84;
+ if(phoneticSearchKey(queryWord)===phoneticSearchKey(nameWord))return .91;
+ const maxLen=Math.max(queryWord.length,nameWord.length),distance=editDistance(queryWord,nameWord);
+ const maxErrors=maxLen>=8?2:(maxLen>=4?1:0);
+ if(distance<=maxErrors)return Math.max(.55,1-distance/maxLen);
+ const keyboard=keyboardDistance(queryWord,nameWord);
+ if(keyboard<=1.1&&maxLen>=4)return Math.max(.55,1-keyboard/maxLen);
+ return Math.max(0,1-distance/maxLen);
+}
+function fuzzyNameScore(name,query){
+ const q=normalizeSearchText(query),n=normalizeSearchText(name);
+ if(!q||!n)return 0;
+ if(n===q)return 1;
+ if(n.includes(q))return .995;
+ const queryWords=q.split(' ').filter(Boolean),nameWords=n.split(' ').filter(Boolean);
+ if(!queryWords.length||!nameWords.length)return 0;
+ // Siglas: "ae" pode localizar "Alisson Eletrônicos".
+ if(queryWords.length===1&&queryWords[0].length>=2){const initials=nameWords.map(w=>w[0]).join('');if(initials===queryWords[0])return .9;if(initials.startsWith(queryWords[0]))return .84;}
+ // Compara cada termo de forma independente, portanto a ordem das palavras não importa.
+ const scores=queryWords.map(word=>Math.max(...nameWords.map(candidate=>tokenSimilarity(word,candidate)),0));
+ const average=scores.reduce((sum,value)=>sum+value,0)/scores.length;
+ const coverage=scores.filter(value=>value>=.52).length/scores.length;
+ const phraseBonus=queryWords.every(word=>nameWords.some(candidate=>candidate.includes(word)||word.includes(candidate)))?.04:0;
+ return Math.min(1,average*.72+coverage*.24+phraseBonus);
+}
+function fuzzyEstablishmentScore(row,query){
+ const nameScore=fuzzyNameScore(row?.nome,query);
+ if(nameScore>=.55)return nameScore;
+ // Campos secundários ajudam em buscas por categoria, produto ou serviço, sem superar nome bem correspondente.
+ const secondary=[row?.categoria,row?.cat,row?.descricao,row?.desc,row?.produtos_servicos,row?.produtos,row?.servicos]
+  .flatMap(value=>Array.isArray(value)?value:[value]).filter(Boolean).join(' ');
+ const secondaryScore=fuzzyNameScore(secondary,query);
+ return Math.max(nameScore,secondaryScore*.82);
+}
+function fuzzyCatalogMatches(rows,query){
+ const ranked=rows.map(row=>({row,score:fuzzyEstablishmentScore(row,query)}))
+  .filter(item=>item.score>=.48)
+  .sort((a,b)=>b.score-a.score||String(a.row.nome||'').localeCompare(String(b.row.nome||''),'pt-BR',{sensitivity:'base'}));
+ catalogSearchRank={};
+ ranked.forEach((item,index)=>catalogSearchRank[String(item.row.id)]=item.score);
+ return ranked.map(item=>item.row);
+}
+async function loadEntireFilteredCatalog(requestId,independent=false){
+ const pageSize=500,all=[];let offset=0,total=null;
+ do{
+  const {data,error,count}=await catalogQuery(true).range(offset,offset+pageSize-1);
+  if(!independent&&requestId!==catalogRequestSeq)return null;
+  if(error)throw error;
+  const rows=data||[];all.push(...rows);
+  if(total===null)total=Number(count||0);
+  offset+=rows.length;
+  if(!rows.length||rows.length<pageSize||offset>=total)break;
+ }while(offset<10000);
+ return all;
 }
 async function loadCatalogPage(page=1){
  const requestId=++catalogRequestSeq;catalogBusy=true;catalogPage=Math.max(1,page);
  const cards=document.getElementById('cards'),pg=document.getElementById('pagination');
  if(cards)cards.innerHTML='<div class="msg">Carregando estabelecimentos…</div>';if(pg)pg.innerHTML='';
  try{
-  const from=(catalogPage-1)*PAGE_SIZE;const {data,error,count}=await catalogQuery().range(from,from+PAGE_SIZE-1);
-  if(requestId!==catalogRequestSeq)return;if(error)throw error;assinaturasPublicasDisponiveis=true;lojas=(data||[]).map(row=>{const item=norm(row);const modo=String(row.modo_assinatura||'').toLowerCase();assinaturasPublicas[String(item.id)]=modo==='vip'?'vip':modo==='teste'?'teste':'';ratingStats[String(item.id)]={media:Number(row.media||0),total:Number(row.total||0)};return item});catalogTotal=Number(count||0);renderCatalog();
+  let rows=[];
+  if(String(catalogCommittedSearch||'').trim()){
+   const allRows=await loadEntireFilteredCatalog(requestId);
+   if(allRows===null||requestId!==catalogRequestSeq)return;
+   const matches=fuzzyCatalogMatches(allRows.map(norm),catalogCommittedSearch);
+   catalogSearchResults=matches;catalogTotal=matches.length;
+   const from=(catalogPage-1)*PAGE_SIZE;rows=matches.slice(from,from+PAGE_SIZE);
+  }else{
+   catalogSearchResults=null;catalogSearchRank={};
+   const from=(catalogPage-1)*PAGE_SIZE;
+   const {data,error,count}=await catalogQuery().range(from,from+PAGE_SIZE-1);
+   if(requestId!==catalogRequestSeq)return;if(error)throw error;
+   rows=(data||[]).map(norm);catalogTotal=Number(count||0);
+  }
+  if(requestId!==catalogRequestSeq)return;
+  assinaturasPublicasDisponiveis=true;
+  lojas=rows.map(row=>{const modo=String(row.modo_assinatura||'').toLowerCase();assinaturasPublicas[String(row.id)]=modo==='vip'?'vip':modo==='teste'?'teste':'';ratingStats[String(row.id)]={media:Number(row.media||0),total:Number(row.total||0)};return row});
+  renderCatalog();
  }catch(e){if(requestId!==catalogRequestSeq)return;console.error('Falha ao carregar página do catálogo:',e);if(cards)cards.innerHTML='<div class="msg">Não foi possível carregar os estabelecimentos. Tente novamente.</div>';if(pg)pg.innerHTML='<button class="btn s" onclick="loadCatalogPage(catalogPage)">Tentar novamente</button>';}
  finally{if(requestId===catalogRequestSeq)catalogBusy=false;}
 }
@@ -2555,12 +2826,16 @@ async function isEntrepreneur(){return !!(await getEntrepreneurStore());}
 async function init(){const paginaInicial=new URLSearchParams(location.search).get('pagina');if(paginaInicial==='planos'){planosPage();return;}try{const {data:{session}}=await sb.auth.getSession();user=session?.user||null;await Promise.all([load(),user?isAdmin():Promise.resolve(false)]);render();if(!statusTimer)statusTimer=setInterval(atualizarIndicadoresFuncionamento,60000);atualizarIndicadoresFuncionamento()}catch(e){app.innerHTML='<div class="msg">Falha ao conectar ao Supabase: '+esc(e.message)+'</div>'}}
 sb.auth.onAuthStateChange((event,session)=>{user=session?.user||null;adminCheckUserId=null;adminCheckResult=false;if(event==='PASSWORD_RECOVERY'){location.hash='redefinir-senha';return;}if(document.getElementById('app')){const h=decodeURIComponent(location.hash.slice(1));if(!h||h==='login'||h==='empreendedor'||h==='redefinir-senha')render()}});
 addEventListener('hashchange',render);
-function render(){const h=decodeURIComponent(location.hash.slice(1));const pagina=new URLSearchParams(location.search).get('pagina');if(pagina==='redefinir-senha'||h==='redefinir-senha')return telaRedefinirSenha();if(h==='login')return login();if(h==='privacidade')return paginaPrivacidade();if(h==='termos')return paginaTermos();if(h==='esqueci-senha')return telaEsqueciSenha();if(h==='cadastro-empreendedor')return mostrarCadastroEmpreendedor();if(h==='empreendedor')return entrepreneurHome();if(h==='admin')return admin();if(h==='novo')return form(null);if(h.startsWith('edit-'))return form(h.slice(5));if(h.startsWith('loja-'))return detail(h.slice(5));home();}
+function render(){
+ // O canal de atendimento deve existir somente dentro do painel autenticado do empreendedor.
+ // Ao navegar para o catálogo, login, páginas públicas ou área administrativa, remove o botão imediatamente.
+ document.getElementById('owner-feedback-widget')?.remove();
+ const h=decodeURIComponent(location.hash.slice(1));const pagina=new URLSearchParams(location.search).get('pagina');if(pagina==='redefinir-senha'||h==='redefinir-senha')return telaRedefinirSenha();if(h==='login')return login();if(h==='privacidade')return paginaPrivacidade();if(h==='termos')return paginaTermos();if(h==='esqueci-senha')return telaEsqueciSenha();if(h==='cadastro-empreendedor')return mostrarCadastroEmpreendedor();if(h==='empreendedor')return entrepreneurHome();if(h==='admin')return admin();if(h==='novo')return form(null);if(h.startsWith('edit-'))return form(h.slice(5));if(h.startsWith('loja-'))return detail(h.slice(5));home();}
 function paginaPrivacidade(){app.innerHTML=`<main class="pg legal-page"><article class="legal-card"><a class="btn s" href="#" style="display:inline-flex;text-decoration:none">← Voltar ao portal</a><p class="legal-kicker">PORTAL DE VENDAS JAGUAR · JAGUARUANA–CE</p><h1>Política de Privacidade</h1><p class="legal-updated">Versão 1.0 · 12 de dezembro de 2026</p><p>Esta política explica quais informações o Portal de Vendas Jaguar trata, para quais finalidades e como você pode exercer seus direitos previstos na Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p><div class="legal-alert"><strong>Identificação do responsável:</strong> antes de publicar esta versão como definitiva, o responsável pelo Portal deve preencher sua razão social ou nome completo, CPF/CNPJ (quando aplicável), endereço e canal oficial de privacidade. Contato atualmente divulgado: <a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a>. Este e-mail só deve ser mantido se for monitorado pelo responsável.</div><h2>1. Quem trata os dados</h2><p>O responsável pelo Portal define as finalidades e os meios essenciais do tratamento dos dados utilizados para operar o catálogo, as contas e o atendimento. Provedores de hospedagem, autenticação, banco de dados e pagamento podem atuar como operadores ou controladores independentes, conforme seus próprios serviços e contratos. A função de cada fornecedor deve ser confirmada pelo responsável.</p><h2>2. Quais dados podem ser tratados</h2><ul><li><strong>Empreendedores:</strong> nome do responsável, nome do estabelecimento, WhatsApp, e-mail, credenciais de acesso (a senha é gerenciada pelo serviço de autenticação, não deve ser armazenada em texto aberto), plano solicitado e informações comerciais fornecidas no painel.</li><li><strong>Estabelecimentos:</strong> nome, endereço, telefone/WhatsApp comercial, horários, categoria, redes sociais, fotos, produtos, serviços e formas de pagamento.</li><li><strong>Atendimento:</strong> comentários enviados pelo empreendedor, dados da conta e do estabelecimento associados à mensagem, resposta administrativa e registros de data/hora.</li><li><strong>Visitantes:</strong> dados técnicos necessários ao funcionamento e segurança do site. Recursos opcionais, como avaliações, podem utilizar identificadores técnicos pseudonimizados.</li></ul><p>O formulário atual de cadastro de empreendedor não solicita CPF nem cópia de documentos. Não envie dados sensíveis, documentos, senhas, dados bancários ou informações pessoais de clientes em campos de texto, fotos ou comentários.</p><h2>3. Para que usamos os dados</h2><ul><li>Criar e proteger contas, autenticar usuários e recuperar acesso.</li><li>Analisar solicitações e administrar planos e estabelecimentos.</li><li>Exibir informações comerciais que o empreendedor decidiu publicar.</li><li>Receber e responder comentários e solicitações de suporte.</li><li>Prevenir fraude, abuso, acessos indevidos e cumprir obrigações legais.</li><li>Manter registros necessários para segurança, prestação de contas e exercício regular de direitos.</li></ul><h2>4. Bases legais</h2><p>O tratamento deve se apoiar na base legal adequada a cada finalidade, como execução de contrato ou procedimentos preliminares solicitados pelo titular, cumprimento de obrigação legal, exercício regular de direitos, legítimo interesse após avaliação aplicável ou consentimento quando realmente necessário. A simples aceitação desta política não substitui a definição e documentação da base legal apropriada.</p><h2>5. Compartilhamento</h2><p>Os dados podem ser tratados por fornecedores essenciais à operação, como Supabase (autenticação, banco de dados e armazenamento, conforme os serviços efetivamente contratados), provedores de hospedagem e Kiwify quando o usuário acessa ou compra o curso externo. Informações comerciais escolhidas pelo empreendedor são exibidas publicamente. Não publique telefone pessoal ou outros dados se não desejar sua divulgação. O responsável deve confirmar fornecedores, contratos, locais de armazenamento e eventuais transferências internacionais.</p><h2>6. Prazo de conservação</h2><p>Os dados são mantidos pelo tempo necessário às finalidades informadas, à operação da conta, ao atendimento, à segurança e ao cumprimento de obrigações legais ou exercício de direitos. Após esse período, serão eliminados ou anonimizados quando possível e permitido, ressalvadas hipóteses legais de conservação. O responsável deve estabelecer prazos internos específicos para cada categoria de dado.</p><h2>7. Segurança</h2><p>São necessárias medidas técnicas e administrativas proporcionais aos riscos, incluindo controle de acesso, autenticação, políticas de segurança em nível de linha (RLS) no Supabase, proteção de credenciais, cópias de segurança, atualização de dependências e revisão de permissões. A chave privilegiada do Supabase (service_role) nunca deve ser inserida no HTML ou JavaScript público. Nenhuma medida elimina totalmente os riscos da internet.</p><h2>8. Seus direitos</h2><p>Nos termos da LGPD, você pode solicitar confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados excessivos ou tratados em desconformidade, portabilidade quando aplicável, informação sobre compartilhamentos, informação sobre a possibilidade de não consentir e consequências, e revogação do consentimento quando essa for a base legal. A eliminação pode estar sujeita a hipóteses legais de conservação.</p><p>Para exercer seus direitos, envie solicitação para <a href="mailto:portaldevendasjaguar@gmail.com?subject=Direitos%20LGPD">portaldevendasjaguar@gmail.com</a>, informando o pedido e dados mínimos para localizar a conta. Não envie senha ou documentos por e-mail. O responsável poderá solicitar confirmação proporcional de identidade e responder nos prazos legais aplicáveis.</p><h2>9. Crianças e adolescentes</h2><p>O Portal não deve solicitar intencionalmente dados de crianças. Caso identifique tratamento de dados de crianças ou adolescentes, o responsável deverá avaliar as regras específicas da LGPD e o melhor interesse do titular.</p><h2>10. Atualizações e contato</h2><p>Esta política pode ser atualizada para refletir mudanças no serviço ou na legislação. A versão e a data serão atualizadas nesta página. Dúvidas e solicitações: <a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a>.</p><p class="legal-footnote">Documento-base implementado no site. O responsável deve completar seus dados de identificação, validar fornecedores, prazos e bases legais conforme a operação real antes de considerar a política definitiva.</p><a class="btn" href="#">Voltar ao Portal</a></article></main>`;}
 function paginaTermos(){app.innerHTML=`<main class="pg legal-page"><article class="legal-card"><a class="btn s" href="#" style="display:inline-flex;text-decoration:none">← Voltar ao portal</a><p class="legal-kicker">PORTAL DE VENDAS JAGUAR · JAGUARUANA–CE</p><h1>Termos de Uso</h1><p class="legal-updated">Versão 1.0 · 12 de dezembro de 2026</p><p>Ao acessar o Portal de Vendas Jaguar, você concorda em utilizar o serviço de forma lícita, respeitosa e conforme estes termos.</p><div class="legal-alert"><strong>Responsável pelo serviço:</strong> os dados de identificação do responsável legal pelo Portal (nome/razão social, CPF/CNPJ quando aplicável e endereço) precisam ser preenchidos e conferidos antes da publicação definitiva. Contato divulgado: <a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a>.</div><h2>1. Finalidade do Portal</h2><p>O Portal divulga estabelecimentos, produtos e serviços de Jaguaruana–CE e oferece área de gestão para empreendedores. O Portal funciona como vitrine e canal de informação; salvo contratação expressa, não é vendedor dos produtos, prestador dos serviços anunciados nem garantidor das ofertas de terceiros.</p><h2>2. Cadastro de empreendedores</h2><p>O responsável pelo cadastro deve fornecer informações verdadeiras, manter seus dados atualizados e proteger suas credenciais. O acesso e a publicação de estabelecimento podem depender de análise e aprovação administrativa, conforme os planos e regras apresentados no site. O usuário deve comunicar suspeita de uso indevido da conta.</p><h2>3. Conteúdo publicado</h2><p>O empreendedor declara possuir autorização para publicar textos, marcas, fotografias e demais materiais enviados. Não é permitido publicar conteúdo ilegal, enganoso, discriminatório, ofensivo, que viole direitos de terceiros ou exponha dados pessoais sem base legal e autorização aplicável. O empreendedor é responsável pela exatidão de preços, disponibilidade, horários, condições e informações comerciais que publicar.</p><h2>4. Dados pessoais e privacidade</h2><p>O tratamento de dados pessoais é explicado na <a href="#privacidade">Política de Privacidade</a>. O usuário não deve inserir senhas, documentos, dados bancários ou dados pessoais de clientes nos campos públicos, imagens ou comentários do Portal.</p><h2>5. Planos, pagamentos e curso externo</h2><p>As condições do plano, período de teste, preço, duração, renovação e ativação são as exibidas no momento da contratação ou informadas pelo Portal. Qualquer pagamento por meio de fornecedor externo segue também as condições desse fornecedor. O curso “Meu Instagram de Negócios” pode ser apresentado ou adquirido por meio da plataforma Kiwify, sujeitando o acesso e a compra aos termos e à política próprios dessa plataforma.</p><h2>6. Disponibilidade e segurança</h2><p>O Portal busca manter o serviço disponível e seguro, mas pode realizar manutenções, atualizações ou suspensões necessárias. O usuário não deve tentar acessar áreas restritas, contornar controles de segurança, interferir no funcionamento ou utilizar o serviço para fraude, spam ou atividade ilícita.</p><h2>7. Moderação e encerramento</h2><p>O Portal poderá corrigir, ocultar ou remover conteúdo que viole estes termos ou a legislação, bem como restringir contas em caso de abuso, fraude, risco de segurança ou obrigação legal, buscando informar o usuário quando possível e apropriado.</p><h2>8. Relação com estabelecimentos</h2><p>Negociações, compras, pagamentos, entregas, garantias e reclamações sobre produtos e serviços anunciados ocorrem diretamente entre o consumidor e o estabelecimento, sem prejuízo dos direitos previstos na legislação aplicável. O Portal não afasta responsabilidades que a lei atribua ao próprio operador do serviço.</p><h2>9. Alterações e contato</h2><p>Estes termos podem ser atualizados. A versão vigente ficará disponível nesta página. Dúvidas: <a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a>.</p><p class="legal-footnote">Documento-base. Deve ser revisado e completado pelo responsável do Portal, especialmente quanto à identificação, cobrança, cancelamento, renovação e responsabilidades efetivamente praticadas.</p><a class="btn" href="#">Voltar ao Portal</a></article></main>`;}
 
 function planosPage(){app.innerHTML=`<header class="municipal-header"><div class="utility-bar"><div class="header-width utility-inner"><span>Portal de Vendas Jaguar <i>•</i> Jaguaruana – Ceará</span><span class="utility-motto">Valorize o comércio da nossa terra</span></div></div><div class="brand-band"><div class="header-width brand-inner"><div class="brand-lockup brand-lockup-banner"><img src="assets/portal-brand.webp" decoding="async" fetchpriority="high" alt="Portal de Vendas Jaguar com o mascote Jaguinho"></div><div class="brand-art"><span>JAGUARUANA</span><b>TERRA DA REDE</b></div><button class="admin-link ibtn" onclick="location.href=location.pathname" aria-label="Voltar à página inicial" title="Voltar à página inicial"><span class="ic ic-voltar" aria-hidden="true"></span></button></div></div></header><main class="plans-page"><section class="plans-public" id="planos"><div class="plans-public-head"><div class="plans-public-kicker">Conheça nossas modalidades</div><h2>Seu negócio merece mais visibilidade</h2><p>Escolha como começar: experimente o Portal Jaguar gratuitamente ou entre direto com o plano VIP e aproveite todos os recursos.</p></div><div class="plans-public-grid"><article class="public-plan-card"><div class="public-plan-top"><div class="public-plan-eyebrow">Comece sem compromisso</div><h3>Teste gratuito</h3><p>Conheça a vitrine digital do Portal Jaguar por 30 dias.</p><div class="public-plan-price">R$ 0,00 <small>/ 30 dias</small></div></div><div class="public-plan-body"><h4>Você terá acesso a:</h4><ul class="public-plan-benefits"><li><span class="public-plan-check">✓</span><span><strong>30 dias para experimentar</strong><br>Conheça a plataforma e monte sua presença digital.</span></li><li><span class="public-plan-check">✓</span><span><strong>1 divulgação mensal</strong><br>Compartilhamento da sua loja no Instagram oficial do Portal.</span></li></ul></div><div class="public-plan-note"><strong>Ideal para:</strong> quem quer conhecer o Portal Jaguar e experimentar sua vitrine digital antes de contratar.</div></article><article class="public-plan-card vip"><div class="public-plan-top"><div class="public-plan-eyebrow">Experiência completa</div><h3>VIP</h3><p>Mais liberdade para apresentar seu negócio e ampliar sua divulgação.</p><div class="public-plan-price" id="public-vip-normal-price">R$ 20,00 <small>/ 30 dias</small></div></div><div class="public-plan-body"><h4>Todos os benefícios do VIP:</h4><ul class="public-plan-benefits"><li><span class="public-plan-check">✓</span><span><strong>Uso ilimitado do Portal</strong><br>Mais espaço para apresentar seu negócio.</span></li><li><span class="public-plan-check">✓</span><span><strong>Grupo VIP de divulgação</strong><br>Divulgação semanal e mensal da página no Instagram do Portal.</span></li><li><span class="public-plan-check">✓</span><span><strong>Destaque nas ações de divulgação</strong><br>Mais evidência nas iniciativas promocionais do Portal.</span></li></ul></div><div class="public-plan-note">Plano VIP por R$ 20,00 a cada 30 dias.</div></article></div><section class="universal-benefit" aria-labelledby="universal-benefit-title"><div class="universal-benefit-icon" aria-hidden="true">🪧</div><div class="universal-benefit-content"><span class="universal-benefit-label">Benefício universal do Portal Jaguar</span><h3 id="universal-benefit-title">Uma plaquinha física para divulgar seu negócio</h3><p>Todas as lojas cadastradas no Portal Jaguar ganham uma plaquinha física personalizada de divulgação da sua página no Portal, com QR Code que leva diretamente à página da loja. O benefício é válido para todas as lojas, independentemente do plano.</p><ul><li>✓ Plaquinha personalizada</li><li>✓ QR Code para sua página</li><li>✓ Todas as lojas cadastradas recebem a plaquinha física</li></ul></div></section><section class="universal-benefit universal-course-benefit" aria-labelledby="universal-course-title"><div class="universal-benefit-icon" aria-hidden="true">🎓</div><div class="universal-benefit-content"><span class="universal-benefit-label">Benefício incluído em todos os planos</span><h3 id="universal-course-title">Curso Meu Instagram de Negócios</h3><p>Aprenda a usar o Instagram de forma estratégica para divulgar sua empresa, fortalecer sua presença digital, conquistar engajamento e atrair novos clientes.</p><ul><li>✓ Conteúdo prático para empreendedores</li><li>✓ 4 módulos e 16 aulas</li><li>✓ Disponível para participantes de todos os planos</li></ul></div></section><div class="public-plans-cta"><a href="#planos">Planos e benefícios do Portal Jaguar</a></div></section></main><footer class="site-footer" id="rodape"><div class="footer-simple"><a class="btn s" href="#login" style="display:inline-flex;margin:0 auto 12px;text-decoration:none">Quero cadastrar meu estabelecimento</a><strong>Gostou do Portal e quer fazer parte? Entre em contato conosco.</strong><div class="footer-simple-links"><a href="#privacidade">Política de Privacidade</a><a href="#termos">Termos de Uso</a><a href="https://instagram.com/portaldevendasjaguar" target="_blank" rel="noopener">@portaldevendasjaguar</a><a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a></div><small>© ${new Date().getFullYear()} Portal de Vendas Jaguar · Jaguaruana, Ceará</small></div></footer>`;loadPublicVipSettings();} 
-function home(){catalogPage=1;app.innerHTML=`<header class="municipal-header" id="inicio"><div class="utility-bar"><div class="header-width utility-inner"><span>Portal de Vendas Jaguar <i>•</i> Jaguaruana – Ceará</span><span class="utility-motto">Valorize o comércio da nossa terra</span></div></div><div class="brand-band"><div class="header-width brand-inner"><div class="brand-lockup brand-lockup-banner"><img src="assets/portal-brand.webp" decoding="async" fetchpriority="high" alt="Portal de Vendas Jaguar com o mascote Jaguinho"></div><div class="brand-art"><span>JAGUARUANA</span><b>TERRA DA REDE</b><img src="assets/carnauba.svg" alt=""></div><button class="admin-link ibtn" onclick="planosPage()" aria-label="Detalhes dos planos" title="Detalhes dos planos"><span class="ic ic-detalhes" aria-hidden="true"></span></button>${user?`<button class="admin-link ibtn" onclick="go('admin')" aria-label="Painel administrativo" title="Painel administrativo"><span class="ic ic-painel" aria-hidden="true"></span></button><button class="admin-link ibtn" onclick="sair()" aria-label="Sair" title="Sair"><span class="ic ic-sair" aria-hidden="true"></span></button>`:`<button class="admin-link ibtn" onclick="go('login')" aria-label="Área administrativa" title="Área administrativa"><span class="ic ic-entrar" aria-hidden="true"></span></button>`}</div></div></header><section class="welcome-hero"><div class="welcome-shade"></div><div class="welcome-content"><h1 class="welcome-local-title">INCENTIVANDO O EMPREENDEDORISMO LOCAL DE JAGUARUANA</h1><button type="button" class="catalog-filter-toggle" id="catalog-filter-toggle" onclick="toggleCatalogFilters()" aria-expanded="false" aria-controls="catalog-filters"><span class="filter-toggle-icon" aria-hidden="true">☷</span><span id="catalog-filter-toggle-label">Mostrar filtros</span><span class="filter-toggle-chevron" aria-hidden="true">⌄</span></button><div class="bar catalog-filters is-collapsed" id="catalog-filters" hidden><input id="q" placeholder="Buscar estabelecimento…" oninput="filterCards()"><select id="cat" onchange="filterCards()"><option value="">Todas as categorias</option>${cats.map(c=>`<option>${esc(c.nome)}</option>`).join('')}</select><select id="plan" onchange="filterCards()" aria-label="Filtrar por tipo de assinatura"><option value="">Todos os planos</option><option value="vip">👑 Assinatura VIP</option><option value="teste">✳ Plano grátis (teste)</option><option value="sem">Sem assinatura</option></select><select id="status" onchange="filterCards()" aria-label="Filtrar por funcionamento"><option value="">Todos os status</option><option value="aberto">Aberto agora</option><option value="fechado">Fechado agora</option></select></div></div></section><section class="sec w" id="estabelecimentos"><div class="sh"><div><h2>Estabelecimentos</h2><p>Conheça as opções disponíveis</p></div></div><div class="grid" id="cards"></div><div id="pagination" class="pagination"></div><small id="catalog-filter-note" class="file-hint" aria-live="polite"></small></section><footer class="site-footer" id="rodape"><div class="footer-simple"><a class="btn s" href="#login" style="display:inline-flex;margin:0 auto 12px;text-decoration:none">Quero cadastrar meu estabelecimento</a><strong>Gostou do Portal e quer fazer parte? Entre em contato conosco.</strong><div class="footer-simple-links"><a href="#privacidade">Política de Privacidade</a><a href="#termos">Termos de Uso</a><a href="https://instagram.com/portaldevendasjaguar" target="_blank" rel="noopener">@portaldevendasjaguar</a><a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a></div><small>© ${new Date().getFullYear()} Portal de Vendas Jaguar · Jaguaruana, Ceará</small></div></footer>`;loadCatalogPage(1);}
+function home(){catalogPage=1;app.innerHTML=`<header class="municipal-header" id="inicio"><div class="utility-bar"><div class="header-width utility-inner"><span>Portal de Vendas Jaguar <i>•</i> Jaguaruana – Ceará</span><span class="utility-motto">Valorize o comércio da nossa terra</span></div></div><div class="brand-band"><div class="header-width brand-inner"><div class="brand-lockup brand-lockup-banner"><img src="assets/portal-brand.webp" decoding="async" fetchpriority="high" alt="Portal de Vendas Jaguar com o mascote Jaguinho"></div><div class="brand-art"><span>JAGUARUANA</span><b>TERRA DA REDE</b><img src="assets/carnauba.svg" alt=""></div><button class="admin-link ibtn" onclick="planosPage()" aria-label="Detalhes dos planos" title="Detalhes dos planos"><span class="ic ic-detalhes" aria-hidden="true"></span></button>${user?`<button class="admin-link ibtn" onclick="go('admin')" aria-label="Painel administrativo" title="Painel administrativo"><span class="ic ic-painel" aria-hidden="true"></span></button><button class="admin-link ibtn" onclick="sair()" aria-label="Sair" title="Sair"><span class="ic ic-sair" aria-hidden="true"></span></button>`:`<button class="admin-link ibtn" onclick="go('login')" aria-label="Área administrativa" title="Área administrativa"><span class="ic ic-entrar" aria-hidden="true"></span></button>`}</div></div></header><section class="welcome-hero"><div class="welcome-shade"></div><div class="welcome-content"><div class="welcome-message"><h1 class="welcome-local-title">Mais visibilidade digital para empreendedores</h1><p>Mais praticidade para os clientes</p></div><div class="bar catalog-filters" id="catalog-filters"><div class="catalog-search-control"><input id="q" type="search" placeholder="Digite o nome do estabelecimento…" aria-label="Buscar estabelecimento pelo nome" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="catalog-suggestions" aria-expanded="false" oninput="handleCatalogSearchInput()" onkeydown="handleCatalogSearchKeydown(event)" onfocus="handleCatalogSearchInput()"><button type="button" class="catalog-search-button" onclick="applyCatalogSearch()" aria-label="Buscar estabelecimento"><span aria-hidden="true">⌕</span><span class="catalog-search-button-label">Buscar</span></button><div id="catalog-suggestions" class="catalog-suggestions" role="listbox" hidden></div></div><select id="cat" onchange="filterCards()"><option value="">Todas as categorias</option>${cats.map(c=>`<option>${esc(c.nome)}</option>`).join('')}</select><select id="plan" onchange="filterCards()" aria-label="Filtrar por tipo de assinatura"><option value="">Todos os planos</option><option value="vip">👑 Assinatura VIP</option><option value="teste">✳ Plano grátis (teste)</option></select><select id="status" onchange="filterCards()" aria-label="Filtrar por funcionamento"><option value="">Todos os status</option><option value="aberto">Aberto agora</option><option value="fechado">Fechado agora</option></select></div></div></section><section class="sec w" id="estabelecimentos"><div class="sh"><div><h2>Estabelecimentos</h2><p>Conheça as opções disponíveis</p></div></div><div class="grid" id="cards"></div><div id="pagination" class="pagination"></div><small id="catalog-filter-note" class="file-hint" aria-live="polite"></small></section><footer class="site-footer" id="rodape"><div class="footer-simple"><a class="btn s" href="#login" style="display:inline-flex;margin:0 auto 12px;text-decoration:none">Quero cadastrar meu estabelecimento</a><strong>Gostou do Portal e quer fazer parte? Entre em contato conosco.</strong><div class="footer-simple-links"><a href="#privacidade">Política de Privacidade</a><a href="#termos">Termos de Uso</a><a href="https://instagram.com/portaldevendasjaguar" target="_blank" rel="noopener">@portaldevendasjaguar</a><a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a></div><small>© ${new Date().getFullYear()} Portal de Vendas Jaguar · Jaguaruana, Ceará</small></div></footer>`;loadCatalogPage(1);}
 
 // Interpreta horários escritos em linguagem natural simples, sem chamadas externas.
 // Formatos reconhecidos: "Segunda a sexta: 08:00 às 18:00", "Sábado: 08h às 12h",
@@ -2623,15 +2898,105 @@ function card(l){
 function renderCatalog(){
  const p=document.getElementById('plan')?.value||'',st=document.getElementById('status')?.value||'';
  let list=lojas.filter(x=>{const plano=assinaturasPublicas[String(x.id)]||'';const planoOk=!p||(assinaturasPublicasDisponiveis&&(p==='sem'?!plano:plano===p));const statusOk=!st||calcularFuncionamento(x.horario)===st;return planoOk&&statusOk;});
- list.sort((a,b)=>{const ordem={vip:0,teste:1};const pa=assinaturasPublicas[String(a.id)]||'',pb=assinaturasPublicas[String(b.id)]||'';const prioridade=(ordem[pa]??2)-(ordem[pb]??2);if(prioridade)return prioridade;const ra=ratingStats[String(a.id)]||{media:0,total:0},rb=ratingStats[String(b.id)]||{media:0,total:0};return (Number(rb.media)||0)-(Number(ra.media)||0)||(Number(rb.total)||0)-(Number(ra.total)||0)||String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR',{sensitivity:'base'});});
- const cards=document.getElementById('cards');if(cards)cards.innerHTML=list.map(card).join('')||'<div class="msg">Nenhuma loja encontrada nesta página.</div>';
+ list.sort((a,b)=>{if(catalogCommittedSearch){const diferenca=(catalogSearchRank[String(b.id)]||0)-(catalogSearchRank[String(a.id)]||0);if(Math.abs(diferenca)>.0001)return diferenca;}const ordem={vip:0,teste:1};const pa=assinaturasPublicas[String(a.id)]||'',pb=assinaturasPublicas[String(b.id)]||'';const prioridade=(ordem[pa]??2)-(ordem[pb]??2);if(prioridade)return prioridade;const ra=ratingStats[String(a.id)]||{media:0,total:0},rb=ratingStats[String(b.id)]||{media:0,total:0};return (Number(rb.media)||0)-(Number(ra.media)||0)||(Number(rb.total)||0)-(Number(ra.total)||0)||String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR',{sensitivity:'base'});});
+ const cards=document.getElementById('cards');if(cards)cards.innerHTML=list.map(card).join('')||'<div class="msg">Não encontramos um estabelecimento com esse nome. Confira a escrita ou tente uma parte do nome.</div>';
  const pages=Math.max(1,Math.ceil(catalogTotal/PAGE_SIZE));const pg=document.getElementById('pagination');
  if(pg)pg.innerHTML=`<span>${catalogTotal.toLocaleString('pt-BR')} estabelecimento(s) · Página ${catalogPage} de ${pages}</span>${pages>1?`<button class="btn s" ${catalogPage===1?'disabled':''} onclick="changePage(${catalogPage-1})">Anterior</button><button class="btn s" ${catalogPage===pages?'disabled':''} onclick="changePage(${catalogPage+1})">Próxima</button>`:''}`;
  const note=document.getElementById('catalog-filter-note');if(note)note.textContent=st?'O filtro de funcionamento é aplicado às lojas exibidas nesta página. A pesquisa, categoria e plano são filtrados diretamente no banco de dados.':'';
 }
 function changePage(n){loadCatalogPage(n).then(()=>document.querySelector('.sec')?.scrollIntoView({behavior:'smooth',block:'start'}));}
 function toggleCatalogFilters(){const panel=document.getElementById("catalog-filters");const button=document.getElementById("catalog-filter-toggle");const label=document.getElementById("catalog-filter-toggle-label");if(!panel||!button)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute("aria-expanded",String(opening));button.classList.toggle("is-open",opening);if(label)label.textContent=opening?"Ocultar filtros":"Mostrar filtros";}
-function filterCards(){clearTimeout(catalogSearchTimer);catalogSearchTimer=setTimeout(()=>loadCatalogPage(1),250);}
+function filterCards(){catalogSuggestionRequestSeq++;catalogSuggestionCacheKey='';catalogSuggestionCache=[];clearTimeout(catalogSuggestionTimer);closeCatalogSuggestions();clearTimeout(catalogSearchTimer);catalogSearchTimer=setTimeout(()=>loadCatalogPage(1),150);}
+
+function closeCatalogSuggestions(){
+ const box=document.getElementById('catalog-suggestions'),input=document.getElementById('q');
+ if(box){box.hidden=true;box.innerHTML='';}
+ if(input)input.setAttribute('aria-expanded','false');
+ catalogSuggestionIndex=-1;
+}
+function renderCatalogSuggestions(items,message=''){
+ const box=document.getElementById('catalog-suggestions'),input=document.getElementById('q');
+ if(!box||!input)return;
+ catalogSuggestionRows=items||[];catalogSuggestionIndex=-1;
+ if(!catalogSuggestionRows.length){
+  box.innerHTML=message?`<div class="catalog-suggestion-empty">${esc(message)}</div>`:'';
+  box.hidden=!message;input.setAttribute('aria-expanded',String(!!message));return;
+ }
+ box.innerHTML=catalogSuggestionRows.map((item,i)=>`<button type="button" class="catalog-suggestion${i===catalogSuggestionIndex?' is-active':''}" role="option" aria-selected="false" data-suggestion-index="${i}" onpointerdown="event.preventDefault()" onclick="selectCatalogSuggestion(${i})"><span class="catalog-suggestion-name">${esc(item.nome||'Estabelecimento')}</span><small>${esc(item.categoria||item.cat||'Estabelecimento')}</small></button>`).join('');
+ box.hidden=false;input.setAttribute('aria-expanded','true');
+}
+async function updateCatalogSuggestions(){
+ const input=document.getElementById('q'),query=(input?.value||'').trim();
+ if(!input||normalizeSearchText(query).length<2){closeCatalogSuggestions();return;}
+ const requestId=++catalogSuggestionRequestSeq;
+ const key=[document.getElementById('cat')?.value||'',document.getElementById('plan')?.value||''].join('|');
+ try{
+  let rows=catalogSuggestionCacheKey===key?catalogSuggestionCache:null;
+  if(!rows){
+   renderCatalogSuggestions([],'Buscando estabelecimentos…');
+   rows=await loadEntireFilteredCatalog(requestId,true);
+   if(!rows||requestId!==catalogSuggestionRequestSeq)return;
+   // Do not display results calculated for filters that changed during the request.
+   const currentKey=[document.getElementById('cat')?.value||'',document.getElementById('plan')?.value||''].join('|');
+   if(currentKey!==key)return;
+   catalogSuggestionCacheKey=key;catalogSuggestionCache=rows.map(norm);
+  }
+  if(requestId!==catalogSuggestionRequestSeq||(document.getElementById('q')?.value||'').trim()!==query)return;
+  const ranked=catalogSuggestionCache.map(row=>({row,score:fuzzyEstablishmentScore(row,query)}))
+   .filter(x=>x.score>=.34)
+   .sort((a,b)=>b.score-a.score||String(a.row.nome||'').localeCompare(String(b.row.nome||''),'pt-BR',{sensitivity:'base'}))
+   .slice(0,7).map(x=>x.row);
+  renderCatalogSuggestions(ranked,ranked.length?'':'Nenhum estabelecimento semelhante encontrado.');
+ }catch(error){
+  if(requestId===catalogSuggestionRequestSeq){
+   console.warn('Sugestões de busca indisponíveis:',error);
+   closeCatalogSuggestions();
+  }
+ }
+}
+function handleCatalogSearchInput(){
+ catalogSuggestionRequestSeq++;
+ clearTimeout(catalogSuggestionTimer);
+ const q=(document.getElementById('q')?.value||'').trim();
+ // Ao apagar todo o texto, remove imediatamente a busca por nome e volta ao catálogo completo,
+ // mantendo os filtros independentes de categoria, plano e funcionamento.
+ if(!q){
+  closeCatalogSuggestions();
+  if(catalogCommittedSearch){
+   catalogCommittedSearch='';
+   clearTimeout(catalogSearchTimer);
+   catalogSearchTimer=setTimeout(()=>loadCatalogPage(1),120);
+  }
+  return;
+ }
+ if(normalizeSearchText(q).length<2){closeCatalogSuggestions();return;}
+ catalogSuggestionTimer=setTimeout(updateCatalogSuggestions,180);
+}
+function setCatalogSuggestionActive(index){
+ const buttons=[...document.querySelectorAll('#catalog-suggestions .catalog-suggestion')];
+ if(!buttons.length)return;
+ catalogSuggestionIndex=Math.max(0,Math.min(index,buttons.length-1));
+ buttons.forEach((button,i)=>{button.classList.toggle('is-active',i===catalogSuggestionIndex);button.setAttribute('aria-selected',String(i===catalogSuggestionIndex));});
+ buttons[catalogSuggestionIndex].scrollIntoView({block:'nearest'});
+}
+function handleCatalogSearchKeydown(event){
+ const box=document.getElementById('catalog-suggestions'),open=box&&!box.hidden;
+ if(event.key==='ArrowDown'&&open){event.preventDefault();setCatalogSuggestionActive(catalogSuggestionIndex+1);return;}
+ if(event.key==='ArrowUp'&&open){event.preventDefault();setCatalogSuggestionActive(catalogSuggestionIndex<0?catalogSuggestionRows.length-1:catalogSuggestionIndex-1);return;}
+ if(event.key==='Escape'&&open){event.preventDefault();closeCatalogSuggestions();return;}
+ if(event.key==='Enter'){
+  event.preventDefault();
+  if(open&&catalogSuggestionIndex>=0&&catalogSuggestionRows[catalogSuggestionIndex])selectCatalogSuggestion(catalogSuggestionIndex);
+  else applyCatalogSearch();
+ }
+}
+function selectCatalogSuggestion(index){
+ const item=catalogSuggestionRows[index];if(!item)return;
+ const input=document.getElementById('q');if(input)input.value=item.nome||'';
+ closeCatalogSuggestions();applyCatalogSearch();
+}
+
+function applyCatalogSearch(){const input=document.getElementById('q');catalogCommittedSearch=(input?.value||'').trim();clearTimeout(catalogSearchTimer);clearTimeout(catalogSuggestionTimer);closeCatalogSuggestions();loadCatalogPage(1);}
 async function visitanteHash(){let key='pvj_avaliador';let v=localStorage.getItem(key);if(!v){v=crypto.randomUUID();localStorage.setItem(key,v)}return crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''))}
 function selecionarNota(nota){ratingDraft=Number(nota);document.querySelectorAll('.rate-star,.rate-zero').forEach(b=>{const selecionado=Number(b.dataset.nota)===ratingDraft;b.style.background=selecionado?'#f59e0b22':'';b.style.borderColor=selecionado?'#f59e0b':'';b.setAttribute('aria-pressed',selecionado?'true':'false')});const status=document.getElementById('rating-status');if(status)status.textContent=`Nota selecionada: ${ratingDraft} ${ratingDraft===1?'estrela':'estrelas'}. Clique em “Salvar avaliação” para confirmar.`}
 async function avaliarLoja(id){const status=document.getElementById('rating-status');if(ratingDraft===null){if(status)status.textContent='Selecione uma nota antes de salvar.';return}const nota=ratingDraft;if(status)status.textContent='Enviando avaliação…';try{const hash=await visitanteHash();const {data,error}=await sb.rpc('avaliar_loja',{p_loja_id:Number(id),p_nota:Number(nota),p_visitante_hash:hash});if(error)throw error;if(data!==true){if(status)status.textContent='Este navegador já avaliou esta loja.';return}const {data:rows,error:statsError}=await sb.rpc('avaliacoes_publicas_lojas_por_ids',{p_loja_ids:[Number(id)]});if(statsError)throw statsError;(rows||[]).forEach(x=>ratingStats[String(x.loja_id)]={media:Number(x.media||0),total:Number(x.total||0)});detail(id);const msg=document.getElementById('rating-status');if(msg)msg.textContent='Obrigado! Sua avaliação foi registrada.';}catch(e){console.error(e);if(status)status.textContent='Falha ao registrar avaliação: '+(e.message||'verifique se o SQL atualizado foi executado no Supabase.');}}
