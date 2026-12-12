@@ -2408,6 +2408,86 @@ th { color:var(--tx); }
   .entrepreneur-toolbar > div:last-child .btn { min-height:42px; }
 }
 </style>
+
+<style id="admin-store-status-filter-styles">
+.admin-store-filter-label{display:block;margin:0 0 6px;color:var(--mu);font-size:12px;font-weight:700}
+.admin-store-type{width:100%;min-height:42px;margin:0 0 10px;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.admin-store-status{display:inline-flex;align-self:flex-start;align-items:center;margin-top:4px;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:750;line-height:1.4}
+.admin-store-status-ativas{background:#e5f5ec;color:#17683c}
+.admin-store-status-pre{background:#fff4d8;color:#875b08}
+.admin-store-status-desativadas{background:#fce8e8;color:#a12b2b}
+@media(prefers-color-scheme:dark){.admin-store-status-ativas{background:#173d2b;color:#a8e8bf}.admin-store-status-pre{background:#493914;color:#ffdf91}.admin-store-status-desativadas{background:#4a2222;color:#ffb2b2}}
+</style>
+
+<style id="admin-stores-organized-layout">
+.admin-stores-panel{padding:clamp(14px,2.4vw,22px)!important;}
+.admin-stores-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;}
+.admin-stores-heading h3{margin:0 0 4px!important;font-size:18px!important;}
+.admin-stores-heading p{margin:0;color:var(--mu);font-size:12px;line-height:1.45;}
+.admin-stores-heading-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--bg);color:var(--o1);font-size:23px;}
+.admin-store-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 16px;}
+.admin-store-summary-item{display:flex;align-items:center;gap:7px;min-width:0;padding:10px 11px;border:1px solid var(--bd);border-radius:11px;background:var(--bg);color:var(--mu);font-size:11px;}
+.admin-store-summary-item b{margin-left:auto;color:var(--tx);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;}
+.admin-store-summary-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#29985c;}
+.admin-store-summary-item.is-pre .admin-store-summary-dot{background:#d69a24;}
+.admin-store-summary-item.is-disabled .admin-store-summary-dot{background:#cf5555;}
+.admin-store-toolbar{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:12px;align-items:end;padding:13px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);}
+.admin-store-type-wrap,.admin-store-search-wrap{min-width:0;}
+.admin-store-filter-label{display:block;margin:0 0 6px;color:var(--mu);font-size:11px;font-weight:750;letter-spacing:.02em;}
+.admin-store-type{width:100%;min-height:43px;margin:0;padding:9px 34px 9px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;}
+.admin-store-search-wrap .admin-search{box-sizing:border-box;width:100%;min-height:43px;margin:0;padding:9px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;}
+.admin-store-list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:17px 2px 8px;}
+.admin-store-list-heading strong{color:var(--tx);font-size:14px;}
+.admin-store-list-heading span{color:var(--mu);font-size:10px;text-align:right;}
+#admin-store-list.admin-scroll{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))!important;gap:10px!important;padding:2px!important;}
+#admin-store-list .admin-store-row{min-width:0!important;padding:13px!important;border:1px solid var(--bd)!important;border-radius:12px!important;background:var(--card)!important;box-shadow:0 2px 8px #00000008!important;}
+#admin-store-list .admin-store-main{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:11px!important;width:100%!important;}
+#admin-store-list .admin-store-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;min-width:0;}
+#admin-store-list .admin-store-identity{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;}
+#admin-store-list .admin-store-name{font-size:13px!important;font-weight:750!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#admin-store-list .admin-store-status{margin:0!important;padding:4px 9px!important;font-size:10px!important;}
+#admin-store-list .admin-store-actions{display:flex!important;gap:7px!important;margin:0!important;padding-top:9px;border-top:1px solid var(--bd);}
+#admin-store-list .admin-store-actions .btn{flex:1 1 0!important;min-height:36px!important;justify-content:center!important;border-radius:8px!important;font-size:11px!important;}
+#admin-store-list .admin-indicator-toggle{flex:0 0 34px!important;width:34px!important;height:34px!important;border-radius:9px!important;}
+#admin-store-pagination{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px;}
+@media(max-width:600px){.admin-store-summary{gap:6px;}.admin-store-summary-item{gap:5px;padding:9px 7px;font-size:10px;}.admin-store-summary-item b{font-size:15px;}.admin-store-toolbar{grid-template-columns:minmax(0,1fr);gap:10px;padding:11px;}.admin-store-list-heading{align-items:flex-start;flex-direction:column;gap:3px;}.admin-store-list-heading span{text-align:left;}#admin-store-list.admin-scroll{grid-template-columns:minmax(0,1fr)!important;}}
+@media(prefers-color-scheme:dark){.admin-stores-heading-icon{background:var(--bg);}.admin-store-toolbar{background:var(--bg);}.admin-store-summary-item{background:var(--card);}}
+</style>
+
+<style id="admin-stores-compact-layout">
+/* Painel de lojas: apresentação compacta */
+.admin-stores-panel{padding:12px!important;margin-top:12px!important}
+.admin-stores-heading{margin-bottom:9px!important;gap:8px!important}
+.admin-stores-heading h3{font-size:15px!important;margin:0!important}
+.admin-stores-heading p{font-size:10px!important;line-height:1.3!important}
+.admin-stores-heading-icon{width:32px!important;height:32px!important;flex-basis:32px!important;border-radius:9px!important;font-size:18px!important}
+.admin-store-summary{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 9px!important}
+.admin-store-summary-item{flex:1 1 115px;gap:6px!important;padding:6px 8px!important;border-radius:8px!important;font-size:10px!important}
+.admin-store-summary-item b{font-size:14px!important}
+.admin-store-summary-dot{width:6px!important;height:6px!important;flex-basis:6px!important}
+.admin-store-toolbar{grid-template-columns:minmax(150px,.8fr) minmax(180px,1.2fr)!important;gap:8px!important;padding:8px!important;border-radius:9px!important}
+.admin-store-filter-label{margin-bottom:3px!important;font-size:10px!important}
+.admin-store-type,.admin-store-search-wrap .admin-search{min-height:35px!important;padding:6px 10px!important;border-radius:7px!important;font-size:12px!important}
+.admin-store-list-heading{margin:10px 1px 5px!important}
+.admin-store-list-heading strong{font-size:12px!important}
+.admin-store-list-heading span{font-size:9px!important}
+#admin-store-list.admin-scroll{display:flex!important;flex-direction:column!important;gap:5px!important;padding:0!important}
+#admin-store-list .admin-store-row{padding:7px 9px!important;border-radius:8px!important;box-shadow:none!important}
+#admin-store-list .admin-store-main{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:5px 8px!important}
+#admin-store-list .admin-store-card-top{grid-column:1;grid-row:1;align-items:center!important;gap:6px!important}
+#admin-store-list .admin-store-identity{flex-direction:row!important;align-items:center!important;gap:7px!important;min-width:0!important}
+#admin-store-list .admin-store-name{font-size:12px!important;line-height:1.25!important}
+#admin-store-list .admin-store-status{padding:2px 6px!important;font-size:9px!important;white-space:nowrap}
+#admin-store-list .admin-indicator-toggle{width:28px!important;height:28px!important;flex-basis:28px!important}
+#admin-store-list .admin-store-actions{grid-column:2;grid-row:1;gap:5px!important;padding:0!important;border:0!important}
+#admin-store-list .admin-store-actions .btn{flex:0 0 auto!important;min-height:29px!important;padding:4px 8px!important;border-radius:6px!important;font-size:10px!important}
+#admin-store-list .admin-indicator-popup{grid-column:1/-1}
+#admin-store-pagination{gap:6px!important;margin-top:8px!important;font-size:10px!important}
+#admin-store-pagination .btn{min-height:29px!important;padding:4px 8px!important;font-size:10px!important}
+@media(max-width:520px){.admin-store-toolbar{grid-template-columns:minmax(0,1fr)!important;gap:7px!important;padding:7px!important}.admin-store-summary-item{flex:1 1 calc(33.333% - 6px);min-width:0!important;padding:6px!important;font-size:9px!important}.admin-store-summary-item b{font-size:13px!important}#admin-store-list .admin-store-main{grid-template-columns:minmax(0,1fr) auto!important}#admin-store-list .admin-store-identity{flex-wrap:wrap!important}#admin-store-list .admin-store-actions .btn{padding:4px 6px!important}#admin-store-list .admin-store-actions .btn span:not(.ic){display:none!important}}
+@media(max-width:360px){.admin-store-summary-item{flex-basis:100%!important}#admin-store-list .admin-store-name{font-size:11px!important}}
+@media(prefers-color-scheme:dark){.admin-stores-panel{color:var(--tx)}}
+</style>
 </head><body><div id="app"><div class="msg">Carregando portal…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -2952,7 +3032,7 @@ async function admin(refresh=false){
  app.innerHTML=`<div class="ad access-page" style="max-width:520px;text-align:center;padding:34px 22px"><div aria-hidden="true" style="width:34px;height:34px;margin:0 auto 14px;border:3px solid var(--bd);border-top-color:var(--ac,#267466);border-radius:50%;animation:pvjAdminSpin .8s linear infinite"></div><h2 style="margin:0 0 8px">Abrindo painel administrativo</h2><p style="margin:0;color:var(--mu)" role="status" aria-live="polite">Verificando seu acesso com segurança…</p></div>`;
  if(!await isAdmin()){go('login');return;}
  if(refresh){await load();}adminPage=1;adminSearchTerm='';
- app.innerHTML=`<div class="ad"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="flex:1">Painel administrativo</h2><button class="btn s ibtn admin-notification-trigger" id="admin-notification-trigger" type="button" aria-label="Abrir notificações" title="Notificações"><span aria-hidden="true">🔔</span><span id="admin-feedback-count" class="feedback-count" aria-label="Quantidade de notificações">…</span></button><button class="btn s ibtn" onclick="go('')" aria-label="Ver portal" title="Ver portal"><span class="ic ic-voltar" aria-hidden="true"></span></button><button class="btn s ibtn" onclick="sair()" aria-label="Sair da conta" title="Sair da conta"><span class="ic ic-sair" aria-hidden="true"></span></button></div><button class="btn ibtn" onclick="go('novo')" aria-label="Nova loja" title="Nova loja"><span class="ic ic-adicionar-loja" aria-hidden="true"></span></button><button class="btn ibtn" style="margin-left:8px" onclick="location.href='gerenciamento-assinaturas-portal.html'" aria-label="Gerenciar assinaturas" title="Gerenciar assinaturas"><span class="ic ic-assinaturas" aria-hidden="true"></span></button><button class="btn ibtn" style="margin-left:8px" onclick="window.open('gerador-placas.html', '_blank')" aria-label="Gerar placas com QR Code" title="Gerar placas com QR Code"><span class="ic ic-qrcode" aria-hidden="true"></span></button><div class="box"><h3>Categorias</h3><div style="display:flex;gap:8px"><input id="nc" placeholder="Nova categoria"><button class="btn ibtn" onclick="addCat()" aria-label="Adicionar categoria" title="Adicionar categoria"><span class="ic ic-adicionar" aria-hidden="true"></span></button></div><div class="admin-scroll" id="admin-cat-list">${cats.map(c=>`<div class="lr"><div class="g">${esc(c.nome)}</div><button class="btn d ibtn" onclick="delCat(${c.id})" aria-label="Excluir" title="Excluir"><span class="ic ic-deletar" aria-hidden="true"></span></button></div>`).join('')||'<div class="admin-empty">Nenhuma categoria cadastrada.</div>'}</div></div><div class="box"><h3>Lojas cadastradas</h3><input class="admin-search" id="admin-store-search" type="search" placeholder="Buscar loja pelo nome…" oninput="filterAdminStores()" autocomplete="off"><div class="admin-scroll" id="admin-store-list"><div class="admin-empty">Carregando lojas…</div></div><div class="pagination" id="admin-store-pagination"></div></div></div>`;
+ app.innerHTML=`<div class="ad"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="flex:1">Painel administrativo</h2><button class="btn s ibtn admin-notification-trigger" id="admin-notification-trigger" type="button" aria-label="Abrir notificações" title="Notificações"><span aria-hidden="true">🔔</span><span id="admin-feedback-count" class="feedback-count" aria-label="Quantidade de notificações">…</span></button><button class="btn s ibtn" onclick="go('')" aria-label="Ver portal" title="Ver portal"><span class="ic ic-voltar" aria-hidden="true"></span></button><button class="btn s ibtn" onclick="sair()" aria-label="Sair da conta" title="Sair da conta"><span class="ic ic-sair" aria-hidden="true"></span></button></div><button class="btn ibtn" onclick="go('novo')" aria-label="Nova loja" title="Nova loja"><span class="ic ic-adicionar-loja" aria-hidden="true"></span></button><button class="btn ibtn" style="margin-left:8px" onclick="location.href='gerenciamento-assinaturas-portal.html'" aria-label="Gerenciar assinaturas" title="Gerenciar assinaturas"><span class="ic ic-assinaturas" aria-hidden="true"></span></button><button class="btn ibtn" style="margin-left:8px" onclick="window.open('gerador-placas.html', '_blank')" aria-label="Gerar placas com QR Code" title="Gerar placas com QR Code"><span class="ic ic-qrcode" aria-hidden="true"></span></button><div class="box"><h3>Categorias</h3><div style="display:flex;gap:8px"><input id="nc" placeholder="Nova categoria"><button class="btn ibtn" onclick="addCat()" aria-label="Adicionar categoria" title="Adicionar categoria"><span class="ic ic-adicionar" aria-hidden="true"></span></button></div><div class="admin-scroll" id="admin-cat-list">${cats.map(c=>`<div class="lr"><div class="g">${esc(c.nome)}</div><button class="btn d ibtn" onclick="delCat(${c.id})" aria-label="Excluir" title="Excluir"><span class="ic ic-deletar" aria-hidden="true"></span></button></div>`).join('')||'<div class="admin-empty">Nenhuma categoria cadastrada.</div>'}</div></div><div class="box admin-stores-panel"><div class="admin-stores-heading"><div><h3>Lojas cadastradas</h3><p>Organize e gerencie os estabelecimentos do portal.</p></div><span class="admin-stores-heading-icon" aria-hidden="true">▤</span></div><div class="admin-store-summary" id="admin-store-summary" aria-live="polite"><span>Carregando resumo…</span></div><div class="admin-store-toolbar"><div class="admin-store-type-wrap"><label class="admin-store-filter-label" for="admin-store-type">Mostrar estabelecimentos</label><select id="admin-store-type" class="admin-store-type" onchange="changeAdminStoreType()"><option value="ativas">Lojas ativas</option><option value="pre">Lojas pré-cadastradas</option><option value="desativadas">Lojas desativadas</option></select></div><div class="admin-store-search-wrap"><label class="admin-store-filter-label" for="admin-store-search">Pesquisar</label><input class="admin-search" id="admin-store-search" type="search" placeholder="Digite o nome da loja…" oninput="filterAdminStores()" autocomplete="off"></div></div><div class="admin-store-list-heading"><strong id="admin-store-current-title">Lojas ativas</strong><span>Use as ações para gerenciar cada loja</span></div><div class="admin-scroll" id="admin-store-list"><div class="admin-empty">Carregando lojas…</div></div><div class="pagination" id="admin-store-pagination"></div></div></div>`;
  await loadAdminStores(1);
  await renderEntrepreneurAdminTools();
  const notificationTrigger=document.getElementById('admin-notification-trigger');
@@ -2969,13 +3049,59 @@ async function renderEntrepreneurAdminTools(){
 async function aprovarSolicitacaoEmpreendedor(id){if(!confirm('Aprovar esta solicitação? O estabelecimento será criado desativado. Depois de completar e salvar os dados principais da página, ele será ativado automaticamente.'))return;try{const {error}=await sb.rpc('aprovar_solicitacao_empreendedor',{p_solicitacao_id:Number(id)});if(error)throw error;alert('Solicitação aprovada. O estabelecimento foi criado desativado. O empreendedor poderá completar a página e a ativação acontecerá automaticamente quando os dados obrigatórios e a assinatura estiverem regulares.');await load();await admin();}catch(ex){alert('Não foi possível aprovar: '+(ex.message||'verifique se o responsável confirmou o e-mail.'));}}
 async function rejeitarSolicitacaoEmpreendedor(id){if(!confirm('Rejeitar esta solicitação?'))return;const {error}=await sb.from('solicitacoes_empreendedor').update({status:'recusada',analisada_em:new Date().toISOString(),analisada_por:user?.id||null}).eq('id',Number(id)).eq('status','pendente');if(error){alert('Não foi possível rejeitar: '+error.message);return;}await renderEntrepreneurAdminTools();}
 
+function adminStoreIsComplete(store){
+ const has=v=>String(v??'').trim().length>0;
+ const list=v=>Array.isArray(v)?v.length>0:parseLista(v).length>0;
+ // Cadastro completo: dados essenciais para apresentar e permitir contato com a loja.
+ return has(store.nome)&&has(store.categoria)&&has(store.descricao)&&has(store.endereco)&&
+        has(store.telefone_whatsapp)&&has(store.horario_atendimento)&&has(store.imagem_card)&&
+        list(store.produtos_servicos)&&list(store.formas_pagamento);
+}
+function adminStoreGroup(store){
+ if(store.ativo===true)return 'ativas';
+ if(adminStoreIsComplete(store))return 'desativadas';
+ return 'pre';
+}
+function changeAdminStoreType(){adminPage=1;loadAdminStores(1);}
 async function loadAdminStores(page=1){
- adminPage=Math.max(1,page);const list=document.getElementById('admin-store-list'),pager=document.getElementById('admin-store-pagination');if(list)list.innerHTML='<div class="admin-empty">Carregando lojas…</div>';
- try{let q=sb.from('Lojas').select('id,nome,categoria,imagem_card',{count:'exact'});if(adminSearchTerm)q=q.ilike('nome',`%${adminSearchTerm.replace(/[%,()]/g,' ')}%`);const {data,error,count}=await q.order('nome',{ascending:true}).order('id',{ascending:true}).range((adminPage-1)*ADMIN_PAGE_SIZE,adminPage*ADMIN_PAGE_SIZE-1);if(error)throw error;adminTotal=Number(count||0);const rows=data||[];if(!rows.length&&adminPage>1){return await loadAdminStores(adminPage-1);}
-  if(list)list.innerHTML=rows.map(l=>`<article class="lr admin-store-row"><div class="admin-store-main"><b class="admin-store-name" title="${esc(l.nome)}">${esc(l.nome)}</b><div class="admin-store-actions"><button type="button" class="admin-indicator-toggle" onclick="toggleAdminIndicators(${l.id},event)" aria-label="Ver indicadores de ${esc(l.nome)}" title="Ver indicadores"><span aria-hidden="true">▥</span></button><button class="btn s ibtn" onclick="go('edit-${l.id}')" aria-label="Editar ${esc(l.nome)}" title="Editar loja"><span class="ic ic-editar" aria-hidden="true"></span><span>Editar</span></button><button class="btn d ibtn" onclick="delLoja(${l.id})" aria-label="Excluir ${esc(l.nome)}" title="Excluir loja"><span class="ic ic-deletar" aria-hidden="true"></span><span>Excluir</span></button></div><div class="admin-indicator-popup" id="admin-indicators-${l.id}" hidden><div><b data-stat-access="${l.id}">—</b><span>Acessos</span></div><div><b data-stat-chat="${l.id}">—</b><span>WhatsApp</span></div></div></div></article>`).join('')||'<div class="admin-empty">Nenhuma loja encontrada.</div>';
-  const pages=Math.max(1,Math.ceil(adminTotal/ADMIN_PAGE_SIZE));if(pager)pager.innerHTML=`<span>${adminTotal.toLocaleString('pt-BR')} loja(s) · Página ${adminPage} de ${pages}</span>${pages>1?`<button class="btn s" ${adminPage===1?'disabled':''} onclick="changeAdminPage(${adminPage-1})">Anterior</button><button class="btn s" ${adminPage===pages?'disabled':''} onclick="changeAdminPage(${adminPage+1})">Próxima</button>`:''}`;
-  const ids=rows.map(x=>Number(x.id));if(ids.length){const {data:stats,error:statsError}=await sb.rpc('estatisticas_lojas_por_ids',{p_loja_ids:ids});if(statsError)console.warn('Indicadores administrativos indisponíveis:',statsError);else(stats||[]).forEach(x=>{const a=document.querySelector(`[data-stat-access=\"${x.loja_id}\"]`),c=document.querySelector(`[data-stat-chat=\"${x.loja_id}\"]`);if(a)a.textContent=Number(x.acessos||0).toLocaleString('pt-BR');if(c)c.textContent=Number(x.conversas||0).toLocaleString('pt-BR')});}
- }catch(e){console.error('Falha ao carregar lojas administrativas:',e);if(list)list.innerHTML='<div class="admin-empty">Não foi possível carregar as lojas. Tente novamente.</div>';if(pager)pager.innerHTML='<button class="btn s" onclick="loadAdminStores(adminPage)">Tentar novamente</button>'; }
+ adminPage=Math.max(1,page);
+ const list=document.getElementById('admin-store-list'),pager=document.getElementById('admin-store-pagination');
+ const type=document.getElementById('admin-store-type')?.value||'ativas';
+ if(list)list.innerHTML='<div class="admin-empty">Carregando lojas…</div>';
+ try{
+  let q=sb.from('Lojas').select('id,nome,categoria,imagem_card,ativo,descricao,endereco,telefone_whatsapp,horario_atendimento,produtos_servicos,formas_pagamento',{count:'exact'});
+  if(adminSearchTerm)q=q.ilike('nome',`%${adminSearchTerm.replace(/[%,()]/g,' ')}%`);
+  const {data,error}=await q.order('nome',{ascending:true}).order('id',{ascending:true});
+  if(error)throw error;
+  const allRows=data||[];
+  const counts={ativas:0,pre:0,desativadas:0};
+  allRows.forEach(store=>counts[adminStoreGroup(store)]++);
+  const summary=document.getElementById('admin-store-summary');
+  if(summary)summary.innerHTML=`<div class="admin-store-summary-item is-active"><span class="admin-store-summary-dot"></span><span>Ativas</span><b>${counts.ativas}</b></div><div class="admin-store-summary-item is-pre"><span class="admin-store-summary-dot"></span><span>Pré-cadastradas</span><b>${counts.pre}</b></div><div class="admin-store-summary-item is-disabled"><span class="admin-store-summary-dot"></span><span>Desativadas</span><b>${counts.desativadas}</b></div>`;
+  const currentTitle=document.getElementById('admin-store-current-title');
+  if(currentTitle)currentTitle.textContent=type==='ativas'?'Lojas ativas':type==='pre'?'Lojas pré-cadastradas':'Lojas desativadas';
+  const rowsByType=allRows.filter(store=>adminStoreGroup(store)===type);
+  adminTotal=rowsByType.length;
+  const pages=Math.max(1,Math.ceil(adminTotal/ADMIN_PAGE_SIZE));
+  if(adminPage>pages)adminPage=pages;
+  const rows=rowsByType.slice((adminPage-1)*ADMIN_PAGE_SIZE,adminPage*ADMIN_PAGE_SIZE);
+  if(list)list.innerHTML=rows.map(l=>{
+   const group=adminStoreGroup(l);
+   const badge=group==='ativas'?'Ativa':group==='pre'?'Pré-cadastrada':'Desativada';
+   return `<article class="lr admin-store-row"><div class="admin-store-main"><div class="admin-store-card-top"><div class="admin-store-identity"><b class="admin-store-name" title="${esc(l.nome)}">${esc(l.nome)}</b><span class="admin-store-status admin-store-status-${group}">${badge}</span></div><button type="button" class="admin-indicator-toggle" onclick="toggleAdminIndicators(${l.id},event)" aria-label="Ver indicadores de ${esc(l.nome)}" title="Ver indicadores"><span aria-hidden="true">▥</span></button></div><div class="admin-store-actions"><button class="btn s ibtn" onclick="go('edit-${l.id}')" aria-label="Editar ${esc(l.nome)}" title="Editar loja"><span class="ic ic-editar" aria-hidden="true"></span><span>Editar</span></button><button class="btn d ibtn" onclick="delLoja(${l.id})" aria-label="Excluir ${esc(l.nome)}" title="Excluir loja"><span class="ic ic-deletar" aria-hidden="true"></span><span>Excluir</span></button></div><div class="admin-indicator-popup" id="admin-indicators-${l.id}" hidden><div><b data-stat-access="${l.id}">—</b><span>Acessos</span></div><div><b data-stat-chat="${l.id}">—</b><span>WhatsApp</span></div></div></div></article>`;
+  }).join('')||`<div class="admin-empty">Nenhuma loja ${type==='ativas'?'ativa':type==='pre'?'pré-cadastrada':'desativada'} encontrada.</div>`;
+  if(pager)pager.innerHTML=`<span>${adminTotal.toLocaleString('pt-BR')} loja(s) · Página ${adminPage} de ${pages}</span>${pages>1?`<button class="btn s" ${adminPage===1?'disabled':''} onclick="changeAdminPage(${adminPage-1})">Anterior</button><button class="btn s" ${adminPage===pages?'disabled':''} onclick="changeAdminPage(${adminPage+1})">Próxima</button>`:''}`;
+  const ids=rows.map(x=>Number(x.id));
+  if(ids.length){
+   const {data:stats,error:statsError}=await sb.rpc('estatisticas_lojas_por_ids',{p_loja_ids:ids});
+   if(statsError)console.warn('Indicadores administrativos indisponíveis:',statsError);
+   else(stats||[]).forEach(x=>{const a=document.querySelector(`[data-stat-access="${x.loja_id}"]`),c=document.querySelector(`[data-stat-chat="${x.loja_id}"]`);if(a)a.textContent=Number(x.acessos||0).toLocaleString('pt-BR');if(c)c.textContent=Number(x.conversas||0).toLocaleString('pt-BR')});
+  }
+ }catch(e){
+  console.error('Falha ao carregar lojas administrativas:',e);
+  if(list)list.innerHTML='<div class="admin-empty">Não foi possível carregar as lojas. Tente novamente.</div>';
+  if(pager)pager.innerHTML='<button class="btn s" onclick="loadAdminStores(adminPage)">Tentar novamente</button>';
+ }
 }
 function fecharAdminIndicatorPopups(){
  document.querySelectorAll('.admin-indicator-popup').forEach(popup=>{
