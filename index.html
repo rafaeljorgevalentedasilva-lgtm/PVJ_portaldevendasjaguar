@@ -2697,6 +2697,92 @@ th { color:var(--tx); }
 }
 @media(min-width:701px) and (max-width:900px){.catalog-filter-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+
+<style id="signup-plan-visual-only">
+/* Ajuste exclusivamente visual da seleção de plano no cadastro do estabelecimento. */
+#signup-form .signup-plan-box{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  padding:18px;
+  margin:4px 0 2px;
+  border:1px solid var(--bd);
+  border-radius:16px;
+  background:var(--card);
+  box-shadow:0 5px 18px rgba(20,40,25,.055);
+}
+#signup-form .signup-plan-box>strong{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 2px;
+  color:var(--tx);
+  font-size:15px;
+  font-weight:750;
+}
+#signup-form .signup-plan-box>strong:before{
+  content:"";
+  display:block;
+  width:4px;
+  height:21px;
+  border-radius:5px;
+  background:#219653;
+}
+#signup-form .signup-plan-box>label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  min-height:66px;
+  margin:0;
+  padding:14px;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--tx);
+  font-size:13px;
+  font-weight:650;
+  line-height:1.45;
+  cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+#signup-form .signup-plan-box>label:hover{
+  border-color:#72b88a;
+  transform:translateY(-1px);
+}
+#signup-form .signup-plan-box>label:has(input:checked){
+  border:1.5px solid #239653;
+  background:rgba(35,150,83,.085);
+  box-shadow:0 0 0 2px rgba(35,150,83,.09);
+}
+#signup-form .signup-plan-box>label input[type="radio"]{
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  margin:0;
+  accent-color:#168447;
+}
+#signup-form .signup-plan-box>p{
+  grid-column:1/-1;
+  margin:2px 0 0;
+  padding:11px 12px 0;
+  border-top:1px solid var(--bd);
+  color:var(--mu);
+  font-size:12px;
+  line-height:1.55;
+}
+@media(max-width:480px){
+  #signup-form .signup-plan-box{grid-template-columns:1fr;padding:14px;gap:9px}
+  #signup-form .signup-plan-box>strong,#signup-form .signup-plan-box>p{grid-column:1}
+  #signup-form .signup-plan-box>label{min-height:58px;padding:12px}
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #signup-form .signup-plan-box>label:has(input:checked){background:rgba(50,180,105,.14);border-color:#4ba970}
+}
+:root[data-theme="dark"] #signup-form .signup-plan-box>label:has(input:checked){background:rgba(50,180,105,.14);border-color:#4ba970}
+</style>
+
 </head><body><div id="app"><div class="msg">Carregando portal…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
