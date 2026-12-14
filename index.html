@@ -3400,11 +3400,15 @@ async function entrepreneurHome(rapido=false){
 
 async function abrirPreviewCurso(){
  document.getElementById('course-preview-overlay')?.remove();
- // Confirma no servidor se o cadastro do estabelecimento está completo antes de liberar o curso.
+ // Reaproveita a validação feita ao abrir o painel. Só consulta o servidor se o cache ainda não existir.
  try{
-  const {data:statusCadastroCurso,error:erroCadastroCurso}=await sb.rpc('ativar_estabelecimento_apos_cadastro');
-  if(erroCadastroCurso)throw erroCadastroCurso;
-  entrepreneurActivationCache=statusCadastroCurso||null;
+  let statusCadastroCurso=entrepreneurActivationCache;
+  if(!statusCadastroCurso){
+   const {data,error}=await sb.rpc('ativar_estabelecimento_apos_cadastro');
+   if(error)throw error;
+   statusCadastroCurso=data||null;
+   entrepreneurActivationCache=statusCadastroCurso;
+  }
   const cadastroCursoCompleto=Array.isArray(statusCadastroCurso?.faltantes)&&statusCadastroCurso.faltantes.length===0;
   if(!cadastroCursoCompleto){
    const pendencias=Array.isArray(statusCadastroCurso?.faltantes)?statusCadastroCurso.faltantes:[];
@@ -3424,9 +3428,13 @@ async function abrirPreviewCurso(){
  const cursoLinkVip='https://pay.kiwify.com.br/5JshleQ';
  let cursoLinkCompra=cursoLinkTeste;
  try{
-  const {data:assinaturaCurso,error:erroAssinaturaCurso}=await sb.rpc('consultar_assinatura_empreendedor');
-  if(erroAssinaturaCurso)throw erroAssinaturaCurso;
-  entrepreneurSubscriptionCache=assinaturaCurso||null;
+  let assinaturaCurso=entrepreneurSubscriptionCache;
+  if(!assinaturaCurso){
+   const {data,error}=await sb.rpc('consultar_assinatura_empreendedor');
+   if(error)throw error;
+   assinaturaCurso=data||null;
+   entrepreneurSubscriptionCache=assinaturaCurso;
+  }
   const hojeLocal=new Date();
   const hojeISO=[hojeLocal.getFullYear(),String(hojeLocal.getMonth()+1).padStart(2,'0'),String(hojeLocal.getDate()).padStart(2,'0')].join('-');
   const vencimentoVIP=String(assinaturaCurso?.data_vencimento||'').slice(0,10);
