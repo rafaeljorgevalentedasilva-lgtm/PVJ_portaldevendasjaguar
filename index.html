@@ -1214,6 +1214,124 @@ input,select,textarea,button{max-width:100%;min-width:0}
 .welcome-content .bar{width:min(650px,100%);margin:0 auto;padding:7px}
 .welcome-content .bar input,.welcome-content .bar select{min-height:35px}
 @media(max-width:700px){.welcome-content{padding:18px 14px 16px;gap:11px}.welcome-content .welcome-local-title{font-size:clamp(18px,5.2vw,25px);line-height:1.2}.welcome-content .catalog-filter-toggle{padding:7px 13px;min-height:33px}.welcome-hero{min-height:0}}
+
+/* Busca e filtros integrados ao cabeçalho, em uma única faixa compacta */
+.municipal-header{position:sticky;top:0;z-index:100;box-shadow:0 3px 12px rgba(20,55,35,.10)}
+.header-catalog-band{position:relative;background:#fffdf5;border-top:1px solid rgba(23,75,43,.10);border-bottom:1px solid #dfe8dc;padding:9px 0}
+.header-catalog-band .catalog-filters{display:grid!important;grid-template-columns:minmax(260px,1.7fr) repeat(3,minmax(130px,.72fr));align-items:center;gap:9px!important;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#26382f}
+.header-catalog-band .catalog-filters-heading{display:none!important}
+.header-catalog-band .catalog-search-control{display:flex!important;align-items:center;min-width:0;gap:7px;padding:5px 7px 5px 12px;border:1px solid #d6e2d5;border-radius:7px;background:#fff;box-shadow:0 1px 3px rgba(20,55,35,.06)}
+.header-catalog-band .catalog-search-icon{flex:0 0 auto;color:#267466;font-size:19px}
+.header-catalog-band .catalog-search-control input{flex:1 1 auto;width:100%;min-width:0;height:36px;min-height:36px;padding:5px 4px;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;font-size:13px}
+.header-catalog-band .catalog-search-submit{flex:0 0 auto;min-height:34px;padding:7px 13px;border:0;border-radius:5px;background:#237b4d;color:#fff;font-size:12px;font-weight:750;cursor:pointer}
+.header-catalog-band .catalog-search-hint{display:none!important}
+.header-catalog-band .catalog-filter-fields{display:contents!important}
+.header-catalog-band .catalog-filter-field{display:grid!important;grid-template-columns:1fr;gap:3px!important;min-width:0;color:#53645a;font-size:10px!important;font-weight:700;letter-spacing:.15px}
+.header-catalog-band .catalog-filter-field select{width:100%;min-width:0;height:46px!important;min-height:46px!important;padding:7px 28px 7px 10px!important;border:1px solid #d6e2d5!important;border-radius:7px!important;background:#fff!important;color:#26382f!important;font-size:12px!important}
+.header-catalog-band .catalog-filter-field select:focus{outline:2px solid rgba(38,116,102,.2);border-color:#267466!important}
+.welcome-hero{margin-top:18px}
+@media(max-width:900px){.header-catalog-band .catalog-filters{grid-template-columns:minmax(220px,1.5fr) repeat(3,minmax(105px,.8fr));gap:7px!important}.header-catalog-band .catalog-filter-field{font-size:9px!important}.header-catalog-band .catalog-filter-field select{font-size:11px!important}}
+@media(max-width:700px){
+ .municipal-header{position:relative;top:auto}
+ .header-catalog-band{padding:9px 0}
+ .header-catalog-band .catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important}
+ .header-catalog-band .catalog-search-control{grid-column:1/-1}
+ .header-catalog-band .catalog-search-control input{height:36px;min-height:36px}
+ .header-catalog-band .catalog-filter-field{font-size:9px!important}
+ .header-catalog-band .catalog-filter-field select{height:38px!important;min-height:38px!important;padding:6px 8px!important;font-size:11px!important}
+ .welcome-hero{margin-top:12px}
+}
+@media(max-width:380px){.header-catalog-band .catalog-filters{grid-template-columns:1fr}.header-catalog-band .catalog-search-control{grid-column:auto}}
+
+
+
+/* Cartões públicos: imagem quadrada completa e informações compactas */
+#cards.grid{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr)) !important;
+  gap:14px !important;
+  align-items:stretch;
+}
+#cards.grid .card{
+  width:100%;max-width:none;min-width:0;aspect-ratio:auto;height:auto;
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid #e5e2d8;border-radius:13px;background:var(--card,#fffdf8);
+  box-shadow:0 3px 12px rgba(34,48,38,.07);cursor:pointer;
+}
+#cards.grid .card .im{
+  position:relative;display:grid;place-items:center;flex:none;
+  width:100%;height:auto;aspect-ratio:1/1;min-height:0;overflow:hidden;
+  padding:0;background:#fff;transition:background-color .2s ease;
+  background-image:none !important;
+}
+#cards.grid .card .im::before{display:none !important;content:none !important}
+#cards.grid .card .card-image{
+  position:relative;z-index:1;display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;object-position:center;background:transparent;
+}
+#cards.grid .card .card-image-placeholder{
+  display:grid;place-items:center;width:100%;height:100%;
+  color:#7b817a;background:#f3f2ec;font-size:12px;text-align:center;
+}
+#cards.grid .card .cb{
+  display:flex;flex:1 1 auto;flex-direction:column;gap:7px;min-width:0;min-height:112px;
+  padding:10px 11px 9px;overflow:hidden;
+}
+#cards.grid .card .card-title-row{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:7px;min-width:0;
+}
+#cards.grid .card .cb h3{
+  flex:1 1 auto;min-width:0;margin:0;color:var(--tx,#26382f);
+  font-size:14px;line-height:1.25;font-weight:750;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  overflow-wrap:anywhere;max-height:2.5em;
+}
+#cards.grid .card .card-status{
+  position:static;display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 12px;width:12px;height:12px;max-width:none;margin:3px 1px 0 0;
+  padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;
+}
+#cards.grid .card .status-dot{display:block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#9ca3af}
+#cards.grid .card .card-status.status-aberto .status-dot{background:#16a34a}
+#cards.grid .card .card-status.status-fechado .status-dot{background:#dc2626}
+#cards.grid .card .card-status.status-indisponivel .status-dot{background:#9ca3af}
+#cards.grid .card .card-address{
+  display:flex;align-items:flex-start;gap:5px;min-width:0;min-height:0;max-height:2.6em;
+  margin:0;color:var(--mu,#68736b);font-size:10.5px;line-height:1.3;overflow:hidden;
+}
+#cards.grid .card .card-address .address-icon{flex:0 0 auto;font-size:11px;line-height:1.25}
+#cards.grid .card .card-address span:last-child{
+  min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;overflow-wrap:anywhere;
+}
+#cards.grid .card .card-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;
+  margin-top:auto;padding-top:7px;border-top:1px solid var(--bd,#e7e3d8);
+}
+#cards.grid .card .card-cta>span{
+  min-width:0;color:var(--mu,#68736b);font-size:9.5px;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#cards.grid .card .card-cta strong{flex:0 0 auto;color:#247653;font-size:10px;white-space:nowrap}
+#cards.grid .card:focus-visible{outline:3px solid #7ab895;outline-offset:3px}
+@media(max-width:900px){
+  #cards.grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:11px !important}
+}
+@media(max-width:600px){
+  #cards.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}
+  #cards.grid .card .cb{min-height:104px;padding:8px 9px;gap:6px}
+  #cards.grid .card .cb h3{font-size:12.5px}
+  #cards.grid .card .card-address{font-size:9.5px}
+  #cards.grid .card .card-cta>span{font-size:8.5px}
+  #cards.grid .card .card-cta strong{font-size:9px}
+}
+@media(max-width:350px){
+  #cards.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:7px !important}
+  #cards.grid .card .cb{padding:7px;min-height:100px}
+  #cards.grid .card .cb h3{font-size:11.5px}
+  #cards.grid .card .card-address{font-size:9px}
+}
+
 </style>
 <style>
 /* Banner da loja: exibe a imagem completa, sem cortes, em qualquer orientação */
@@ -2783,6 +2901,795 @@ th { color:var(--tx); }
 :root[data-theme="dark"] #signup-form .signup-plan-box>label:has(input:checked){background:rgba(50,180,105,.14);border-color:#4ba970}
 </style>
 
+
+<style id="catalog-filters-compact-responsive">
+/* Somente visual dos filtros da página inicial: compacto, responsivo e adaptável ao tema. */
+.welcome-content .catalog-filters-redesigned{
+  width:min(100%, 900px)!important;
+  max-width:900px!important;
+  margin:8px auto 0!important;
+  padding:clamp(9px,1.2vw,13px)!important;
+  display:grid!important;
+  grid-template-columns:minmax(180px,1.05fr) repeat(3,minmax(0,1fr))!important;
+  align-items:end!important;
+  gap:8px!important;
+  border-radius:13px!important;
+  background:var(--catalog-filter-bg, #fffdf8)!important;
+  border:1px solid var(--catalog-filter-border, #d9e3da)!important;
+  box-shadow:0 7px 20px rgba(0,25,17,.16)!important;
+  color:var(--catalog-filter-text, #263b30)!important;
+}
+.catalog-filters-heading{
+  grid-column:1/-1;
+  display:flex;align-items:center;gap:8px;
+  min-width:0;color:var(--catalog-filter-text,#263b30);
+}
+.catalog-filters-heading-icon{
+  width:29px;height:29px;flex:0 0 29px;
+  display:grid;place-items:center;border-radius:9px;
+  background:var(--catalog-filter-accent-soft,#e6f0e7);
+  color:var(--catalog-filter-accent,#176044);
+  font-size:21px;line-height:1;
+}
+.catalog-filters-heading strong{display:block;font-size:12px;line-height:1.2;font-weight:800}
+.catalog-filters-heading span{display:block;margin-top:2px;color:var(--catalog-filter-muted,#68766d);font-size:10px;line-height:1.25}
+.welcome-content .catalog-search-control{
+  grid-column:1;min-width:0;width:100%!important;
+}
+.welcome-content .catalog-search-control input{
+  width:100%!important;height:37px!important;min-height:37px!important;
+  padding:0 10px 0 36px!important;border-radius:9px!important;
+  border:1px solid var(--catalog-filter-border,#d4ded3)!important;
+  background:var(--catalog-filter-field,#fff)!important;
+  color:var(--catalog-filter-text,#263b30)!important;
+  font-size:12px!important;box-shadow:none!important;
+}
+.welcome-content .catalog-search-control input::placeholder{color:var(--catalog-filter-muted,#7b887f);opacity:1}
+.welcome-content .catalog-search-control input:focus{
+  outline:2px solid var(--catalog-filter-focus,#6ba98a)!important;outline-offset:1px;
+}
+.catalog-search-icon{left:11px;font-size:19px;color:var(--catalog-filter-accent,#39745a)}
+.catalog-search-hint{display:none!important}
+.catalog-filter-fields{
+  grid-column:2/-1;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;width:100%;min-width:0;
+}
+.catalog-filter-field{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+  color:var(--catalog-filter-muted,#53675a);
+  font-size:9px;font-weight:750;letter-spacing:.025em;text-transform:uppercase;
+}
+.welcome-content .catalog-filter-field select{
+  width:100%!important;min-width:0!important;height:37px!important;min-height:37px!important;
+  padding:0 25px 0 8px!important;border-radius:9px!important;
+  border:1px solid var(--catalog-filter-border,#d4ded3)!important;
+  background-color:var(--catalog-filter-field,#fff)!important;
+  color:var(--catalog-filter-text,#34463a)!important;
+  font-size:11px!important;font-weight:550!important;line-height:1.2!important;
+}
+:root{
+  --catalog-filter-bg:#fffdf8;
+  --catalog-filter-field:#ffffff;
+  --catalog-filter-text:#263b30;
+  --catalog-filter-muted:#68766d;
+  --catalog-filter-border:#d9e3da;
+  --catalog-filter-accent:#176044;
+  --catalog-filter-accent-soft:#e6f0e7;
+  --catalog-filter-focus:#6ba98a;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --catalog-filter-bg:#202a25;
+    --catalog-filter-field:#17211c;
+    --catalog-filter-text:#edf5ef;
+    --catalog-filter-muted:#b2c0b6;
+    --catalog-filter-border:#405348;
+    --catalog-filter-accent:#9bd2b0;
+    --catalog-filter-accent-soft:#2b4034;
+    --catalog-filter-focus:#80c69e;
+  }
+}
+:root[data-theme="dark"]{
+  --catalog-filter-bg:#202a25;
+  --catalog-filter-field:#17211c;
+  --catalog-filter-text:#edf5ef;
+  --catalog-filter-muted:#b2c0b6;
+  --catalog-filter-border:#405348;
+  --catalog-filter-accent:#9bd2b0;
+  --catalog-filter-accent-soft:#2b4034;
+  --catalog-filter-focus:#80c69e;
+}
+@media(max-width:700px){
+  .welcome-content .catalog-filters-redesigned{
+    width:100%!important;max-width:100%!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    padding:9px!important;gap:7px!important;border-radius:11px!important;
+  }
+  .catalog-filters-heading{grid-column:1}
+  .catalog-filters-heading-icon{width:27px;height:27px;flex-basis:27px;font-size:19px}
+  .catalog-filters-heading strong{font-size:11px}
+  .catalog-filters-heading span{font-size:9px}
+  .welcome-content .catalog-search-control{grid-column:1}
+  .welcome-content .catalog-search-control input{height:35px!important;min-height:35px!important;font-size:12px!important}
+  .catalog-filter-fields{
+    grid-column:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  }
+  .catalog-filter-field{display:flex;gap:3px;font-size:8px;letter-spacing:0}
+  .welcome-content .catalog-filter-field select{
+    height:34px!important;min-height:34px!important;padding:0 17px 0 6px!important;
+    font-size:10px!important;border-radius:8px!important;
+  }
+}
+@media(max-width:390px){
+  .catalog-filter-fields{grid-template-columns:1fr!important;gap:5px!important}
+  .catalog-filter-field{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:6px}
+  .welcome-content .catalog-filter-field select{height:32px!important;min-height:32px!important}
+}
+@media(min-width:701px) and (max-width:1050px){
+  .welcome-content .catalog-filters-redesigned{
+    grid-template-columns:minmax(150px,.9fr) repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media(orientation:landscape) and (max-height:520px){
+  .welcome-content .catalog-filters-redesigned{padding:7px!important;gap:6px!important}
+  .catalog-filters-heading{gap:6px}
+  .catalog-filters-heading-icon{width:25px;height:25px;flex-basis:25px;font-size:18px}
+  .welcome-content .catalog-search-control input,
+  .welcome-content .catalog-filter-field select{height:32px!important;min-height:32px!important}
+}
+</style>
+
+
+<style id="catalog-mercado-livre-inspired-layout">
+/* Organização inspirada na navegação do Mercado Livre, mantendo a identidade Jaguar. */
+.welcome-content .catalog-filters-redesigned{
+  width:min(100%,1000px)!important;max-width:1000px!important;
+  margin:8px auto 0!important;padding:11px 13px!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:9px!important;align-items:center!important;
+  border:1px solid rgba(255,255,255,.82)!important;border-radius:12px!important;
+  background:#fffdf8!important;box-shadow:0 9px 24px rgba(0,25,17,.2)!important;
+}
+.catalog-filters-heading{display:none!important}
+.welcome-content .catalog-search-control{
+  grid-column:1!important;display:flex!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;gap:0!important;position:relative!important;
+  border:1px solid #d8dfd6!important;border-radius:8px!important;background:#fff!important;
+  overflow:hidden!important;box-shadow:0 1px 3px rgba(0,0,0,.07)!important;
+}
+.catalog-search-icon{left:14px!important;color:#267466!important;font-size:21px!important}
+.welcome-content .catalog-search-control input{
+  flex:1 1 auto!important;width:100%!important;height:48px!important;min-height:48px!important;
+  padding:0 14px 0 43px!important;border:0!important;border-radius:0!important;
+  outline:0!important;background:#fff!important;color:#263b30!important;
+  font-size:15px!important;box-shadow:none!important;
+}
+.welcome-content .catalog-search-control input:focus{box-shadow:inset 0 0 0 2px #267466!important}
+.welcome-content .catalog-search-control input::placeholder{color:#7c8780!important}
+.catalog-search-submit{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;min-width:112px!important;padding:0 18px!important;border:0!important;
+  border-left:1px solid #e2e7e1!important;border-radius:0!important;background:#f5f7f3!important;
+  color:#205c4e!important;font-size:13px!important;font-weight:800!important;cursor:pointer!important;
+}
+.catalog-search-submit:hover{background:#eaf1e9!important}
+.catalog-search-submit span{font-size:19px!important;line-height:1}
+.catalog-search-hint{display:none!important}
+.catalog-filter-fields{
+  grid-column:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;gap:8px!important;width:100%!important;min-width:0!important;
+  padding-top:2px!important;
+}
+.catalog-filter-field{
+  display:flex!important;flex:0 1 auto!important;flex-direction:row!important;align-items:center!important;
+  gap:6px!important;min-width:0!important;padding:0 2px!important;
+  color:#52675b!important;font-size:11px!important;font-weight:750!important;
+  letter-spacing:0!important;text-transform:none!important;white-space:nowrap!important;
+}
+.welcome-content .catalog-filter-field select{
+  width:auto!important;min-width:150px!important;max-width:230px!important;height:36px!important;min-height:36px!important;
+  padding:0 29px 0 11px!important;border:1px solid #dce4dc!important;border-radius:7px!important;
+  background-color:#fff!important;color:#31483b!important;font-size:12px!important;font-weight:600!important;
+  cursor:pointer!important;
+}
+.welcome-content .catalog-filter-field select:hover{border-color:#8caf9a!important;background-color:#f8fbf7!important}
+.welcome-content .catalog-filter-field select:focus{outline:2px solid rgba(38,116,102,.2)!important;border-color:#267466!important}
+@media(max-width:700px){
+  .welcome-content .catalog-filters-redesigned{padding:9px!important;gap:8px!important;border-radius:10px!important}
+  .welcome-content .catalog-search-control{width:100%!important}
+  .welcome-content .catalog-search-control input{height:42px!important;min-height:42px!important;padding-left:38px!important;font-size:13px!important}
+  .catalog-search-icon{left:11px!important;font-size:19px!important}
+  .catalog-search-submit{min-width:43px!important;width:43px!important;padding:0!important;font-size:0!important}
+  .catalog-search-submit span{font-size:20px!important}
+  .catalog-filter-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .catalog-filter-field{display:grid!important;grid-template-columns:1fr!important;gap:3px!important;white-space:normal!important;font-size:9px!important}
+  .welcome-content .catalog-filter-field select{width:100%!important;max-width:none!important;min-width:0!important;height:35px!important;min-height:35px!important;font-size:11px!important}
+}
+@media(max-width:390px){
+  .catalog-filter-fields{grid-template-columns:1fr!important}
+  .catalog-filter-field{grid-template-columns:82px minmax(0,1fr)!important;align-items:center!important}
+}
+</style>
+
+
+<style id="catalog-header-mobile-compact-final">
+/* Busca e filtros compactos no cabeçalho: melhor aproveitamento em celulares e tablets. */
+.header-catalog-band{padding:6px 0!important}
+.header-catalog-band #catalog-filters{gap:7px!important;align-items:center!important}
+.header-catalog-band #catalog-filters .catalog-search-control{min-height:39px!important;padding:2px 5px 2px 10px!important}
+.header-catalog-band #catalog-filters .catalog-search-control input{height:34px!important;min-height:34px!important;font-size:13px!important}
+.header-catalog-band #catalog-filters .catalog-search-submit{min-height:31px!important;padding:5px 10px!important}
+.header-catalog-band #catalog-filters .catalog-filter-fields{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;min-width:0!important}
+.header-catalog-band #catalog-filters .catalog-filter-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important;min-width:0!important;padding:0!important;font-size:9px!important;line-height:1.1!important;white-space:nowrap!important}
+.header-catalog-band #catalog-filters .catalog-filter-field select{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;height:35px!important;min-height:35px!important;padding:0 19px 0 7px!important;border-radius:6px!important;font-size:10px!important;line-height:1.1!important;text-overflow:ellipsis!important}
+@media(max-width:900px){
+ .header-catalog-band{padding:6px 0!important}
+ .header-catalog-band #catalog-filters{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(90px,.72fr))!important;gap:6px!important}
+ .header-catalog-band #catalog-filters .catalog-filter-field{font-size:8px!important}
+ .header-catalog-band #catalog-filters .catalog-filter-field select{height:34px!important;min-height:34px!important;font-size:10px!important}
+}
+@media(max-width:700px){
+ .header-catalog-band{padding:6px 10px!important}
+ .header-catalog-band #catalog-filters{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;margin:0!important}
+ .header-catalog-band #catalog-filters .catalog-search-control{grid-column:1!important;min-height:38px!important}
+ .header-catalog-band #catalog-filters .catalog-search-control input{height:32px!important;min-height:32px!important;padding-left:5px!important;font-size:12px!important}
+ .header-catalog-band #catalog-filters .catalog-search-icon{font-size:17px!important}
+ .header-catalog-band #catalog-filters .catalog-search-submit{width:35px!important;min-width:35px!important;height:30px!important;min-height:30px!important;padding:0!important;font-size:0!important}
+ .header-catalog-band #catalog-filters .catalog-search-submit span{font-size:17px!important}
+ .header-catalog-band #catalog-filters .catalog-filter-fields{grid-column:1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:0!important}
+ .header-catalog-band #catalog-filters .catalog-filter-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important;font-size:8px!important;letter-spacing:0!important}
+ .header-catalog-band #catalog-filters .catalog-filter-field select{height:33px!important;min-height:33px!important;padding:0 16px 0 5px!important;font-size:9px!important;border-radius:6px!important}
+ .welcome-hero{margin-top:9px!important}
+}
+@media(max-width:360px){
+ .header-catalog-band{padding:5px 8px!important}
+ .header-catalog-band #catalog-filters .catalog-filter-fields{gap:4px!important}
+ .header-catalog-band #catalog-filters .catalog-filter-field{font-size:7px!important}
+ .header-catalog-band #catalog-filters .catalog-filter-field select{height:32px!important;min-height:32px!important;padding-left:4px!important;padding-right:13px!important;font-size:8px!important}
+}
+</style>
+<style id="portal-layout-final-fix">
+/* Cabeçalho de busca: grade responsiva sem elementos espremidos ou espaço desperdiçado. */
+.header-catalog-band{box-sizing:border-box;width:100%;padding:10px 0!important;}
+.header-catalog-band .header-width{
+  box-sizing:border-box;width:min(1480px,calc(100% - 48px))!important;
+  max-width:none!important;margin-inline:auto!important;padding:0!important;
+}
+.header-catalog-band #catalog-filters.catalog-filters{
+  box-sizing:border-box;width:100%!important;max-width:none!important;
+  display:grid!important;grid-template-columns:minmax(0,2.15fr) repeat(3,minmax(0,1fr))!important;
+  align-items:end!important;gap:12px!important;margin:0!important;padding:0!important;
+}
+.header-catalog-band #catalog-filters .catalog-search-control{
+  box-sizing:border-box;width:100%;min-width:0;height:44px;min-height:44px;
+  padding:4px 7px 4px 13px!important;gap:8px!important;
+}
+.header-catalog-band #catalog-filters .catalog-search-control input{
+  box-sizing:border-box;width:100%;min-width:0;height:34px!important;min-height:34px!important;
+  font-size:14px!important;
+}
+.header-catalog-band #catalog-filters .catalog-search-submit{
+  box-sizing:border-box;height:34px;min-height:34px;padding:6px 15px!important;white-space:nowrap;
+}
+.header-catalog-band #catalog-filters .catalog-filter-fields{display:contents!important;}
+.header-catalog-band #catalog-filters .catalog-filter-field{
+  box-sizing:border-box;display:flex!important;flex-direction:column!important;
+  justify-content:flex-end;gap:4px!important;min-width:0;width:100%;
+  font-size:11px!important;line-height:1.15!important;
+}
+.header-catalog-band #catalog-filters .catalog-filter-field span{
+  display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.header-catalog-band #catalog-filters .catalog-filter-field select{
+  box-sizing:border-box;width:100%!important;min-width:0!important;
+  height:38px!important;min-height:38px!important;padding:5px 27px 5px 10px!important;
+  font-size:13px!important;border-radius:7px!important;
+}
+/* Tablets: pesquisa em cima e filtros distribuídos por toda a largura. */
+@media (min-width:601px) and (max-width:1000px){
+  .header-catalog-band .header-width{width:calc(100% - 32px)!important;}
+  .header-catalog-band #catalog-filters.catalog-filters{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;
+  }
+  .header-catalog-band #catalog-filters .catalog-search-control{grid-column:1/-1;}
+}
+/* Celulares: busca em uma linha; filtros em três colunas iguais e alinhadas. */
+@media (max-width:600px){
+  .header-catalog-band{padding:8px 0!important;}
+  .header-catalog-band .header-width{width:calc(100% - 24px)!important;}
+  .header-catalog-band #catalog-filters.catalog-filters{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:end!important;gap:8px!important;
+  }
+  .header-catalog-band #catalog-filters .catalog-search-control{
+    grid-column:1/-1;height:42px;min-height:42px;padding:3px 5px 3px 10px!important;
+    gap:5px!important;border-radius:8px!important;
+  }
+  .header-catalog-band #catalog-filters .catalog-search-control input{
+    height:34px!important;min-height:34px!important;font-size:12px!important;
+  }
+  .header-catalog-band #catalog-filters .catalog-search-submit{
+    height:32px;min-height:32px;padding:5px 9px!important;font-size:11px!important;
+  }
+  .header-catalog-band #catalog-filters .catalog-filter-field{
+    display:flex!important;gap:3px!important;font-size:9px!important;
+  }
+  .header-catalog-band #catalog-filters .catalog-filter-field select{
+    height:35px!important;min-height:35px!important;padding:4px 17px 4px 6px!important;
+    font-size:10px!important;border-radius:6px!important;
+  }
+}
+@media (max-width:360px){
+  .header-catalog-band .header-width{width:calc(100% - 18px)!important;}
+  .header-catalog-band #catalog-filters.catalog-filters{gap:6px!important;}
+  .header-catalog-band #catalog-filters .catalog-filter-field{font-size:8px!important;}
+  .header-catalog-band #catalog-filters .catalog-filter-field select{font-size:9px!important;padding-left:5px!important;padding-right:14px!important;}
+  .header-catalog-band #catalog-filters .catalog-search-submit{padding-inline:7px!important;font-size:10px!important;}
+}
+/* Faixa verde: texto centralizado e sempre contido no próprio bloco. */
+.welcome-hero{
+  box-sizing:border-box;width:min(1320px,calc(100% - 40px))!important;
+  min-width:0!important;min-height:0!important;height:auto!important;
+  margin:10px auto 0!important;overflow:hidden!important;border-radius:12px!important;
+}
+.welcome-content{
+  box-sizing:border-box;width:100%!important;max-width:none!important;
+  min-width:0!important;padding:12px 18px!important;
+}
+.welcome-content .welcome-message{
+  box-sizing:border-box;width:100%!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;text-align:center!important;
+}
+.welcome-content .welcome-local-title{
+  box-sizing:border-box;display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:clip!important;text-wrap:nowrap!important;
+  font-size:clamp(15px,2.1vw,25px)!important;line-height:1.15!important;
+  letter-spacing:-.45px!important;
+}
+.welcome-content .welcome-message p{
+  display:block;width:100%;max-width:100%;margin:0!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+  font-size:clamp(10px,1vw,13px)!important;line-height:1.2!important;
+}
+@media(max-width:600px){
+  .welcome-hero{width:calc(100% - 24px)!important;margin-top:8px!important;border-radius:9px!important;}
+  .welcome-content{padding:9px 8px!important;}
+  .welcome-content .welcome-local-title{font-size:clamp(10px,3.15vw,13px)!important;letter-spacing:-.5px!important;}
+  .welcome-content .welcome-message p{font-size:9px!important;}
+}
+@media(max-width:360px){
+  .welcome-hero{width:calc(100% - 18px)!important;}
+  .welcome-content .welcome-local-title{font-size:10px!important;letter-spacing:-.55px!important;}
+  .welcome-content .welcome-message p{font-size:8px!important;}
+}
+</style>
+
+<style id="catalog-layout-definitive-overrides">
+/* Reorganização definitiva: cada bloco mantém sua própria largura e não invade o vizinho. */
+.header-catalog-band,
+.header-catalog-band *{box-sizing:border-box!important}
+.header-catalog-band{width:100%!important;padding:10px 0!important}
+.header-catalog-band .header-width{
+  width:min(1500px,calc(100% - 40px))!important;max-width:1500px!important;
+  margin:0 auto!important;padding:0!important;min-width:0!important
+}
+.header-catalog-band #catalog-filters.catalog-filters{
+  display:grid!important;grid-template-columns:minmax(260px,0.95fr) minmax(0,1.65fr)!important;
+  align-items:end!important;gap:14px!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin:0!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important
+}
+.header-catalog-band #catalog-filters .catalog-filters-heading{display:none!important}
+.header-catalog-band #catalog-filters .catalog-search-control{
+  display:flex!important;position:relative!important;align-items:center!important;
+  width:100%!important;max-width:none!important;min-width:0!important;height:44px!important;
+  min-height:44px!important;margin:0!important;padding:4px 7px 4px 12px!important;
+  gap:8px!important;border:1px solid #d6e2d5!important;border-radius:8px!important;background:#fff!important;
+}
+.header-catalog-band #catalog-filters .catalog-search-icon{flex:0 0 auto!important;position:static!important;transform:none!important}
+.header-catalog-band #catalog-filters .catalog-search-control input{
+  display:block!important;flex:1 1 0!important;width:1px!important;min-width:0!important;
+  height:34px!important;min-height:34px!important;margin:0!important;padding:4px 5px!important;
+  border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;
+  font-size:14px!important
+}
+.header-catalog-band #catalog-filters .catalog-search-submit{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:78px!important;height:34px!important;min-height:34px!important;
+  margin:0!important;padding:5px 12px!important;white-space:nowrap!important;border:0!important;border-radius:6px!important
+}
+.header-catalog-band #catalog-filters .catalog-search-hint{display:none!important}
+.header-catalog-band #catalog-filters .catalog-filter-fields{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:end!important;gap:10px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important
+}
+.header-catalog-band #catalog-filters .catalog-filter-field{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;
+  gap:4px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+  font-size:11px!important;line-height:1.2!important
+}
+.header-catalog-band #catalog-filters .catalog-filter-field span{
+  display:block!important;width:100%!important;min-width:0!important;margin:0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important
+}
+.header-catalog-band #catalog-filters .catalog-filter-field select{
+  display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+  height:38px!important;min-height:38px!important;margin:0!important;padding:5px 24px 5px 9px!important;
+  font-size:12px!important;line-height:1.2!important;border-radius:7px!important
+}
+/* Notebook e tablet em paisagem: pesquisa em cima; três filtros alinhados abaixo. */
+@media (min-width:701px) and (max-width:1100px){
+  .header-catalog-band .header-width{width:calc(100% - 32px)!important}
+  .header-catalog-band #catalog-filters.catalog-filters{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .header-catalog-band #catalog-filters .catalog-search-control{grid-column:1!important}
+  .header-catalog-band #catalog-filters .catalog-filter-fields{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+}
+/* Celulares e tablets estreitos: busca em largura total e filtros em grade sem sobreposição. */
+@media (max-width:700px){
+  .header-catalog-band{padding:8px 0!important}
+  .header-catalog-band .header-width{width:calc(100% - 24px)!important}
+  .header-catalog-band #catalog-filters.catalog-filters{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  .header-catalog-band #catalog-filters .catalog-search-control{grid-column:1!important;height:42px!important;min-height:42px!important}
+  .header-catalog-band #catalog-filters .catalog-search-control input{font-size:12px!important}
+  .header-catalog-band #catalog-filters .catalog-search-submit{min-width:42px!important;width:42px!important;padding:4px!important;font-size:0!important}
+  .header-catalog-band #catalog-filters .catalog-search-submit span{font-size:19px!important}
+  .header-catalog-band #catalog-filters .catalog-filter-fields{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  .header-catalog-band #catalog-filters .catalog-filter-field{font-size:9px!important;gap:3px!important}
+  .header-catalog-band #catalog-filters .catalog-filter-field select{height:36px!important;min-height:36px!important;padding:4px 15px 4px 5px!important;font-size:10px!important}
+}
+@media (max-width:370px){
+  .header-catalog-band .header-width{width:calc(100% - 18px)!important}
+  .header-catalog-band #catalog-filters .catalog-filter-fields{gap:5px!important}
+  .header-catalog-band #catalog-filters .catalog-filter-field{font-size:8px!important}
+  .header-catalog-band #catalog-filters .catalog-filter-field select{font-size:9px!important;padding-left:4px!important;padding-right:12px!important}
+}
+</style>
+
+<style id="catalog-filters-wide-centered">
+
+/* Ajuste final: barra de busca e filtros ampla e centralizada em telas grandes */
+@media (min-width: 1101px) {
+  .header-catalog-band {
+    width: 100% !important;
+    padding: 14px 0 16px !important;
+  }
+  .header-catalog-band > .header-width {
+    width: min( calc(100% - 64px), 1500px ) !important;
+    max-width: 1500px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .header-catalog-band #catalog-filters.catalog-filters {
+    display: grid !important;
+    grid-template-columns: minmax(360px, 1.65fr) repeat(3, minmax(190px, 1fr)) !important;
+    align-items: end !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  .header-catalog-band #catalog-filters .catalog-search-control {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+    align-self: end !important;
+  }
+  .header-catalog-band #catalog-filters .catalog-search-control input {
+    min-width: 0 !important;
+    height: 38px !important;
+    font-size: 14px !important;
+  }
+  .header-catalog-band #catalog-filters .catalog-filter-fields {
+    display: contents !important;
+  }
+  .header-catalog-band #catalog-filters .catalog-filter-field {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    gap: 5px !important;
+    font-size: 11px !important;
+  }
+  .header-catalog-band #catalog-filters .catalog-filter-field select {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+    font-size: 13px !important;
+    padding: 8px 34px 8px 13px !important;
+  }
+}
+
+/* Em notebooks menores e tablets, mantém a barra centralizada sem comprimir os campos. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .header-catalog-band > .header-width {
+    width: min(calc(100% - 48px), 920px) !important;
+    max-width: 920px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .header-catalog-band #catalog-filters.catalog-filters {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+</style>
+
+<style id="cards-category-rating-position-fix">
+/* Categoria no conteúdo; funcionamento e avaliação sobrepostos nos cantos da imagem. */
+#cards.grid .card .im{position:relative;isolation:isolate}
+#cards.grid .card .card-status{
+ position:absolute;top:9px;left:9px;z-index:5;display:grid;place-items:center;
+ width:22px;height:22px;min-width:22px;flex:0 0 22px;margin:0;padding:0;
+ border:1px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(255,255,255,.96);
+ box-shadow:0 2px 7px rgba(0,0,0,.18)
+}
+#cards.grid .card .card-status .status-dot{width:10px;height:10px;min-width:10px;flex:0 0 10px;border-radius:50%}
+#cards.grid .card .card-rating{
+ position:absolute;top:9px;right:9px;z-index:5;display:inline-flex;align-items:center;gap:4px;
+ margin:0;padding:4px 7px;border:1px solid rgba(255,255,255,.9);border-radius:999px;
+ background:rgba(255,255,255,.96);color:#26382f;box-shadow:0 2px 7px rgba(0,0,0,.18);
+ font-size:11px;line-height:1.2;white-space:nowrap
+}
+#cards.grid .card .card-rating .rating-stars{font-size:12px;color:#e5a900}
+#cards.grid .card .card-rating strong{font-size:11px;font-weight:800;color:#26382f}
+#cards.grid .card .card-category{
+ display:inline-flex;align-self:flex-start;max-width:100%;width:max-content;min-width:0;
+ margin:0;padding:3px 8px;border:1px solid #dce8dd;border-radius:999px;
+ background:#edf4ed;color:#35664a;font-size:10px;font-weight:650;line-height:1.25;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+#cards.grid .card .cb{gap:6px}
+@media(max-width:600px){
+ #cards.grid .card .card-status{top:7px;left:7px;width:20px;height:20px;min-width:20px;flex-basis:20px}
+ #cards.grid .card .card-rating{top:7px;right:7px;padding:3px 6px;font-size:10px}
+ #cards.grid .card .card-rating strong{font-size:10px}
+ #cards.grid .card .card-category{font-size:9px;padding:3px 7px}
+}
+</style>
+
+
+<style id="card-image-adaptive-backdrop">
+/* Fundo adaptativo: a própria imagem desfocada cria uma área de cor suave.
+   Não depende de canvas/CORS e evita blocos de cor calculados incorretamente. */
+#cards.grid .card .im{
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:#f5f3ed !important;
+  transition:background-color .25s ease;
+}
+#cards.grid .card .im::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:block !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+  pointer-events:none;
+}
+#cards.grid .card .im .card-image-backdrop{display:none!important;}
+#cards.grid .card .im .card-image{
+  position:relative !important;
+  z-index:2 !important;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain !important;
+  object-position:center;
+  padding:7px;
+  filter:drop-shadow(0 2px 4px rgba(20,30,22,.10));
+}
+#cards.grid .card .im .card-status,
+#cards.grid .card .im .card-rating{z-index:5 !important}
+#cards.grid .card .im .card-image-placeholder{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){#cards.grid .card .im{transition:none}}
+</style>
+
+
+<style id="welcome-title-no-cut-responsive-fix">
+/* Corrige definitivamente o corte da chamada principal em qualquer largura. */
+.welcome-hero{
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+}
+.welcome-content{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:clamp(16px,2.4vw,28px) clamp(12px,3vw,30px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.welcome-content .welcome-message{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  text-align:center!important;
+}
+.welcome-content .welcome-message .welcome-local-title,
+.welcome-content .welcome-local-title{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 4px!important;
+  color:#fff!important;
+  font-size:clamp(18px,2.5vw,34px)!important;
+  font-weight:900!important;
+  line-height:1.16!important;
+  letter-spacing:normal!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:unset!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  text-wrap:balance!important;
+}
+.welcome-content .welcome-message p{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:2px 0 0!important;
+  padding:0 4px!important;
+  color:#f0f5ed!important;
+  font-size:clamp(11px,1.15vw,14px)!important;
+  line-height:1.35!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:unset!important;
+  overflow-wrap:break-word!important;
+}
+@media (max-width:760px){
+  .welcome-hero{width:calc(100% - 24px)!important;margin:12px auto 0!important;}
+  .welcome-content{padding:17px 13px!important;}
+  .welcome-content .welcome-message{gap:5px!important;}
+  .welcome-content .welcome-message .welcome-local-title,
+  .welcome-content .welcome-local-title{font-size:clamp(18px,5.1vw,26px)!important;line-height:1.18!important;}
+  .welcome-content .welcome-message p{font-size:clamp(11px,3vw,13px)!important;}
+}
+@media (max-width:380px){
+  .welcome-content{padding:15px 10px!important;}
+  .welcome-content .welcome-message .welcome-local-title,
+  .welcome-content .welcome-local-title{font-size:18px!important;line-height:1.2!important;}
+  .welcome-content .welcome-message p{font-size:11px!important;}
+}
+</style>
+
+
+<style id="mobile-tablet-card-image-no-crop-fix">
+/* Em telas menores, a área da imagem permanece quadrada e a logo inteira fica visível.
+   A imagem usa suas proporções naturais dentro do quadrado, sem cover nem cortes. */
+@media (max-width: 900px) {
+  #cards.grid .card .im {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    aspect-ratio: 1 / 1 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+  }
+  #cards.grid .card .im > img.card-image {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    padding: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  #cards.grid .card .im .card-image-placeholder {
+    width: 100% !important;
+    height: 100% !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+}
+@media (max-width: 600px) {
+  #cards.grid .card .im { aspect-ratio: 1 / 1 !important; }
+  #cards.grid .card .im > img.card-image {
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+}
+</style>
+
+\n<style id="catalog-search-theme-only-safe">
+/* Ajuste exclusivo da barra de busca. Mantém o desenho original do Portal. */
+.header-catalog-band .catalog-search-control{
+  background:#fff!important;
+  border-color:#d6e2d5!important;
+  color:#26382f!important;
+}
+.header-catalog-band .catalog-search-control input{
+  background:transparent!important;
+  color:#26382f!important;
+  caret-color:#26382f!important;
+}
+.header-catalog-band .catalog-search-control input::placeholder{
+  color:#8a968d!important;
+  opacity:1!important;
+}
+.header-catalog-band .catalog-search-icon{color:#267466!important}
+.header-catalog-band .catalog-search-submit{
+  background:#237b4d!important;
+  color:#fff!important;
+  border-color:transparent!important;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .header-catalog-band .catalog-search-control{
+    background:#202a25!important;
+    border-color:#506257!important;
+    color:#edf5ef!important;
+  }
+  :root:not([data-theme="light"]) .header-catalog-band .catalog-search-control input{
+    background:transparent!important;
+    color:#edf5ef!important;
+    caret-color:#edf5ef!important;
+  }
+  :root:not([data-theme="light"]) .header-catalog-band .catalog-search-control input::placeholder{color:#b2c0b6!important}
+  :root:not([data-theme="light"]) .header-catalog-band .catalog-search-icon{color:#a8d7ba!important}
+  :root:not([data-theme="light"]) .header-catalog-band .catalog-search-submit{
+    background:#237b4d!important;color:#fff!important;
+  }
+}
+:root[data-theme="dark"] .header-catalog-band .catalog-search-control{
+  background:#202a25!important;border-color:#506257!important;color:#edf5ef!important;
+}
+:root[data-theme="dark"] .header-catalog-band .catalog-search-control input{
+  background:transparent!important;color:#edf5ef!important;caret-color:#edf5ef!important;
+}
+:root[data-theme="dark"] .header-catalog-band .catalog-search-control input::placeholder{color:#b2c0b6!important}
+:root[data-theme="dark"] .header-catalog-band .catalog-search-icon{color:#a8d7ba!important}
+:root[data-theme="dark"] .header-catalog-band .catalog-search-submit{background:#237b4d!important;color:#fff!important}
+:root[data-theme="light"] .header-catalog-band .catalog-search-control{background:#fff!important;border-color:#d6e2d5!important;color:#26382f!important}
+:root[data-theme="light"] .header-catalog-band .catalog-search-control input{color:#26382f!important;caret-color:#26382f!important}
+:root[data-theme="light"] .header-catalog-band .catalog-search-control input::placeholder{color:#8a968d!important}
+</style>
 </head><body><div id="app"><div class="msg">Carregando portal…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -2792,7 +3699,7 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
 });
 const app=document.getElementById('app');let lojas=[],cats=[],user=null,entrepreneurStore=null,entrepreneurSubscriptionCache=null,entrepreneurActivationCache=null,draft=null,ratingStats={},assinaturasPublicas={},assinaturasPublicasDisponiveis=false,catalogPage=1,catalogTotal=0,catalogBusy=false,ratingLoadError='',ratingDraft=null,statusTimer=null,publicVipSettings={vip_price:20},adminCheckUserId=null,adminCheckResult=false,adminPage=1,adminTotal=0,adminSearchTerm='',adminSearchTimer=null,catalogSearchTimer=null,catalogCommittedSearch='',catalogSearchResults=null,catalogSearchRank={},catalogRequestSeq=0;
-const PAGE_SIZE=8,ADMIN_PAGE_SIZE=20;
+const PAGE_SIZE=12,ADMIN_PAGE_SIZE=20;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const digits=s=>String(s||'').replace(/\D/g,'');const go=h=>location.hash=h;
 const fileUrl=p=>sb.storage.from('fotos_lojas').getPublicUrl(p).data.publicUrl;
@@ -2953,7 +3860,7 @@ function paginaPrivacidade(){app.innerHTML=`<main class="pg legal-page"><article
 function paginaTermos(){app.innerHTML=`<main class="pg legal-page"><article class="legal-card"><a class="btn s" href="#" style="display:inline-flex;text-decoration:none">← Voltar ao portal</a><p class="legal-kicker">PORTAL DE VENDAS JAGUAR · JAGUARUANA–CE</p><h1>Termos de Uso</h1><p class="legal-updated">Versão 1.0 · 12 de dezembro de 2026</p><p>Ao acessar o Portal de Vendas Jaguar, você concorda em utilizar o serviço de forma lícita, respeitosa e conforme estes termos.</p><div class="legal-alert"><strong>Responsável pelo serviço:</strong> os dados de identificação do responsável legal pelo Portal (nome/razão social, CPF/CNPJ quando aplicável e endereço) precisam ser preenchidos e conferidos antes da publicação definitiva. Contato divulgado: <a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a>.</div><h2>1. Finalidade do Portal</h2><p>O Portal divulga estabelecimentos, produtos e serviços de Jaguaruana–CE e oferece área de gestão para empreendedores. O Portal funciona como vitrine e canal de informação; salvo contratação expressa, não é vendedor dos produtos, prestador dos serviços anunciados nem garantidor das ofertas de terceiros.</p><h2>2. Cadastro de empreendedores</h2><p>O responsável pelo cadastro deve fornecer informações verdadeiras, manter seus dados atualizados e proteger suas credenciais. O acesso e a publicação de estabelecimento podem depender de análise e aprovação administrativa, conforme os planos e regras apresentados no site. O usuário deve comunicar suspeita de uso indevido da conta.</p><h2>3. Conteúdo publicado</h2><p>O empreendedor declara possuir autorização para publicar textos, marcas, fotografias e demais materiais enviados. Não é permitido publicar conteúdo ilegal, enganoso, discriminatório, ofensivo, que viole direitos de terceiros ou exponha dados pessoais sem base legal e autorização aplicável. O empreendedor é responsável pela exatidão de preços, disponibilidade, horários, condições e informações comerciais que publicar.</p><h2>4. Dados pessoais e privacidade</h2><p>O tratamento de dados pessoais é explicado na <a href="#privacidade">Política de Privacidade</a>. O usuário não deve inserir senhas, documentos, dados bancários ou dados pessoais de clientes nos campos públicos, imagens ou comentários do Portal.</p><h2>5. Planos, pagamentos e curso externo</h2><p>As condições do plano, período de teste, preço, duração, renovação e ativação são as exibidas no momento da contratação ou informadas pelo Portal. Qualquer pagamento por meio de fornecedor externo segue também as condições desse fornecedor. O curso “Meu Instagram de Negócios” pode ser apresentado ou adquirido por meio da plataforma Kiwify, sujeitando o acesso e a compra aos termos e à política próprios dessa plataforma.</p><h2>6. Disponibilidade e segurança</h2><p>O Portal busca manter o serviço disponível e seguro, mas pode realizar manutenções, atualizações ou suspensões necessárias. O usuário não deve tentar acessar áreas restritas, contornar controles de segurança, interferir no funcionamento ou utilizar o serviço para fraude, spam ou atividade ilícita.</p><h2>7. Moderação e encerramento</h2><p>O Portal poderá corrigir, ocultar ou remover conteúdo que viole estes termos ou a legislação, bem como restringir contas em caso de abuso, fraude, risco de segurança ou obrigação legal, buscando informar o usuário quando possível e apropriado.</p><h2>8. Relação com estabelecimentos</h2><p>Negociações, compras, pagamentos, entregas, garantias e reclamações sobre produtos e serviços anunciados ocorrem diretamente entre o consumidor e o estabelecimento, sem prejuízo dos direitos previstos na legislação aplicável. O Portal não afasta responsabilidades que a lei atribua ao próprio operador do serviço.</p><h2>9. Alterações e contato</h2><p>Estes termos podem ser atualizados. A versão vigente ficará disponível nesta página. Dúvidas: <a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a>.</p><p class="legal-footnote">Documento-base. Deve ser revisado e completado pelo responsável do Portal, especialmente quanto à identificação, cobrança, cancelamento, renovação e responsabilidades efetivamente praticadas.</p><a class="btn" href="#">Voltar ao Portal</a></article></main>`;}
 
 function planosPage(){app.innerHTML=`<header class="municipal-header"><div class="utility-bar"><div class="header-width utility-inner"><span>Portal de Vendas Jaguar <i>•</i> Jaguaruana – Ceará</span><span class="utility-motto">Valorize o comércio da nossa terra</span></div></div><div class="brand-band"><div class="header-width brand-inner"><div class="brand-lockup brand-lockup-banner"><img src="assets/portal-brand.webp" decoding="async" fetchpriority="high" alt="Portal de Vendas Jaguar com o mascote Jaguinho"></div><div class="brand-art"><span>JAGUARUANA</span><b>TERRA DA REDE</b></div><button class="admin-link ibtn" onclick="location.href=location.pathname" aria-label="Voltar à página inicial" title="Voltar à página inicial"><span class="ic ic-voltar" aria-hidden="true"></span></button></div></div></header><main class="plans-page"><section class="plans-public" id="planos"><div class="plans-public-head"><div class="plans-public-kicker">Conheça nossas modalidades</div><h2>Seu negócio merece mais visibilidade</h2><p>Escolha como começar: experimente o Portal Jaguar gratuitamente ou entre direto com o plano VIP e aproveite todos os recursos.</p></div><div class="plans-public-grid"><article class="public-plan-card"><div class="public-plan-top"><div class="public-plan-eyebrow">Comece sem compromisso</div><h3>Teste gratuito</h3><p>Conheça a vitrine digital do Portal Jaguar por 30 dias.</p><div class="public-plan-price">R$ 0,00 <small>/ 30 dias</small></div></div><div class="public-plan-body"><h4>Você terá acesso a:</h4><ul class="public-plan-benefits"><li><span class="public-plan-check">✓</span><span><strong>30 dias para experimentar</strong><br>Conheça a plataforma e monte sua presença digital.</span></li><li><span class="public-plan-check">✓</span><span><strong>1 divulgação mensal</strong><br>Compartilhamento da sua loja no Instagram oficial do Portal.</span></li></ul></div><div class="public-plan-note course-plan-highlight"><div class="course-plan-heading">🎓 <strong>Treinamento: Meu Instagram de Negócios</strong></div><p>Aprenda a divulgar sua empresa com mais estratégia e profissionalismo.</p><ul><li>✓ 4 módulos e 16 aulas práticas</li><li>✓ Organização e fortalecimento do perfil</li><li>✓ Conteúdo que gera interesse e engajamento</li><li>✓ Estratégias para atrair novos clientes</li></ul><div class="course-promo-price"><span>Condição especial do plano Teste</span><strong>R$ 27,00</strong></div><small class="course-plan-foot">Treinamento completo com acesso pela plataforma Kiwify.</small><div class="course-plan-ideal"><strong>Ideal para:</strong> quem deseja aprender a usar o Instagram para fortalecer a presença digital do negócio.</div></div></article><article class="public-plan-card vip"><div class="public-plan-top"><div class="public-plan-eyebrow">Experiência completa</div><h3>VIP</h3><p>Mais liberdade para apresentar seu negócio e ampliar sua divulgação.</p><div class="public-plan-price" id="public-vip-normal-price">R$ 20,00 <small>/ 30 dias</small></div></div><div class="public-plan-body"><h4>Todos os benefícios do VIP:</h4><ul class="public-plan-benefits"><li><span class="public-plan-check">✓</span><span><strong>Uso ilimitado do Portal</strong><br>Mais espaço para apresentar seu negócio.</span></li><li><span class="public-plan-check">✓</span><span><strong>Grupo VIP de divulgação</strong><br>Divulgação semanal e mensal da página no Instagram do Portal.</span></li><li><span class="public-plan-check">✓</span><span><strong>Destaque nas ações de divulgação</strong><br>Mais evidência nas iniciativas promocionais do Portal.</span></li></ul></div><div class="public-plan-note course-plan-highlight vip-course-highlight"><div class="course-plan-heading">🎓 <strong>Treinamento: Meu Instagram de Negócios</strong></div><p>Aprenda a divulgar sua empresa com mais estratégia e profissionalismo.</p><ul><li>✓ 4 módulos e 16 aulas práticas</li><li>✓ Organização e fortalecimento do perfil</li><li>✓ Conteúdo que gera interesse e engajamento</li><li>✓ Estratégias para atrair novos clientes</li></ul><div class="course-promo-price vip-promo"><span>🔥 PROMOÇÃO VIP — 50% DE DESCONTO</span><div><del>R$ 27,00</del><strong>R$ 13,50</strong></div></div><small class="course-plan-foot">Preço promocional válido enquanto a assinatura VIP estiver em dia. Com a assinatura vencida ou pendente, aplica-se o valor de R$ 27,00.</small><div class="course-plan-ideal"><strong>Benefício VIP:</strong> aproveite o treinamento pela metade do preço enquanto sua assinatura estiver ativa.</div></div></article></div><section class="universal-benefit" aria-labelledby="universal-benefit-title"><div class="universal-benefit-icon" aria-hidden="true">🪧</div><div class="universal-benefit-content"><span class="universal-benefit-label">Benefício universal do Portal Jaguar</span><h3 id="universal-benefit-title">Uma plaquinha física para divulgar seu negócio</h3><p>Todas as lojas cadastradas no Portal Jaguar ganham uma plaquinha física personalizada de divulgação da sua página no Portal, com QR Code que leva diretamente à página da loja. O benefício é válido para todas as lojas, independentemente do plano.</p><ul><li>✓ Plaquinha personalizada</li><li>✓ QR Code para sua página</li><li>✓ Todas as lojas cadastradas recebem a plaquinha física</li></ul></div></section><section class="universal-benefit universal-course-benefit" aria-labelledby="universal-course-title"><div class="universal-benefit-icon" aria-hidden="true">🎓</div><div class="universal-benefit-content"><span class="universal-benefit-label">Capacitação para fortalecer sua presença digital</span><h3 id="universal-course-title">🎓 Treinamento Meu Instagram de Negócios</h3><p>Um treinamento prático para empreendedores que querem transformar o Instagram em uma ferramenta de divulgação, relacionamento e oportunidades para o negócio.</p><ul><li>✓ 4 módulos organizados em 16 aulas</li><li>✓ Como estruturar e fortalecer o perfil comercial</li><li>✓ Como planejar publicações e apresentar produtos e serviços</li><li>✓ Estratégias para aumentar o engajamento</li><li>✓ Dicas para alcançar e atrair potenciais clientes</li><li>✓ Condição especial: R$ 27,00 no plano Teste</li><li>✓ Promoção VIP: R$ 13,50 — 50% de desconto com assinatura em dia</li></ul></div></section><div class="public-plans-cta"><a href="#planos">Planos e benefícios do Portal Jaguar</a></div></section></main><footer class="site-footer" id="rodape"><div class="footer-simple"><a class="btn s" href="#login" style="display:inline-flex;margin:0 auto 12px;text-decoration:none">Quero cadastrar meu estabelecimento</a><strong>Gostou do Portal e quer fazer parte? Entre em contato conosco.</strong><div class="footer-simple-links"><a href="#privacidade">Política de Privacidade</a><a href="#termos">Termos de Uso</a><a href="https://instagram.com/portaldevendasjaguar" target="_blank" rel="noopener">@portaldevendasjaguar</a><a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a></div><small>© ${new Date().getFullYear()} Portal de Vendas Jaguar · Jaguaruana, Ceará</small></div></footer>`;loadPublicVipSettings();} 
-function home(){catalogPage=1;app.innerHTML=`<header class="municipal-header" id="inicio"><div class="utility-bar"><div class="header-width utility-inner"><span>Portal de Vendas Jaguar <i>•</i> Jaguaruana – Ceará</span><span class="utility-motto">Valorize o comércio da nossa terra</span></div></div><div class="brand-band"><div class="header-width brand-inner"><div class="brand-lockup brand-lockup-banner"><img src="assets/portal-brand.webp" decoding="async" fetchpriority="high" alt="Portal de Vendas Jaguar com o mascote Jaguinho"></div><div class="brand-art"><span>JAGUARUANA</span><b>TERRA DA REDE</b><img src="assets/carnauba.svg" alt=""></div><button class="admin-link ibtn" onclick="planosPage()" aria-label="Detalhes dos planos" title="Detalhes dos planos"><span class="ic ic-detalhes" aria-hidden="true"></span></button>${user?`<button class="admin-link ibtn" onclick="go('admin')" aria-label="Painel administrativo" title="Painel administrativo"><span class="ic ic-painel" aria-hidden="true"></span></button><button class="admin-link ibtn" onclick="sair()" aria-label="Sair" title="Sair"><span class="ic ic-sair" aria-hidden="true"></span></button>`:`<button class="admin-link ibtn" onclick="go('login')" aria-label="Área administrativa" title="Área administrativa"><span class="ic ic-entrar" aria-hidden="true"></span></button>`}</div></div></header><section class="welcome-hero"><div class="welcome-shade"></div><div class="welcome-content"><div class="welcome-message"><h1 class="welcome-local-title">Mais visibilidade digital para empreendedores</h1><p>Mais praticidade para os clientes</p></div><section class="bar catalog-filters catalog-filters-redesigned" id="catalog-filters" aria-label="Busca e filtros de estabelecimentos"><div class="catalog-filters-heading"><div class="catalog-filters-heading-icon" aria-hidden="true">⌕</div><div><strong>Encontre um estabelecimento</strong><span>Pesquise pelo nome ou refine sua busca pelos filtros.</span></div></div><div class="catalog-search-control"><span class="catalog-search-icon" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Ex.: nome da loja ou do negócio" aria-label="Buscar estabelecimento pelo nome" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCatalogSearch()}"><span class="catalog-search-hint">Pressione Enter para buscar</span></div><div class="catalog-filter-fields"><label class="catalog-filter-field"><span>Categoria</span><select id="cat" onchange="filterCards()"><option value="">Todas as categorias</option>${cats.map(c=>`<option>${esc(c.nome)}</option>`).join('')}</select></label><label class="catalog-filter-field"><span>Plano</span><select id="plan" onchange="filterCards()" aria-label="Filtrar por tipo de assinatura"><option value="">Todos os planos</option><option value="vip">👑 Assinatura VIP</option><option value="teste">✳ Plano grátis (teste)</option></select></label><label class="catalog-filter-field"><span>Funcionamento</span><select id="status" onchange="filterCards()" aria-label="Filtrar por funcionamento"><option value="">Todos os status</option><option value="aberto">Aberto agora</option><option value="fechado">Fechado agora</option></select></label></div></section></div></section><section class="sec w" id="estabelecimentos"><div class="sh"><div><h2>Estabelecimentos</h2><p>Conheça as opções disponíveis</p></div></div><div class="grid" id="cards"></div><div id="pagination" class="pagination"></div><small id="catalog-filter-note" class="file-hint" aria-live="polite"></small></section><footer class="site-footer" id="rodape"><div class="footer-simple"><a class="btn s" href="#login" style="display:inline-flex;margin:0 auto 12px;text-decoration:none">Quero cadastrar meu estabelecimento</a><strong>Gostou do Portal e quer fazer parte? Entre em contato conosco.</strong><div class="footer-simple-links"><a href="#privacidade">Política de Privacidade</a><a href="#termos">Termos de Uso</a><a href="https://instagram.com/portaldevendasjaguar" target="_blank" rel="noopener">@portaldevendasjaguar</a><a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a></div><small>© ${new Date().getFullYear()} Portal de Vendas Jaguar · Jaguaruana, Ceará</small></div></footer>`;loadCatalogPage(1);}
+function home(){catalogPage=1;app.innerHTML=`<header class="municipal-header" id="inicio"><div class="utility-bar"><div class="header-width utility-inner"><span>Portal de Vendas Jaguar <i>•</i> Jaguaruana – Ceará</span><span class="utility-motto">Valorize o comércio da nossa terra</span></div></div><div class="brand-band"><div class="header-width brand-inner"><div class="brand-lockup brand-lockup-banner"><img src="assets/portal-brand.webp" decoding="async" fetchpriority="high" alt="Portal de Vendas Jaguar com o mascote Jaguinho"></div><div class="brand-art"><span>JAGUARUANA</span><b>TERRA DA REDE</b><img src="assets/carnauba.svg" alt=""></div><button class="admin-link ibtn" onclick="planosPage()" aria-label="Detalhes dos planos" title="Detalhes dos planos"><span class="ic ic-detalhes" aria-hidden="true"></span></button>${user?`<button class="admin-link ibtn" onclick="go('admin')" aria-label="Painel administrativo" title="Painel administrativo"><span class="ic ic-painel" aria-hidden="true"></span></button><button class="admin-link ibtn" onclick="sair()" aria-label="Sair" title="Sair"><span class="ic ic-sair" aria-hidden="true"></span></button>`:`<button class="admin-link ibtn" onclick="go('login')" aria-label="Área administrativa" title="Área administrativa"><span class="ic ic-entrar" aria-hidden="true"></span></button>`}</div></div><div class="header-catalog-band"><div class="header-width"><section class="bar catalog-filters catalog-filters-redesigned" id="catalog-filters" aria-label="Busca e filtros de estabelecimentos"><div class="catalog-filters-heading"><div class="catalog-filters-heading-icon" aria-hidden="true">⌕</div><div><strong>Encontre um estabelecimento</strong><span>Pesquise pelo nome ou refine sua busca pelos filtros.</span></div></div><div class="catalog-search-control"><span class="catalog-search-icon" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar estabelecimentos, serviços e produtos..." aria-label="Buscar estabelecimento pelo nome" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCatalogSearch()}"><button type="button" class="catalog-search-submit" onclick="applyCatalogSearch()" aria-label="Pesquisar">Pesquisar <span aria-hidden="true">⌕</span></button><span class="catalog-search-hint">Pressione Enter para buscar</span></div><div class="catalog-filter-fields"><label class="catalog-filter-field"><span>Categoria</span><select id="cat" onchange="filterCards()"><option value="">Todas as categorias</option>${cats.map(c=>`<option>${esc(c.nome)}</option>`).join('')}</select></label><label class="catalog-filter-field"><span>Plano</span><select id="plan" onchange="filterCards()" aria-label="Filtrar por tipo de assinatura"><option value="">Todos os planos</option><option value="vip">👑 Assinatura VIP</option><option value="teste">✳ Plano grátis (teste)</option></select></label><label class="catalog-filter-field"><span>Funcionamento</span><select id="status" onchange="filterCards()" aria-label="Filtrar por funcionamento"><option value="">Todos os status</option><option value="aberto">Aberto agora</option><option value="fechado">Fechado agora</option></select></label></div></section></div></div></header><section class="welcome-hero"><div class="welcome-shade"></div><div class="welcome-content"><div class="welcome-message"><h1 class="welcome-local-title">Mais visibilidade digital para empreendedores</h1><p>Mais praticidade para os clientes</p></div></div></section><section class="sec w" id="estabelecimentos"><div class="sh"><div><h2>Estabelecimentos</h2><p>Conheça as opções disponíveis</p></div></div><div class="grid" id="cards"></div><div id="pagination" class="pagination"></div><small id="catalog-filter-note" class="file-hint" aria-live="polite"></small></section><footer class="site-footer" id="rodape"><div class="footer-simple"><a class="btn s" href="#login" style="display:inline-flex;margin:0 auto 12px;text-decoration:none">Quero cadastrar meu estabelecimento</a><strong>Gostou do Portal e quer fazer parte? Entre em contato conosco.</strong><div class="footer-simple-links"><a href="#privacidade">Política de Privacidade</a><a href="#termos">Termos de Uso</a><a href="https://instagram.com/portaldevendasjaguar" target="_blank" rel="noopener">@portaldevendasjaguar</a><a href="mailto:portaldevendasjaguar@gmail.com">portaldevendasjaguar@gmail.com</a></div><small>© ${new Date().getFullYear()} Portal de Vendas Jaguar · Jaguaruana, Ceará</small></div></footer>`;loadCatalogPage(1);}
 
 // Interpreta horários escritos em linguagem natural simples, sem chamadas externas.
 // Formatos reconhecidos: "Segunda a sexta: 08:00 às 18:00", "Sábado: 08h às 12h",
@@ -2994,22 +3901,67 @@ function calcularFuncionamento(raw){
 }
 function atualizarIndicadoresFuncionamento(){document.querySelectorAll('.card-status[data-loja-status]').forEach(el=>{const loja=lojas.find(x=>String(x.id)===String(el.dataset.lojaStatus));if(!loja)return;const status=calcularFuncionamento(loja.horario);el.className='card-status status-'+status;const label=status==='aberto'?'Aberto':status==='fechado'?'Fechado':'Indisponível';el.setAttribute('aria-label','Funcionamento: '+label);const texto=el.querySelector('.status-label');if(texto)texto.textContent=label;});}
 
+// Detecta a cor predominante nas bordas da imagem para harmonizar o fundo do quadro.
+// A leitura é feita localmente no navegador; se CORS/canvas impedir a amostragem,
+// o card conserva o fundo neutro padrão sem afetar a exibição da imagem.
+function adaptarFundoImagem(img){
+ if(!img || img.dataset.bgColorDone==='1')return;
+ const aplicar=()=>{
+  if(!img.naturalWidth || !img.naturalHeight)return;
+  img.dataset.bgColorDone='1';
+  const area=img.closest('.im');if(!area)return;
+  // Fundo branco é o mais limpo e consistente para logos com transparência.
+  area.style.backgroundColor='#fff';
+  try{
+   const canvas=document.createElement('canvas');canvas.width=48;canvas.height=48;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return;
+   ctx.clearRect(0,0,48,48);ctx.drawImage(img,0,0,48,48);
+   const pixels=ctx.getImageData(0,0,48,48).data;
+   let transparent=0,total=0;const buckets=new Map();
+   // Procura transparência real em toda a imagem, não apenas nas bordas.
+   for(let y=0;y<48;y++)for(let x=0;x<48;x++){
+    const i=(y*48+x)*4,a=pixels[i+3];total++;
+    if(a<245)transparent++;
+    // Para imagens opacas, usa somente uma moldura periférica para preencher as sobras.
+    if(x>5&&x<42&&y>5&&y<42)continue;
+    if(a<220)continue;
+    const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+    const key=[r,g,b].map(v=>Math.round(v/20)*20).join(',');
+    const item=buckets.get(key)||{n:0,r:0,g:0,b:0};item.n++;item.r+=r;item.g+=g;item.b+=b;buckets.set(key,item);
+   }
+   if(transparent/total>.008){area.style.backgroundColor='#fff';return;}
+   let best=null;for(const item of buckets.values())if(!best||item.n>best.n)best=item;
+   if(!best)return;
+   let r=Math.round(best.r/best.n),g=Math.round(best.g/best.n),b=Math.round(best.b/best.n);
+   // Suaviza tons extremos sem alterar a identidade da cor dominante.
+   const lum=.2126*r+.7152*g+.0722*b;
+   if(lum<28){r=Math.round(r*.72+255*.28);g=Math.round(g*.72+255*.28);b=Math.round(b*.72+255*.28);}
+   area.style.backgroundColor=`rgb(${r},${g},${b})`;
+  }catch(err){/* CORS ou imagem protegida: mantém o fundo branco, sem afetar o card. */}
+ };
+ if(img.complete)aplicar();else img.addEventListener('load',aplicar,{once:true});
+}
+
 function card(l){
- const r=ratingStats[l.id]||{media:0,total:0};
  const status=calcularFuncionamento(l.horario);
- const statusLabel=status==='aberto'?'Aberto':status==='fechado'?'Fechado':'Indisponível';
- return `<article class="card" data-name="${esc((l.nome+' '+l.cat).toLowerCase())}" data-cat="${esc(l.cat)}" onclick="go('loja-${l.id}')">
-  <div class="im" style="${l.logo?`background-image:url('${esc(l.logo)}')`:''}">
-   ${!l.logo?'<span class="image-placeholder">Foto da loja</span>':''}
-   <div class="card-status status-${status}" data-loja-status="${esc(l.id)}" aria-label="Funcionamento: ${statusLabel}"><span class="status-dot"></span><span class="status-label">${statusLabel}</span></div>
-   ${assinaturasPublicas[String(l.id)]==='vip'?'<div class="card-plan-badge plan-vip" title="Assinatura VIP" aria-label="Assinatura VIP"><span class="plan-symbol" aria-hidden="true">♛</span><span>VIP</span></div>':assinaturasPublicas[String(l.id)]==='teste'?'<div class="card-plan-badge plan-test" title="Plano gratuito de teste" aria-label="Plano gratuito de teste"><span class="plan-symbol" aria-hidden="true">✳</span><span>Grátis</span></div>':''}
-   <div class="card-rating" title="${r.total?`${r.total} avaliação(ões)`:'Sem avaliações'}"><span class="rating-stars">★</span><strong>${r.total?r.media.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}):'—'}</strong></div>
+ const statusLabel=status==='aberto'?'Aberto':status==='fechado'?'Fechado':'Horário não informado';
+ const stats=ratingStats[String(l.id)]||{media:0,total:0};
+ const media=Number(stats.media)||0, total=Number(stats.total)||0;
+ const notaLabel=total?media.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+ const imagem=l.logo
+  ? `<img class="card-image" src="${esc(l.logo)}" alt="Imagem de ${esc(l.nome)}" loading="lazy" decoding="async" onload="adaptarFundoImagem(this)" onerror="this.closest('.im').style.backgroundColor='#fff'">`
+  : '<div class="card-image-placeholder">Imagem não disponível</div>';
+ return `<article class="card" data-name="${esc((l.nome+' '+l.cat).toLowerCase())}" data-cat="${esc(l.cat)}" onclick="go('loja-${l.id}')" tabindex="0" role="link" aria-label="Conheça ${esc(l.nome)}">
+  <div class="im">
+   ${imagem}
+   <span class="card-status status-${status}" data-loja-status="${esc(l.id)}" role="img" aria-label="Funcionamento: ${statusLabel}" title="${statusLabel}"><span class="status-dot"></span></span>
+   <span class="card-rating" role="img" aria-label="${total?`Avaliação média ${notaLabel} de 5, ${total} avaliações`:'Ainda sem avaliações'}" title="${total?`${total} avaliação(ões)`:'Ainda sem avaliações'}"><span class="rating-stars" aria-hidden="true">★</span><strong>${notaLabel}</strong></span>
   </div>
   <div class="cb">
-   <span class="pill">${esc(l.cat||'Estabelecimento')}</span>
-   <h3 title="${esc(l.nome)}">${esc(l.nome)}</h3>
+   <div class="card-title-row"><h3 title="${esc(l.nome)}">${esc(l.nome)}</h3></div>
+   <span class="card-category">${esc(l.cat||'Sem categoria')}</span>
    <div class="card-address" title="${esc(l.end||'Endereço não informado')}"><span class="address-icon" aria-hidden="true">📍</span><span>${esc(l.end||'Endereço não informado')}</span></div>
-   <div class="card-cta" aria-hidden="true"><span>Conheça o estabelecimento</span><strong>Ver detalhes <span>→</span></strong></div>
+   <div class="card-cta" aria-hidden="true"><span>Conheça este estabelecimento</span><strong>Ver detalhes <span>→</span></strong></div>
   </div>
  </article>`;
 }
@@ -4651,5 +5603,137 @@ window.toggleAdminFeedback=toggleAdminFeedback;window.toggleNotificationGroup=to
 .admin-comment-inline .btn{min-height:36px;padding:8px 11px!important;font-size:12px!important}
 @media(max-width:520px){.admin-notification-popover{max-height:min(68vh,520px)!important}.admin-notification-popover .admin-notification-scroll{max-height:calc(100dvh - 70px)!important}.admin-feedback-open{min-height:50px!important}}
 </style>
+<style id="catalog-search-filters-theme-recovery">
+/* Busca e filtros com contraste correto nos temas claro e escuro. */
+.header-catalog-band{--filter-band-bg:var(--card,#fff);--filter-field-bg:var(--card,#fff);--filter-text:var(--tx,#26382f);--filter-muted:var(--mu,#53645a);--filter-border:var(--bd,#d6e2d5);background:var(--filter-band-bg)!important;color:var(--filter-text)!important;border-top-color:var(--filter-border)!important;border-bottom-color:var(--filter-border)!important}
+.header-catalog-band .catalog-search-control{background:var(--filter-field-bg)!important;border:1px solid var(--filter-border)!important;color:var(--filter-text)!important}
+.header-catalog-band .catalog-search-control input,.header-catalog-band .catalog-search-control input:focus{background:transparent!important;color:var(--filter-text)!important;-webkit-text-fill-color:var(--filter-text)!important;caret-color:var(--filter-text)!important}
+.header-catalog-band .catalog-search-control input::placeholder{color:var(--filter-muted)!important;opacity:1!important;-webkit-text-fill-color:var(--filter-muted)!important}
+.header-catalog-band .catalog-search-icon,.header-catalog-band .catalog-filter-field{color:var(--filter-muted)!important}
+.header-catalog-band .catalog-filter-field select{background-color:var(--filter-field-bg)!important;color:var(--filter-text)!important;border-color:var(--filter-border)!important;color-scheme:light}
+.header-catalog-band .catalog-filter-field select option{background:var(--filter-field-bg)!important;color:var(--filter-text)!important}
+.header-catalog-band .catalog-search-control:focus-within,.header-catalog-band .catalog-filter-field select:focus{outline:2px solid rgba(55,145,105,.45)!important;outline-offset:1px}
+:root[data-theme="dark"] .header-catalog-band{--filter-band-bg:#262019;--filter-field-bg:#30281f;--filter-text:#f5ede4;--filter-muted:#c5b8aa;--filter-border:#514438}
+:root[data-theme="dark"] .header-catalog-band .catalog-filter-field select{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .header-catalog-band{--filter-band-bg:#262019;--filter-field-bg:#30281f;--filter-text:#f5ede4;--filter-muted:#c5b8aa;--filter-border:#514438}:root:not([data-theme="light"]) .header-catalog-band .catalog-filter-field select{color-scheme:dark}}
+:root[data-theme="light"] .header-catalog-band{color-scheme:light}
+</style>
+
+<style id="catalog-search-match-filter-final">
+/* Somente a barra de busca: usa exatamente a paleta já aplicada aos filtros. */
+html body .header-catalog-band .catalog-search-control{background:var(--filter-field-bg,var(--card,#fff))!important;border:1px solid var(--filter-border,var(--bd,#d6e2d5))!important;color:var(--filter-text,var(--tx,#26382f))!important;box-shadow:none!important}
+html body .header-catalog-band .catalog-search-control input,html body .header-catalog-band .catalog-search-control input:focus{background:transparent!important;color:var(--filter-text,var(--tx,#26382f))!important;-webkit-text-fill-color:var(--filter-text,var(--tx,#26382f))!important;caret-color:var(--filter-text,var(--tx,#26382f))!important;border:0!important;box-shadow:none!important}
+html body .header-catalog-band .catalog-search-control input::placeholder{color:var(--filter-muted,var(--mu,#68766d))!important;-webkit-text-fill-color:var(--filter-muted,var(--mu,#68766d))!important;opacity:1!important}
+html body .header-catalog-band .catalog-search-control .catalog-search-icon{color:var(--filter-muted,var(--mu,#53645a))!important}
+html body .header-catalog-band .catalog-search-control:focus-within{outline:2px solid rgba(55,145,105,.45)!important;outline-offset:1px!important}
+:root[data-theme="dark"] .header-catalog-band .catalog-search-control{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .header-catalog-band .catalog-search-control{color-scheme:dark}}
+:root[data-theme="light"] .header-catalog-band .catalog-search-control{color-scheme:light}
+</style>
+
+
+<style id="catalog-search-browser-theme-only">
+/* Somente a barra de pesquisa: segue diretamente o tema do navegador. */
+@media (prefers-color-scheme: light) {
+  html body .header-catalog-band #catalog-filters .catalog-search-control {
+    background: #fffefa !important;
+    border: 1px solid #d5e1d7 !important;
+    color: #243b31 !important;
+    color-scheme: light;
+    box-shadow: 0 2px 8px rgba(22,58,42,.08) !important;
+  }
+  html body .header-catalog-band #catalog-filters .catalog-search-control input,
+  html body .header-catalog-band #catalog-filters .catalog-search-control input:focus {
+    background: transparent !important;
+    color: #243b31 !important;
+    -webkit-text-fill-color: #243b31 !important;
+    caret-color: #243b31 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+  html body .header-catalog-band #catalog-filters .catalog-search-control input::placeholder {
+    color: #78877e !important;
+    -webkit-text-fill-color: #78877e !important;
+    opacity: 1 !important;
+  }
+  html body .header-catalog-band #catalog-filters .catalog-search-icon {
+    color: #527565 !important;
+  }
+  html body .header-catalog-band #catalog-filters .catalog-search-submit {
+    background: #237b4d !important;
+    color: #fff !important;
+    border-color: transparent !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  html body .header-catalog-band #catalog-filters .catalog-search-control {
+    background: #202c25 !important;
+    border: 1px solid #4b6253 !important;
+    color: #f0f5f1 !important;
+    color-scheme: dark;
+    box-shadow: 0 2px 9px rgba(0,0,0,.22) !important;
+  }
+  html body .header-catalog-band #catalog-filters .catalog-search-control input,
+  html body .header-catalog-band #catalog-filters .catalog-search-control input:focus {
+    background: transparent !important;
+    color: #f0f5f1 !important;
+    -webkit-text-fill-color: #f0f5f1 !important;
+    caret-color: #f0f5f1 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+  html body .header-catalog-band #catalog-filters .catalog-search-control input::placeholder {
+    color: #b4c2b8 !important;
+    -webkit-text-fill-color: #b4c2b8 !important;
+    opacity: 1 !important;
+  }
+  html body .header-catalog-band #catalog-filters .catalog-search-icon {
+    color: #a8d7ba !important;
+  }
+  html body .header-catalog-band #catalog-filters .catalog-search-submit {
+    background: #31845a !important;
+    color: #fff !important;
+    border-color: transparent !important;
+  }
+}
+</style>
+
+<script id="portal-clean-visible-newline-markers">
+(function(){
+  function limparMarcadoresNoTexto(raiz){
+    if(!raiz || !document.createTreeWalker) return;
+    var walker=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(node){
+        var parent=node.parentElement;
+        if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/i.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
+        return /(?:\\+n|\/n)/i.test(node.nodeValue||'') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes=[];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      node.nodeValue=(node.nodeValue||'').replace(/(?:\\+n|\/n)+/g,' ').replace(/[ \t]{2,}/g,' ');
+    });
+  }
+  function iniciar(){
+    limparMarcadoresNoTexto(document.body);
+    if(!window.MutationObserver) return;
+    var observer=new MutationObserver(function(mutations){
+      mutations.forEach(function(m){
+        if(m.type==='characterData') limparMarcadoresNoTexto(m.target.parentElement);
+        else if(m.addedNodes) m.addedNodes.forEach(function(n){
+          if(n.nodeType===Node.TEXT_NODE){
+            if(/(?:\\+n|\/n)/i.test(n.nodeValue||'')) n.nodeValue=n.nodeValue.replace(/(?:\\+n|\/n)+/g,' ');
+          } else if(n.nodeType===Node.ELEMENT_NODE) limparMarcadoresNoTexto(n);
+        });
+      });
+    });
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar,{once:true}); else iniciar();
+})();
+</script>
 </body>
 </html>
